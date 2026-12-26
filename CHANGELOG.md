@@ -2,6 +2,16 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.7.1] - 2026-12-26
+
+### Fixed
+- Parse current JMA data-kind codes from official XML filenames when Head/InfoKind is descriptive text.
+- Accept slash-terminated ISO 6709 coordinates used by current JMA XML.
+- Preserve codes for unsupported JMA products and bump the parser version to reprocess archived messages without re-downloading them.
+
+### Added
+- Collection workflow now runs the normalized-catalog audit and attaches its JSON report to each collection artifact.
+
 ## [0.7.0] - 2026-12-26
 
 ### Added
