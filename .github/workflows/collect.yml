@@ -57,6 +57,8 @@ jobs:
             echo "No new or revised catalog records; repository data is unchanged."
           else
             git commit -m "data: update earthquake catalog archive"
+            # Code or documentation commits may land while this collection is running.
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
 
