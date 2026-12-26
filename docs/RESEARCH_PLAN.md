@@ -73,3 +73,8 @@ The report includes issue and target time windows, lookback length, magnitude th
 A minimum training sample is required before a forecast window is scored. Target windows that have not fully elapsed are excluded. Source revisions observed after an issue date cannot enter that issue's model inputs. Legacy events imported before revision logging began have unknown observation times and remain excluded from historical model inputs.
 
 This is only a baseline for aggregate catalog counts. It does not estimate the exact time, location, or magnitude of a future earthquake, and no operational warning should be derived from it. It must be compared with alternative baselines and evaluated on sufficient time-stamped data before any claim of skill.
+
+
+### Benchmark comparison rule
+
+The first backtest compares two predictive distributions using the same posterior-mean expected event count: (1) the Gamma-Poisson negative-binomial posterior predictive, which retains uncertainty in the event rate; and (2) a Poisson plug-in distribution that fixes the rate at that same posterior mean. This matched-mean design isolates the effect of rate uncertainty/overdispersion. Brier scores for at least one event and negative log scores for realized counts are computed on identical forecast windows. The expected-count MAE is necessarily identical between these two distributions because their means are matched; it is retained as a calibration reference, not as a model-selection criterion. Lower scores only identify which of these two baselines performed better on the evaluated sample and do not establish out-of-sample skill.
