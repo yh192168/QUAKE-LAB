@@ -113,6 +113,16 @@ class JmaEventParserTests(unittest.TestCase):
         self.assertEqual(result["parse_status"], "unsupported_message_type")
         self.assertEqual(result["observations"], [])
 
+    def test_other_jma_codes_are_extracted_but_not_coerced(self) -> None:
+        result = parse_jma_bulletin(
+            JMA_VXSE53.encode("utf-8"),
+            source_message_id="urn:jma:ash-bulletin",
+            source_url="https://www.data.jma.go.jp/developer/xml/data/20261226074717_0_VFVO53_010000.xml",
+        )
+        self.assertEqual(result["message_type_code"], "VFVO53")
+        self.assertEqual(result["parse_status"], "unsupported_message_type")
+        self.assertEqual(result["observations"], [])
+
     def test_reject_dtd_entity_and_bad_xml(self) -> None:
         with self.assertRaises(ValueError):
             parse_jma_bulletin(
