@@ -177,3 +177,36 @@ Prevent silent catalog truncation when a query returns more than the USGS maximu
 ### Remaining work
 - Add a spatial/time-bin representation with explicit completeness thresholds.
 - Add forecast targets and proper scoring metrics before attempting machine-learning models.
+
+
+## 2026-12-26 — Session 005: persistent archives across clean GitHub runners
+
+### Objective
+Fix a collection durability issue: GitHub-hosted runners start from a clean checkout, so files saved only as workflow artifacts are not automatically present on the next hourly run. Without persistence, JMA message-ID deduplication would reset and historical USGS data would not accumulate.
+
+### Files changed
+- src/quake_lab/storage.py — preserve the original retrieval timestamp for unchanged USGS records; preserve GeoJSON metadata on no-op polls and avoid rewriting unchanged raw data.
+- src/quake_lab/collectors/jma.py — append a collection-run index entry only when new bulletins or failures occur; avoid modifying the index during a successful no-op poll.
+- tests/test_core.py — added tests for retrieval-time stability, revision refresh, and stable GeoJSON metadata.
+- tests/test_jma.py — adjusted the repeated-poll test to verify the archive index remains unchanged on a no-op poll.
+- .github/workflows/collect.yml — granted contents write permission, serialized collection runs, and committed the raw USGS catalog, JMA XML archive/index, and normalized CSV after successful collection.
+- .github/workflows/tests.yml — added push and pull-request test workflow with CLI smoke checks.
+- README.md and docs/DATA_SOURCES.md — documented the durable archive behavior.
+- CHANGELOG.md — recorded the persistence correction.
+
+### Design decisions
+1. Workflow artifacts are useful for downloading a run's outputs, but they are not the persistent source archive between fresh runners.
+2. The workflow now commits only source datasets and normalized event tables; the dynamic summary remains a per-run artifact to avoid a no-op commit every hour.
+3. JMA index run history is appended only when a run adds messages or encounters failures. A successful poll with no new messages does not change the index.
+4. CSV retrieval time is stable for an unchanged catalog event. A revised source record receives a new retrieval timestamp.
+5. GeoJSON metadata is updated only when event content changes, avoiding needless changes caused only by request timestamps and URLs.
+6. A separate push-triggered workflow runs offline tests and CLI help checks. Collection and testing are separated so every code push does not create a network-data collection job.
+
+### Verification
+- Added deterministic tests for the no-op persistence behavior.
+- The push-triggered workflow file is present. The GitHub Actions run lookup did not yet return a run for the workflow-creation commit; a completed run and its logs remain unverified.
+- No statement of successful live collection is made until Actions output confirms it.
+
+### Remaining work
+- Add an append-only event revision archive to reconstruct catalog snapshots as they were observed at a past forecast issue time.
+- Build forecast targets and chronological backtesting from source data versions rather than only the current catalog snapshot.
