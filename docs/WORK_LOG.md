@@ -403,3 +403,38 @@ Add a reproducible data-quality report before attempting additional forecast mod
 - Package build/install succeeded as quake-lab 0.7.0; CLI help including `quake-lab audit --help` succeeded.
 - An additional annual magnitude-bin cross-tab and matching assertion were added in commits 5b2461b and 839c5f8.
 - GitHub Actions run 51949847132 completed successfully on the updated implementation and tests: 45 tests passed, quake-lab 0.7.0 built/installed, and all CLI help checks including audit passed.
+
+
+## 2026-12-26 — Session 010: source-separated JMA current-view catalog
+
+### Objective
+Make JMA bulletin observations usable in the same normalized analysis table as USGS without equating cross-agency event IDs or losing the bulletin history.
+
+### Files created
+- src/quake_lab/research/jma_catalog.py — selects the latest JMA bulletin state per JMA EventID, applies cancellations to the current view, and normalizes active events to the common CSV schema.
+- tests/test_jma_catalog.py — tests revision ordering, latest cancellation, later reinstatement, missing origin-time handling, and source-specific row replacement.
+
+### Files changed
+- src/quake_lab/storage.py — added atomic replacement of rows for one source while preserving all other source rows.
+- src/quake_lab/cli.py — added `quake-lab sync-jma-catalog`.
+- .github/workflows/collect.yml — rebuilds the current JMA view after every JMA collection and before the catalog audit.
+- .github/workflows/tests.yml — added a CLI help smoke check.
+- README.md, docs/DATA_SOURCES.md, docs/RESEARCH_PLAN.md — documented the source-separated combined catalog and its limits.
+- CHANGELOG.md and pyproject.toml — prepared version 0.7.2.
+
+### Design decisions
+1. JMA EventID remains a JMA-only linkage key. No cross-source event matching is inferred.
+2. Latest observation is selected by report time, then retrieval time, then archive order as a deterministic tie-breaker.
+3. If the latest observation is a cancellation, the event is omitted from the current-view CSV. The original cancellation and all earlier reports remain in the raw archive.
+4. A later valid report after a cancellation restores the event to the current view.
+5. JMA rows are replaced as a source partition, so cancellations remove stale rows without deleting USGS data.
+6. Missing origin-time observations remain in the raw archive and are counted, but are excluded from the event-time analysis table.
+
+### Verification
+- Six new offline tests cover revision selection, cancellation, reinstatement, missing origin time, preservation of USGS rows, and rejection of mixed-source replacement.
+- Full CI and live collection verification are pending.
+
+### Remaining work
+- Inspect the first post-change collection artifact and compare JMA EventID counts with the normalized JMA row count.
+- Verify repeated synchronization is idempotent and that the catalog audit reports separate USGS/JMA source counts.
+- Keep cross-agency matching as a separate research task until a defensible matching method is validated.
