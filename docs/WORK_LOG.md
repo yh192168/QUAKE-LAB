@@ -293,3 +293,24 @@ Implement a first statistical benchmark for aggregate earthquake counts while en
 - Run the updated CI suite and repair any test failures.
 - Run a backtest against the real time-stamped revision archive only when a sufficient number of eligible snapshots and complete target windows exist.
 - Compare the Gamma-Poisson baseline with a naive historical-average baseline and a time-varying model using identical issue windows.
+
+
+## 2026-12-26 — Session 007 verification update
+
+### GitHub Actions result
+- Workflow: Tests, run #45.
+- Head commit: e733d4d96373b4a20698526d0bc78d6fa26c15a3.
+- Result: success.
+- Python: 3.12.
+- Unit tests: 37 passed.
+- CLI smoke checks: quake-lab, collect, collect-jma, and backtest help commands all exited successfully.
+- Package build/install: quake-lab 0.5.0 succeeded.
+
+### Data availability check
+- The repository did not yet contain data/raw/usgs_event_revisions.jsonl, data/raw/usgs_events.geojson, or data/processed/events.csv when checked after the implementation.
+- The hourly collection workflow now commits the revision log alongside source catalogs. A real-data backtest cannot be claimed until that workflow has successfully run and accumulated sufficient time-known training history and complete target windows.
+- The initial import of any pre-existing catalog must remain marked as observation-time-unknown; it must not be retroactively used as historical model input.
+
+### Final verification note
+- The synthetic tests verify issue-time snapshot filtering and count scoring, not real-world forecast skill.
+- No real forecast result or skill claim has been produced.
