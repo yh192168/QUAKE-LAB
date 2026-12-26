@@ -2,6 +2,11 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.7.4] - 2026-12-26
+
+### Added
+- Per-source retrieval-latency sample count, median, 95th percentile, maximum, and retrieval-before-origin count.
+
 ## [0.7.3] - 2026-12-26
 
 ### Added
