@@ -2,6 +2,15 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.3.1] - 2026-12-26
+
+### Fixed
+- Persisted USGS and JMA source archives across clean GitHub Actions runners.
+- Prevented no-op USGS and JMA polls from producing unnecessary data changes.
+- Kept first retrieval timestamps stable for unchanged catalog events.
+- Added a push-triggered offline test workflow and CLI smoke checks.
+- Serialized scheduled collection runs and enabled the workflow to commit its research data.
+
 ## [0.3.0] - 2026-12-26
 
 ### Added
