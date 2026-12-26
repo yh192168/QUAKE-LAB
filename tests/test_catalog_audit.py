@@ -81,6 +81,14 @@ class CatalogAuditTests(unittest.TestCase):
             report["source_quality"]["USGS"]["valid_coordinate_pair_count"],
             2,
         )
+        self.assertEqual(
+            report["source_quality"]["JMA"]["retrieval_latency_seconds"]["median"],
+            60.0,
+        )
+        self.assertEqual(
+            report["source_quality"]["USGS"]["retrieval_latency_seconds"]["valid_pair_count"],
+            2,
+        )
         self.assertEqual(report["catalog_coverage"]["event_counts_by_utc_year"], {"2026": 3})
         self.assertEqual(
             report["catalog_coverage"]["event_counts_by_utc_year_and_magnitude_bin"],
