@@ -34,5 +34,6 @@ jobs:
           quake-lab collect --help
           quake-lab collect-jma --help
           quake-lab sync-jma-catalog --help
+          quake-lab crossmatch-candidates --help
           quake-lab backtest --help
           quake-lab audit --help
