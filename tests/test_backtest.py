@@ -161,7 +161,7 @@ class RollingBacktestTests(unittest.TestCase):
         )
         self.assertEqual(
             forecast["expected_event_count"],
-            forecast["expected_event_count"],
+            forecast["poisson_plugin_expected_event_count"],
         )
         self.assertIn("poisson_plugin_negative_log_predictive_probability", forecast)
 
