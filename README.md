@@ -1,0 +1,55 @@
+# QUAKE-LAB
+
+An open research project for earthquake activity analysis and forecast evaluation.
+
+> Important: Earthquakes cannot currently be predicted reliably by exact time, location, and magnitude. QUAKE-LAB is an experimental research system, not an earthquake-warning service. Its outputs must never be used to make safety, evacuation, or travel decisions.
+
+## Initial scope
+
+The first implementation provides:
+- Retrieval of GeoJSON events from the USGS FDSN Event Web Service.
+- Configurable Japan-area or global queries.
+- Normalized event records with UTC timestamps and source identifiers.
+- Deduplicated local GeoJSON and CSV storage.
+- Descriptive daily activity summaries.
+- Network-independent unit tests.
+- A scheduled GitHub Actions workflow that stores run outputs as artifacts.
+
+The USGS catalog is a standardized starting point, but it is not a complete substitute for the Japan Meteorological Agency (JMA) catalog, particularly for small domestic earthquakes. JMA XML integration and source reconciliation are planned next.
+
+## Quick start
+
+Requires Python 3.11 or newer. Runtime code uses only the Python standard library.
+
+    python -m pip install -e ".[dev]"
+    quake-lab collect --days 30 --region japan
+    quake-lab collect --days 7 --region global
+    python -m unittest discover -s tests -v
+
+Default outputs:
+- data/raw/usgs_events.geojson
+- data/processed/events.csv
+- reports/latest_summary.json
+
+Use --help to see all options. Data files are local outputs and are not committed by default.
+
+## Research principles
+
+1. Separate observations, derived features, hypotheses, and forecasts.
+2. Preserve source IDs, source URLs, retrieval times, and UTC event times.
+3. Never treat a detected anomaly as proof of an impending earthquake.
+4. Compare every proposed model against simple baselines.
+5. Use chronological holdouts and prevent data leakage.
+6. Report uncertainty, missing data, false alarms, and unsuccessful experiments.
+7. Do not publish actionable earthquake alerts from experimental models.
+
+## Documentation
+
+- Research plan: docs/RESEARCH_PLAN.md
+- Data sources and limitations: docs/DATA_SOURCES.md
+- Development record: docs/WORK_LOG.md
+- Change history: CHANGELOG.md
+
+## Status
+
+Early development. The current release is a data-ingestion and descriptive-analysis prototype; it does not produce earthquake predictions.
