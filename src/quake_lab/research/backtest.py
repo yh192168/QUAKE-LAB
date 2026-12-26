@@ -310,7 +310,8 @@ def rolling_origin_backtest(
     count = len(forecasts)
     summary = {
         "model": "gamma_poisson_stationary_rate_baseline",
-        "is_prediction": False,
+        "is_probabilistic_forecast": True,
+        "is_exact_earthquake_prediction": False,
         "forecast_type": "experimental_aggregate_event_count_probability",
         "issue_start_date": start_date.isoformat(),
         "issue_end_date": end_date.isoformat(),
