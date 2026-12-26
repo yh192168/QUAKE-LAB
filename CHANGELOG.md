@@ -2,6 +2,22 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- JMA high-frequency and long-term Atom feed reader.
+- Deduplicated archival of original JMA XML bulletins with content hashes and retrieval timestamps.
+- Resumable per-message index and collection-run history.
+- \`quake-lab collect-jma\` CLI command.
+- Offline tests for Atom parsing, URL validation, malformed feeds, and archive deduplication.
+- Hourly GitHub Actions collection of JMA long-term bulletins.
+
+### Changed
+- GitHub Actions now runs tests, collects USGS events, archives JMA messages, and uploads all raw artifacts.
+
+### Important limitation
+- JMA XML bulletins are archived as source documents; they are not yet parsed into physical earthquake events. No earthquake prediction model is included.
+
 ## [0.1.1] - 2026-12-26
 
 ### Added
@@ -24,4 +40,3 @@ All notable project changes are recorded here. Detailed implementation notes and
 ### Not included
 - No earthquake prediction model.
 - No official warning or alert capability.
-- No JMA XML parser yet.
