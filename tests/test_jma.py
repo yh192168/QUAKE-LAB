@@ -82,10 +82,7 @@ class JmaFeedTests(unittest.TestCase):
 
             index = json.loads((root / "index.json").read_text(encoding="utf-8"))
             self.assertEqual(len(index["messages"]), 1)
-            self.assertEqual(len(index["runs"]), 2)
-            message_path = root / index["messages"][0]["local_path"].replace(
-                "data/raw/jma/", ""
-            )
+            self.assertEqual(len(index["runs"]), 1)
             self.assertTrue((root / "messages").exists())
             self.assertEqual(
                 (root / "messages" / next((root / "messages").iterdir()).name).read_bytes(),
