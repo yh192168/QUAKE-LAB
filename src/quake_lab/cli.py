@@ -8,6 +8,7 @@ from pathlib import Path
 import sys
 
 from quake_lab.analysis import daily_summary
+from quake_lab.collectors.jma import collect_feed
 from quake_lab.collectors.usgs import build_query_url, fetch_geojson, normalize_features
 from quake_lab.storage import merge_geojson, read_csv, upsert_csv, write_json
 
@@ -18,6 +19,7 @@ def build_parser() -> argparse.ArgumentParser:
         description="Collect and summarize public earthquake catalog data.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
     collect = subparsers.add_parser("collect", help="download USGS events and update local data")
     collect.add_argument("--days", type=int, default=30, help="look-back window in days (default: 30)")
     collect.add_argument("--region", choices=("japan", "global"), default="japan")
@@ -26,6 +28,15 @@ def build_parser() -> argparse.ArgumentParser:
     collect.add_argument("--raw-path", type=Path, default=Path("data/raw/usgs_events.geojson"))
     collect.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
     collect.add_argument("--summary-path", type=Path, default=Path("reports/latest_summary.json"))
+
+    jma = subparsers.add_parser(
+        "collect-jma",
+        help="archive new JMA earthquake/volcano XML bulletins without re-downloading old messages",
+    )
+    jma.add_argument("--feed", choices=("long-term", "high-frequency"), default="long-term")
+    jma.add_argument("--timeout", type=int, default=30)
+    jma.add_argument("--max-items", type=int, default=None)
+    jma.add_argument("--data-dir", type=Path, default=Path("data/raw/jma"))
     return parser
 
 
@@ -75,12 +86,42 @@ def run_collect(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_collect_jma(args: argparse.Namespace) -> int:
+    if args.timeout < 1:
+        raise ValueError("--timeout must be at least 1")
+    if args.max_items is not None and args.max_items < 1:
+        raise ValueError("--max-items must be at least 1")
+
+    result = collect_feed(
+        feed=args.feed,
+        data_dir=args.data_dir,
+        timeout=args.timeout,
+        max_items=args.max_items,
+    )
+    print(f"Feed entries: {result['feed_entries']}")
+    print(f"New bulletins archived: {result['new_messages']}")
+    print(f"Already archived: {result['already_archived']}")
+    print(f"Index: {result['index_path']}")
+    if result["failures"]:
+        print(f"Bulletin download failures: {len(result['failures'])}", file=sys.stderr)
+        for failure in result["failures"]:
+            print(
+                f"- {failure['message_id']}: {failure['error']}",
+                file=sys.stderr,
+            )
+        return 2
+    print("Original JMA XML bulletins are archived; they are not yet interpreted as earthquake-event records.")
+    return 0
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
     try:
         if args.command == "collect":
             return run_collect(args)
+        if args.command == "collect-jma":
+            return run_collect_jma(args)
     except (RuntimeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
