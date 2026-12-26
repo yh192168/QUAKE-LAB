@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import argparse
-from datetime import datetime, timezone
+from datetime import date, datetime, time, timedelta, timezone
+import hashlib
 from pathlib import Path
 import sys
 
 from quake_lab.analysis import daily_summary
+from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.collectors.jma import collect_feed
 from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
 from quake_lab.storage import merge_geojson, read_csv, upsert_csv, write_json
@@ -38,6 +40,26 @@ def build_parser() -> argparse.ArgumentParser:
     jma.add_argument("--timeout", type=int, default=30)
     jma.add_argument("--max-items", type=int, default=None)
     jma.add_argument("--data-dir", type=Path, default=Path("data/raw/jma"))
+
+    backtest = subparsers.add_parser(
+        "backtest",
+        help="evaluate a stationary event-rate baseline using time-correct historical catalog snapshots",
+    )
+    backtest.add_argument("--revision-path", type=Path, default=Path("data/raw/usgs_event_revisions.jsonl"))
+    backtest.add_argument("--start-date", type=date.fromisoformat, required=True, help="first forecast issue date (UTC)")
+    backtest.add_argument("--end-date", type=date.fromisoformat, default=None, help="last forecast issue date (UTC); defaults to the latest completed horizon")
+    backtest.add_argument("--data-through", type=date.fromisoformat, default=None, help="latest date with outcome data; defaults to current UTC date/time")
+    backtest.add_argument("--lookback-days", type=int, default=365)
+    backtest.add_argument("--horizon-days", type=int, default=7)
+    backtest.add_argument("--step-days", type=int, default=None, help="spacing between issue dates; defaults to horizon-days")
+    backtest.add_argument("--min-magnitude", type=float, default=4.0)
+    backtest.add_argument("--min-latitude", type=float, default=20.0)
+    backtest.add_argument("--max-latitude", type=float, default=50.0)
+    backtest.add_argument("--min-longitude", type=float, default=120.0)
+    backtest.add_argument("--max-longitude", type=float, default=155.0)
+    backtest.add_argument("--prior-shape", type=float, default=0.5)
+    backtest.add_argument("--prior-rate-days", type=float, default=30.0)
+    backtest.add_argument("--output", type=Path, default=Path("reports/backtest.json"))
     return parser
 
 
@@ -123,6 +145,56 @@ def run_collect_jma(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_backtest(args: argparse.Namespace) -> int:
+    if args.lookback_days < 1 or args.horizon_days < 1:
+        raise ValueError("lookback and horizon must be at least 1 day")
+    step_days = args.step_days or args.horizon_days
+    if step_days < 1:
+        raise ValueError("--step-days must be at least 1")
+
+    now = datetime.now(timezone.utc)
+    if args.data_through is None:
+        data_through = now
+    else:
+        data_through = datetime.combine(
+            args.data_through,
+            time.max,
+            tzinfo=timezone.utc,
+        )
+    end_date = args.end_date or (data_through.date() - timedelta(days=args.horizon_days))
+    result = rolling_origin_backtest(
+        revision_path=args.revision_path,
+        start_date=args.start_date,
+        end_date=end_date,
+        lookback_days=args.lookback_days,
+        horizon_days=args.horizon_days,
+        step_days=step_days,
+        min_magnitude=args.min_magnitude,
+        min_latitude=args.min_latitude,
+        max_latitude=args.max_latitude,
+        min_longitude=args.min_longitude,
+        max_longitude=args.max_longitude,
+        data_through=data_through,
+        prior_shape=args.prior_shape,
+        prior_rate_days=args.prior_rate_days,
+    )
+
+    digest = hashlib.sha256(args.revision_path.read_bytes()).hexdigest()
+    result["source_revision_file"] = str(args.revision_path)
+    result["source_revision_sha256"] = digest
+    result["generated_at_utc"] = now.isoformat().replace("+00:00", "Z")
+    result["output_file"] = str(args.output)
+    write_json(args.output, result)
+
+    print(f"Forecast windows: {result['forecast_count']}")
+    print(f"Skipped incomplete windows: {result['skipped_incomplete_windows']}")
+    print(f"Mean Brier score: {result['mean_brier_score_any_event']:.6f}")
+    print(f"Mean predictive NLL: {result['mean_negative_log_predictive_probability']:.6f}")
+    print(f"Report: {args.output}")
+    print("This is an experimental aggregate-rate baseline, not an earthquake warning or exact prediction.")
+    return 0
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
@@ -131,6 +203,8 @@ def main() -> int:
             return run_collect(args)
         if args.command == "collect-jma":
             return run_collect_jma(args)
+        if args.command == "backtest":
+            return run_backtest(args)
     except (RuntimeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
