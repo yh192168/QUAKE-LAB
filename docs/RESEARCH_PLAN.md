@@ -23,7 +23,8 @@ The project does not claim that exact earthquake prediction is currently possibl
 - Detect duplicates, malformed records, and revisions.
 
 ### Phase 2 — quality control and descriptive analysis
-- Inspect missing values and magnitude-type changes.
+- Run the normalized-catalog audit for missing values, duplicate/conflicting IDs, malformed timestamps and coordinates, magnitude-type changes, and retrieval latency.
+- Review source-specific detection thresholds and catalog revisions; do not treat an internally clean file as proof of completeness.
 - Compare catalog event counts under multiple magnitude thresholds.
 - Produce daily/weekly counts and spatial summaries.
 - Check catalog completeness before interpreting trends.
