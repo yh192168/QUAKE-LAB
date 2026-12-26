@@ -84,7 +84,7 @@ class JmaFeedTests(unittest.TestCase):
             root = Path(directory)
             calls: list[str] = []
 
-            def fake_fetch(url: str, *, timeout: int, max_bytes: int) -> bytes:
+            def fake_fetch(url: str, *, timeout: int, max_bytes: int = jma.MAX_MESSAGE_BYTES) -> bytes:
                 calls.append(url)
                 if url == FEED_URL:
                     return ATOM_FIXTURE
