@@ -10,6 +10,7 @@ import sys
 
 from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
+from quake_lab.research.catalog_audit import audit_catalog_rows
 from quake_lab.collectors.jma import collect_feed
 from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
 from quake_lab.storage import merge_geojson, read_csv, upsert_csv, write_json
@@ -61,6 +62,13 @@ def build_parser() -> argparse.ArgumentParser:
     backtest.add_argument("--prior-shape", type=float, default=0.5)
     backtest.add_argument("--prior-rate-days", type=float, default=30.0)
     backtest.add_argument("--output", type=Path, default=Path("reports/backtest.json"))
+
+    audit = subparsers.add_parser(
+        "audit",
+        help="audit normalized catalog completeness and data-quality indicators",
+    )
+    audit.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
+    audit.add_argument("--output", type=Path, default=Path("reports/catalog_audit.json"))
     return parser
 
 
@@ -204,6 +212,31 @@ def run_backtest(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_audit(args: argparse.Namespace) -> int:
+    if not args.csv_path.is_file():
+        raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
+
+    now = datetime.now(timezone.utc)
+    result = audit_catalog_rows(
+        read_csv(args.csv_path),
+        generated_at=now,
+    )
+    result["input_file"] = str(args.csv_path)
+    result["output_file"] = str(args.output)
+    write_json(args.output, result)
+
+    print(f"Catalog records: {result['record_count']}")
+    print(f"Unique event keys: {result['unique_event_key_count']}")
+    print(f"Duplicate rows: {result['duplicate_row_count']}")
+    print(f"Conflicting duplicate rows: {result['conflicting_duplicate_row_count']}")
+    print(f"Invalid identities: {result['invalid_identity_row_count']}")
+    print(f"Invalid origin times: {result['validation']['invalid_origin_time_row_count']}")
+    print(f"Invalid magnitudes: {result['validation']['invalid_magnitude_row_count']}")
+    print(f"Audit report: {args.output}")
+    print("This audit does not certify catalog detection completeness.")
+    return 0
+
+
 def main() -> int:
     parser = build_parser()
     args = parser.parse_args()
@@ -214,6 +247,8 @@ def main() -> int:
             return run_collect_jma(args)
         if args.command == "backtest":
             return run_backtest(args)
+        if args.command == "audit":
+            return run_audit(args)
     except (RuntimeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
