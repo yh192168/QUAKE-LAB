@@ -65,6 +65,76 @@ def _magnitude_bin(magnitude: float) -> str:
     return f"{lower}.0–{lower + 1}.0"
 
 
+def _source_breakdown(
+    records: list[dict[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Summarize completeness and magnitude/time distributions per agency."""
+    grouped: dict[str, list[dict[str, Any]]] = {}
+    for row in records:
+        source = str(row.get("source") or "").strip() or "unknown"
+        grouped.setdefault(source, []).append(row)
+
+    result: dict[str, dict[str, Any]] = {}
+    for source, source_rows in sorted(grouped.items()):
+        missing = {
+            field: sum(1 for row in source_rows if _missing(row.get(field)))
+            for field in MISSING_FIELDS
+        }
+        magnitude_types: Counter[str] = Counter()
+        magnitude_bins: Counter[str] = Counter()
+        year_counts: Counter[str] = Counter()
+        year_magnitude_bins: dict[str, Counter[str]] = {}
+        invalid_origin_times = 0
+        invalid_magnitudes = 0
+        valid_coordinate_pairs = 0
+
+        for row in source_rows:
+            magnitude_type = str(row.get("magnitude_type") or "").strip()
+            magnitude_types[magnitude_type or "unknown"] += 1
+            magnitude = _number(row.get("magnitude"))
+            if not _missing(row.get("magnitude")) and magnitude is None:
+                invalid_magnitudes += 1
+            elif magnitude is not None:
+                bin_name = _magnitude_bin(magnitude)
+                magnitude_bins[bin_name] += 1
+
+            origin = _timestamp(row.get("time_utc"))
+            if origin is None:
+                if not _missing(row.get("time_utc")):
+                    invalid_origin_times += 1
+            else:
+                year = str(origin.year)
+                year_counts[year] += 1
+                if magnitude is not None:
+                    year_magnitude_bins.setdefault(year, Counter())[
+                        _magnitude_bin(magnitude)
+                    ] += 1
+
+            latitude = _number(row.get("latitude"))
+            longitude = _number(row.get("longitude"))
+            if (
+                latitude is not None and -90 <= latitude <= 90
+                and longitude is not None and -180 <= longitude <= 180
+            ):
+                valid_coordinate_pairs += 1
+
+        result[source] = {
+            "record_count": len(source_rows),
+            "missing_value_counts": missing,
+            "invalid_origin_time_row_count": invalid_origin_times,
+            "invalid_magnitude_row_count": invalid_magnitudes,
+            "valid_coordinate_pair_count": valid_coordinate_pairs,
+            "magnitude_type_counts": dict(sorted(magnitude_types.items())),
+            "magnitude_bins": dict(sorted(magnitude_bins.items())),
+            "event_counts_by_utc_year": dict(sorted(year_counts.items())),
+            "event_counts_by_utc_year_and_magnitude_bin": {
+                year: dict(sorted(bins.items()))
+                for year, bins in sorted(year_magnitude_bins.items())
+            },
+        }
+    return result
+
+
 def audit_catalog_rows(
     rows: Iterable[dict[str, Any]],
     *,
@@ -252,6 +322,7 @@ def audit_catalog_rows(
         "record_count": total,
         "unique_event_key_count": len(identity_counts),
         "source_counts": dict(sorted(source_counts.items())),
+        "source_quality": _source_breakdown(records),
         "duplicate_event_key_count": duplicate_event_keys,
         "duplicate_row_count": duplicate_rows,
         "conflicting_duplicate_row_count": conflicting_duplicate_rows,
