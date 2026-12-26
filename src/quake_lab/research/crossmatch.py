@@ -60,7 +60,10 @@ def generate_crossmatch_candidates(
 
     jma: list[dict[str, Any]] = []
     usgs: list[dict[str, Any]] = []
-    skipped: dict[str, int] = {"unknown_source": 0, "invalid_time": 0, "invalid_coordinates": 0}
+    skipped: dict[str, int] = {
+        "unknown_source": 0, "invalid_identity": 0,
+        "invalid_time": 0, "invalid_coordinates": 0,
+    }
     total = 0
 
     for row in records:
@@ -68,6 +71,10 @@ def generate_crossmatch_candidates(
         source = str(row.get("source") or "").strip().upper()
         if source not in {"JMA", "USGS"}:
             skipped["unknown_source"] += 1
+            continue
+        event_id = str(row.get("event_id") or "").strip()
+        if not event_id:
+            skipped["invalid_identity"] += 1
             continue
         origin = _time(row.get("time_utc"))
         lat, lon = _number(row.get("latitude")), _number(row.get("longitude"))
@@ -79,7 +86,7 @@ def generate_crossmatch_candidates(
             continue
         normalized = {
             "source": source,
-            "event_id": str(row.get("event_id") or ""),
+            "event_id": event_id,
             "time": origin,
             "latitude": lat,
             "longitude": lon,
