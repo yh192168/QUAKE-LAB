@@ -115,7 +115,7 @@ class JmaFeedTests(unittest.TestCase):
             self.assertTrue((root / "messages").exists())
             self.assertEqual(
                 (root / "messages" / next((root / "messages").iterdir()).name).read_bytes(),
-                BULLETIN_FIXTURE,
+                BULLETIN_FIXTURE.encode("utf-8"),
             )
 
     def test_limits_are_checked(self) -> None:
