@@ -364,3 +364,41 @@ Compare the existing Gamma-Poisson posterior predictive against a simpler Poisso
 - The new Poisson plug-in score and same-window comparison passed the automated suite.
 - The benchmark has not yet been scored against a real continuously collected catalog.
 - No operational earthquake forecast or warning capability is claimed.
+
+
+## 2026-12-26 — Session 009: normalized-catalog quality audit
+
+### Objective
+Add a reproducible data-quality report before attempting additional forecast models. The audit is designed to expose catalog inconsistencies and changes in the observed magnitude distribution, not to claim catalog completeness.
+
+### Files created
+- src/quake_lab/research/catalog_audit.py — deterministic audit engine for normalized event rows.
+- tests/test_catalog_audit.py — empty input, source counts, time coverage, magnitude bins, duplicate/conflicting IDs, missing and invalid values, timestamp ordering, and depth-range tests.
+
+### Files changed
+- src/quake_lab/cli.py — added `quake-lab audit`, with CSV input and JSON report output.
+- .github/workflows/tests.yml — added an audit CLI help smoke check.
+- README.md — documented the audit command, report location, and its limits.
+- docs/DATA_SOURCES.md — described data-quality checks and the distinction between internal consistency and external detection completeness.
+- docs/RESEARCH_PLAN.md — integrated catalog audit into the quality-control phase.
+- CHANGELOG.md and pyproject.toml — prepared version 0.7.0.
+
+### Audit outputs
+- Missing-value counts and percentages for timestamp, coordinate, depth, magnitude, magnitude type, place, and event URL fields.
+- Duplicate and conflicting (source, event_id) keys.
+- Coordinate bounds and invalid/incomplete coordinate rows.
+- Depth and magnitude validity, depth outlier counts, magnitude bins, and magnitude-type distribution.
+- Event-origin coverage by UTC year and year-by-magnitude-bin.
+- Future-origin and impossible retrieval-before-origin timestamps.
+- Event-to-retrieval latency median, 95th percentile, and maximum.
+- Explicit `no_data` status when the normalized CSV contains no records.
+
+### Interpretation limits
+- An internally consistent catalog can still omit events; the audit cannot measure source detection completeness.
+- USGS and JMA event observations are not automatically cross-matched.
+- No forecast model or real-world skill claim is inferred from audit statistics.
+
+### Verification
+- GitHub Actions run 51949749713 succeeded against the audit engine and first 45-test suite.
+- Package build/install succeeded as quake-lab 0.7.0; CLI help including `quake-lab audit --help` succeeded.
+- An additional annual magnitude-bin cross-tab and matching test were added after that run; final CI verification for the expanded suite is pending.
