@@ -314,3 +314,35 @@ Implement a first statistical benchmark for aggregate earthquake counts while en
 ### Final verification note
 - The synthetic tests verify issue-time snapshot filtering and count scoring, not real-world forecast skill.
 - No real forecast result or skill claim has been produced.
+
+
+## 2026-12-26 — Session 008: matched-mean forecast benchmark
+
+### Objective
+Compare the existing Gamma-Poisson posterior predictive against a simpler Poisson distribution without changing the estimated average event rate.
+
+### Files changed
+- src/quake_lab/research/backtest.py — added a Poisson plug-in negative log score, Brier score, per-window comparison metrics, aggregate model-comparison results, and stricter count/parameter validation.
+- tests/test_backtest.py — added Poisson scoring validation and assertions that both models are evaluated on the same windows and share the same expected event count.
+- src/quake_lab/cli.py — prints both models' Brier and count log scores and reports which has the lower value for each scoring rule.
+- README.md — documents the matched-mean comparison and cautions that it does not establish forecast skill.
+- docs/RESEARCH_PLAN.md — records the comparison design and why expected-count MAE is identical.
+- CHANGELOG.md and pyproject.toml — prepared version 0.6.0.
+
+### Experimental design
+1. Gamma-Poisson uses its negative-binomial posterior predictive distribution.
+2. The Poisson plug-in uses the exact same posterior-mean expected count as its fixed Poisson mean.
+3. Both distributions are scored against the same realized event count for every eligible issue window.
+4. Brier score compares the probability of one or more events; count negative-log score evaluates the full count distribution.
+5. Expected-count MAE is mathematically identical because the predictive means are intentionally matched. It is reported as a calibration reference rather than a discriminator.
+
+### Verification status
+- Added an offline unit test for the Poisson plug-in log score, invalid zero mean, and boolean count rejection.
+- Added a rolling-backtest assertion for shared means and presence of per-window comparator scores.
+- GitHub Actions verification is pending at the time of this entry.
+- The repository still has no persisted USGS revision archive or JMA observation table at the time of this check; no real-data forecast result is claimed.
+
+### Next experiments
+- Verify the complete test suite and CLI against the exact release commit.
+- Once timestamped collection history accumulates, run the two baselines over the same completed issue windows.
+- Then add a time-varying rate model only if the catalog-completeness audit supports it.
