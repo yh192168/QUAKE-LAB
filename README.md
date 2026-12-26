@@ -15,7 +15,7 @@ The first implementation provides:
 - Network-independent unit tests.
 - An hourly GitHub Actions collector that stores source data in the repository and attaches run outputs as artifacts.
 
-The USGS catalog is a standardized starting point, but it is not a complete substitute for the Japan Meteorological Agency (JMA) catalog, particularly for small domestic earthquakes. QUAKE-LAB also archives unique JMA Atom-feed bulletins as original XML, preserving each message ID, source URL, retrieval time, and content hash. Bulletin archival is separate from earthquake-event extraction; multiple bulletins can describe the same event.
+The USGS catalog is a standardized starting point, but it is not a complete substitute for the Japan Meteorological Agency (JMA) catalog, particularly for small domestic earthquakes. QUAKE-LAB also archives unique JMA Atom-feed bulletins as original XML, preserving each message ID, source URL, retrieval time, and content hash. Supported JMA earthquake bulletins (VXSE52, VXSE53, VXSE61) are parsed into event observations linked by Head/EventID; cancellation bulletins are retained as cancellation observations. Other message types remain archived but are not coerced into earthquake records.
 
 ## Quick start
 
@@ -30,6 +30,7 @@ Requires Python 3.11 or newer. Runtime code uses only the Python standard librar
 Default outputs:
 - data/raw/usgs_events.geojson
 - data/raw/jma/index.json and data/raw/jma/messages/*.xml
+- data/raw/jma/event_observations.json
 - data/processed/events.csv
 - reports/latest_summary.json
 
@@ -54,4 +55,4 @@ Use --help to see all options. Local manual runs write to the same data paths. T
 
 ## Status
 
-Early development. The current release collects USGS event records and archives JMA XML bulletins. JMA bulletin-to-event interpretation and forecast evaluation are not yet implemented.
+Early development. The current release collects USGS event records, archives JMA XML bulletins, and extracts a limited set of JMA hypocenter/magnitude observations. Historical catalog reconstruction, full JMA message coverage, and forecast evaluation remain under development.
