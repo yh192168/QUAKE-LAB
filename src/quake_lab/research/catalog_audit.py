@@ -56,6 +56,15 @@ def _percent(count: int, total: int) -> float:
     return round(100.0 * count / total, 3) if total else 0.0
 
 
+def _magnitude_bin(magnitude: float) -> str:
+    if magnitude < 0:
+        return "<0"
+    if magnitude >= 8:
+        return "8+"
+    lower = int(math.floor(magnitude))
+    return f"{lower}.0–{lower + 1}.0"
+
+
 def audit_catalog_rows(
     rows: Iterable[dict[str, Any]],
     *,
@@ -74,6 +83,7 @@ def audit_catalog_rows(
     magnitude_type_counts: Counter[str] = Counter()
     year_counts: Counter[str] = Counter()
     magnitude_bins: Counter[str] = Counter()
+    year_magnitude_counts: dict[str, Counter[str]] = {}
     identity_counts: Counter[tuple[str, str]] = Counter()
     first_signature: dict[tuple[str, str], tuple[Any, ...]] = {}
     conflicting_duplicate_rows = 0
@@ -106,6 +116,8 @@ def audit_catalog_rows(
 
         source = str(row.get("source") or "").strip()
         event_id = str(row.get("event_id") or "").strip()
+        if source:
+            source_counts[source] += 1
         if not source or not event_id:
             invalid_identity_rows += 1
         else:
@@ -122,8 +134,6 @@ def audit_catalog_rows(
                 conflicting_duplicate_rows += 1
             else:
                 first_signature.setdefault(key, signature)
-            source_counts[source] += 1
-
         magnitude_type = str(row.get("magnitude_type") or "").strip()
         magnitude_type_counts[magnitude_type or "unknown"] += 1
 
@@ -160,13 +170,7 @@ def audit_catalog_rows(
             invalid_magnitude_rows += 1
         elif magnitude is not None:
             magnitudes.append(magnitude)
-            if magnitude < 0:
-                magnitude_bins["<0"] += 1
-            elif magnitude >= 8:
-                magnitude_bins["8+"] += 1
-            else:
-                lower = int(math.floor(magnitude))
-                magnitude_bins[f"{lower}.0–{lower + 1}.0"] += 1
+            magnitude_bins[_magnitude_bin(magnitude)] += 1
 
         origin_time = _timestamp(row.get("time_utc"))
         if origin_time is None:
@@ -174,7 +178,12 @@ def audit_catalog_rows(
                 invalid_origin_time_rows += 1
         else:
             origin_times.append(origin_time)
-            year_counts[str(origin_time.year)] += 1
+            year_key = str(origin_time.year)
+            year_counts[year_key] += 1
+            if magnitude is not None:
+                year_magnitude_counts.setdefault(year_key, Counter())[
+                    _magnitude_bin(magnitude)
+                ] += 1
             if origin_time > now:
                 future_origin_time_rows += 1
 
@@ -275,6 +284,10 @@ def audit_catalog_rows(
             ),
             "origin_time_span_days": time_coverage_days,
             "event_counts_by_utc_year": dict(sorted(year_counts.items())),
+            "event_counts_by_utc_year_and_magnitude_bin": {
+                year: dict(sorted(counts.items()))
+                for year, counts in sorted(year_magnitude_counts.items())
+            },
         },
         "magnitude": {
             "valid_value_count": len(magnitudes),
