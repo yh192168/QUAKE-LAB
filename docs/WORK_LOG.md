@@ -346,3 +346,21 @@ Compare the existing Gamma-Poisson posterior predictive against a simpler Poisso
 - Verify the complete test suite and CLI against the exact release commit.
 - Once timestamped collection history accumulates, run the two baselines over the same completed issue windows.
 - Then add a time-varying rate model only if the catalog-completeness audit supports it.
+
+
+## 2026-12-26 — Session 008 verification update
+
+### GitHub Actions result
+- Workflow: Tests.
+- Run ID: 51948832703.
+- Tested commit: 0ce180f4553ba53b56fc44b3adab989e2a75b238.
+- Result: success.
+- Python: 3.12.16.
+- Package build/install: quake-lab 0.6.0 succeeded.
+- Unit tests: 38 passed.
+- CLI smoke checks: quake-lab, collect, collect-jma, and backtest help commands all exited successfully.
+
+### Interpretation
+- The new Poisson plug-in score and same-window comparison passed the automated suite.
+- The benchmark has not yet been scored against a real continuously collected catalog.
+- No operational earthquake forecast or warning capability is claimed.
