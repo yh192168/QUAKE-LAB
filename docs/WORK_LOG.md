@@ -438,3 +438,26 @@ Make JMA bulletin observations usable in the same normalized analysis table as U
 - Inspect the first post-change collection artifact and compare JMA EventID counts with the normalized JMA row count.
 - Verify repeated synchronization is idempotent and that the catalog audit reports separate USGS/JMA source counts.
 - Keep cross-agency matching as a separate research task until a defensible matching method is validated.
+
+
+## 2026-12-26 — Session 011: source-specific catalog quality metrics
+
+### Objective
+Prevent combined USGS/JMA totals from hiding agency-specific differences in missing fields, magnitude scales, and temporal coverage.
+
+### Files changed
+- src/quake_lab/research/catalog_audit.py — added a per-source quality section with missing-value counts, invalid origin/magnitude counts, coordinate-pair completeness, magnitude-type distributions, magnitude bins, annual counts, and annual-by-magnitude bins.
+- tests/test_catalog_audit.py — verifies source-specific magnitude and coordinate summaries.
+- README.md and docs/DATA_SOURCES.md — describe the new source-separated report.
+- CHANGELOG.md and pyproject.toml — prepared version 0.7.3.
+
+### Design decisions
+- Do not compare raw magnitude values across agencies as though magnitude scales were interchangeable.
+- Report magnitude-type counts and bins separately for each source.
+- Keep source-specific quality indicators descriptive; they do not estimate missed events or establish that one catalog is more complete.
+
+### Verification
+- Verification of the source-specific audit addition is pending CI.
+
+### Remaining work
+- Inspect the first 0.7.3 audit artifact and compare per-source coverage on the current live catalog.
