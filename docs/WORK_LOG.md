@@ -481,3 +481,13 @@ Measure source-specific reporting delay separately, rather than allowing a combi
 
 ### Verification
 - CI verification is pending.
+
+
+### Verification addendum — Sessions 010–012
+- GitHub Actions test run 51952978452 completed successfully on package version 0.7.4.
+- The full suite reported 52 tests passed; package build/install and all CLI help smoke checks passed.
+- Collection run 51952978545 completed successfully, including USGS collection, JMA archive parsing, JMA current-view synchronization, catalog audit, repository persistence, and artifact upload.
+- The synchronized normalized CSV contains 45 source-separated rows: 11 USGS and 34 JMA. The JMA archive contains 38 bulletin observations across 34 JMA EventIDs; all 34 latest states were active, with no cancellation or missing-origin exclusions in this sample.
+- The combined catalog audit reported 45 unique source/event keys, zero duplicate rows, zero conflicting duplicate rows, zero invalid identities, zero invalid origin timestamps, and zero invalid magnitudes.
+- Current sample magnitude reporting differs by source: JMA rows use Mj and span the 1.0–6.0 bins; USGS rows use mb and span the 4.0–6.0 bins. These are agency-specific catalog samples and are not a completeness comparison or evidence that one source is more accurate.
+- Cross-agency event matching remains intentionally unimplemented; the 45 rows are source records, not a claim of 45 distinct physical earthquakes.
