@@ -43,13 +43,19 @@ def run_collect(args: argparse.Namespace) -> int:
         end=started,
     )
     payload = fetch_geojson(url, timeout=args.timeout)
+    retrieved_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     records = normalize_features(payload)
+    for record in records:
+        record["retrieved_at_utc"] = retrieved_at
 
     raw_total = merge_geojson(args.raw_path, payload)
     csv_total = upsert_csv(args.csv_path, records)
     summary = daily_summary(read_csv(args.csv_path))
     summary.update({
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "request_started_at_utc": started.isoformat().replace("+00:00", "Z"),
+        "retrieved_at_utc": retrieved_at,
+        "query_url": url,
         "source": "USGS FDSN Event Web Service",
         "query_region": args.region,
         "query_days": args.days,
