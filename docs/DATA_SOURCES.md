@@ -7,15 +7,16 @@
 - Output format: GeoJSON FeatureCollection.
 - Time handling: request and normalize event times in UTC.
 - Initial Japan query rectangle: latitude 20–50, longitude 120–155.
-- Initial query limit: 20,000 events per request.
+- Maximum query page size: 20,000 events per request.
+- Pagination: 1-based offset is used to fetch all pages.
 
-The service supports time, geographic rectangle, magnitude, ordering, and output-format parameters. See the official documentation before changing request behavior.
+The service supports time, geographic rectangle, magnitude, event type, ordering, limit, and offset parameters. The official API documentation explicitly caps limit at 20,000 and defines offset as the 1-based starting event number. QUAKE-LAB sets eventtype=earthquake so non-earthquake event types are excluded.
 
 ### Limitations
 
 USGS is an international catalog, not the domestic authority for every Japanese earthquake. Event detection, magnitude thresholds, reporting practices, and later catalog revisions can affect apparent rates. The broad Japan rectangle is only a geographic filter. It does not represent a tectonic region or administrative boundary.
 
-A request that reaches the 20,000-event limit may be incomplete. The collector emits a warning in that case. Large historical downloads should be split into smaller time windows.
+The FDSN service limits each query to 20,000 events and provides a 1-based offset parameter. QUAKE-LAB now requests consecutive pages in origin-time order, combines the records, and records page count and the catalog-reported total. If a query returns an incomplete page sequence or hits the configured maximum number of pages, collection fails rather than quietly presenting a truncated catalog.
 
 ## Japan Meteorological Agency (planned)
 
