@@ -18,7 +18,7 @@ import xml.etree.ElementTree as ET
 PARSER_VERSION = 1
 SUPPORTED_CODES = {"VXSE52", "VXSE53", "VXSE61"}
 COORDINATE_RE = re.compile(
-    r"^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?|/)$"
+    r"^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?|[+-]/|/)$"
 )
 
 
@@ -75,7 +75,7 @@ def parse_coordinate(value: str) -> dict[str, float | str | None]:
         }
 
     depth_km: float | None = None
-    if depth_raw != "/":
+    if depth_raw not in {"/", "-/", "+/"}:
         depth_m = float(depth_raw)
         if math.isfinite(depth_m):
             # ISO 6709 encodes depth as a negative altitude below the surface.
