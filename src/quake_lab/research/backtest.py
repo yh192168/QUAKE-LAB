@@ -187,6 +187,7 @@ def rolling_origin_backtest(
     max_latitude: float = 50.0,
     min_longitude: float = 120.0,
     max_longitude: float = 155.0,
+    minimum_training_events: int = 5,
     data_through: datetime | None = None,
     snapshot_loader: Callable[[Any, datetime], list[dict[str, Any]]] | None = None,
     actual_features: list[dict[str, Any]] | None = None,
@@ -212,6 +213,8 @@ def rolling_origin_backtest(
             raise ValueError(f"{name} must be at least 1")
     if min_magnitude < -2 or not math.isfinite(min_magnitude):
         raise ValueError("min_magnitude must be finite and at least -2")
+    if minimum_training_events < 0:
+        raise ValueError("minimum_training_events must be non-negative")
     if not (
         -90 <= min_latitude < max_latitude <= 90
         and -180 <= min_longitude < max_longitude <= 180
@@ -233,6 +236,7 @@ def rolling_origin_backtest(
 
     forecasts: list[dict[str, Any]] = []
     skipped_incomplete = 0
+    skipped_insufficient_training = 0
     issue_day = start_date
     while issue_day <= end_date:
         issue_time = datetime.combine(issue_day, time.min, tzinfo=timezone.utc)
@@ -254,6 +258,11 @@ def rolling_origin_backtest(
             min_longitude=min_longitude,
             max_longitude=max_longitude,
         )
+        if training_count < minimum_training_events:
+            skipped_insufficient_training += 1
+            issue_day += timedelta(days=step_days)
+            continue
+
         actual_count = count_events(
             actual_features,
             start=issue_time,
@@ -295,7 +304,7 @@ def rolling_origin_backtest(
 
     if not forecasts:
         raise ValueError(
-            "no completed forecast windows; move the issue dates earlier or increase data_through"
+            "no eligible forecast windows; check the completed target range and minimum training-event threshold"
         )
 
     count = len(forecasts)
@@ -316,9 +325,11 @@ def rolling_origin_backtest(
             "min_longitude": min_longitude,
             "max_longitude": max_longitude,
         },
+        "minimum_training_events": minimum_training_events,
         "prior": {"shape": prior_shape, "rate_days": prior_rate_days},
         "forecast_count": count,
         "skipped_incomplete_windows": skipped_incomplete,
+        "skipped_insufficient_training_windows": skipped_insufficient_training,
         "mean_brier_score_any_event": sum(
             item["brier_score_any_event"] for item in forecasts
         ) / count,
