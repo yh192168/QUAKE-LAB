@@ -2,6 +2,12 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.7.3] - 2026-12-26
+
+### Added
+- Per-source audit summaries for missing values, invalid time/magnitude values, coordinate completeness, magnitude-type distributions, magnitude bins, and annual event counts.
+- Year-by-magnitude breakdowns split by source to avoid masking agency-specific catalog differences.
+
 ## [0.7.2] - 2026-12-26
 
 ### Added
