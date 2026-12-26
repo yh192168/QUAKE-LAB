@@ -248,3 +248,48 @@ Convert selected JMA earthquake bulletins into source-linked event observations 
 - Inspect actual JMA sample messages for all supported codes and add fixtures from the official sample set.
 - Add a deterministic earthquake-event observation model that reconciles JMA and USGS only when evidence supports a match; otherwise keep source catalogs separate.
 - Build a catalog-completeness audit before any forecast training.
+
+
+## 2026-12-26 — Session 007: probabilistic baseline and rolling-origin backtest
+
+### Objective
+Implement a first statistical benchmark for aggregate earthquake counts while enforcing historical information cutoffs and a minimum training sample.
+
+### Files created
+- src/quake_lab/research/backtest.py — region/magnitude event counting, Gamma-Poisson posterior predictive distribution, negative-binomial count scoring, rolling-origin evaluation.
+- tests/test_backtest.py — event window/region filters, forecast probability invariants, proper count score, post-issue catalog-revision leakage, incomplete target windows, and invalid parameter tests.
+
+### Files changed
+- src/quake_lab/cli.py — added backtest command, date range, lookback, horizon, region, magnitude, prior, minimum training-event, and output controls. The report records the exact input revision-log SHA-256.
+- .github/workflows/collect.yml — added data/raw/usgs_event_revisions.jsonl to persistent commits and workflow artifacts.
+- .github/workflows/tests.yml — added a CLI help smoke check for backtest.
+- README.md — documented the backtest and the requirement for continuously collected history.
+- docs/RESEARCH_PLAN.md — specified the baseline, issue/target windows, metrics, and leakage rules.
+- docs/DATA_SOURCES.md — documented the revision archive's observed-at timestamps and legacy unknown-time records.
+- CHANGELOG.md and pyproject.toml — recorded release 0.5.0.
+- docs/WORK_LOG.md — appended this session.
+
+### Model specification
+- Forecast target: count of catalog earthquakes at or above a configured magnitude, inside a fixed geographic rectangle, over a fixed future horizon.
+- Model: Gamma-Poisson stationary-rate baseline; posterior predictive event counts follow a negative-binomial distribution.
+- Default prior: Gamma(shape=0.5, rate=30 days).
+- Default training window: 365 days; default horizon and issue spacing: 7 days.
+- Default minimum eligible training sample: 5 events.
+- Metrics: Brier score for any event, negative log predictive probability for the realized count, and MAE of expected counts.
+
+### Leakage controls
+1. Model inputs are reconstructed separately at each issue timestamp using the append-only revision log.
+2. Catalog versions observed after issue time cannot enter that issue's training snapshot.
+3. Imported legacy event records without a trustworthy observation time are excluded from training by default.
+4. Only fully elapsed target windows are scored.
+5. The final report records the revision input SHA-256 so the experiment can be reproduced against the same data version.
+
+### Verification
+- Added deterministic synthetic tests, including a case where an event is revised above the magnitude threshold only after the forecast issue time; the old version must remain in the training input.
+- GitHub Actions unit tests and CLI smoke checks are configured. The new backtest code's remote test run is pending and will be recorded after Actions completes.
+- This model is a baseline only. No forecast skill has been demonstrated.
+
+### Remaining work
+- Run the updated CI suite and repair any test failures.
+- Run a backtest against the real time-stamped revision archive only when a sufficient number of eligible snapshots and complete target windows exist.
+- Compare the Gamma-Poisson baseline with a naive historical-average baseline and a time-varying model using identical issue windows.
