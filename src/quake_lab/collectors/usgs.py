@@ -132,9 +132,10 @@ def fetch_geojson_pages(
             else:
                 anonymous_features.append(feature)
 
+        # The catalog-reported count is informative, but do not use it as a
+        # termination condition: it can be stale while the catalog is updated.
+        # A short or empty final page is the only reliable stop signal here.
         if not page_features or len(page_features) < page_size:
-            break
-        if reported_total is not None and offset + len(page_features) - 1 >= reported_total:
             break
         offset += len(page_features)
     else:
@@ -160,6 +161,7 @@ def fetch_geojson_pages(
         "reported_total": reported_total,
         "unique_event_ids": len(features_by_id),
         "events_without_id": len(anonymous_features),
+        "completed_with_short_page": True,
     }
     combined["metadata"] = metadata
     return combined
