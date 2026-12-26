@@ -29,10 +29,30 @@ ATOM_FIXTURE = b"""<?xml version="1.0" encoding="UTF-8"?>
 </feed>
 """
 BULLETIN_FIXTURE = b"""<?xml version="1.0" encoding="UTF-8"?>
-<Report xmlns="http://xml.kishou.go.jp/jmaxml1/">
-  <Control><Title>Earthquake Information</Title></Control>
-  <Head><Title>Earthquake Information</Title></Head>
-  <Body />
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/"
+        xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/">
+  <Control><Title>地震情報</Title><DateTime>2026-12-26T20:40:00+09:00</DateTime></Control>
+  <Head>
+    <Title>震源・震度に関する情報</Title>
+    <ReportDateTime>2026-12-26T20:40:00+09:00</ReportDateTime>
+    <TargetDateTime>2026-12-26T20:35:00+09:00</TargetDateTime>
+    <EventID>20261226203500</EventID>
+    <InfoType>発表</InfoType>
+    <InfoKind><Code>VXSE53</Code></InfoKind>
+    <Serial>1</Serial>
+  </Head>
+  <Body>
+    <Earthquake>
+      <OriginTime>2026-12-26T20:35:00+09:00</OriginTime>
+      <Hypocenter>
+        <Area>
+          <Name>駿河湾</Name>
+          <jmx_eb:Coordinate description="北緯３５．０度 東経１３９．０度 深さ１０ｋｍ">+35.0+139.0-10000</jmx_eb:Coordinate>
+        </Area>
+      </Hypocenter>
+      <jmx_eb:Magnitude type="Mj">4.2</jmx_eb:Magnitude>
+    </Earthquake>
+  </Body>
 </Report>
 """
 
@@ -83,6 +103,15 @@ class JmaFeedTests(unittest.TestCase):
             index = json.loads((root / "index.json").read_text(encoding="utf-8"))
             self.assertEqual(len(index["messages"]), 1)
             self.assertEqual(len(index["runs"]), 1)
+            self.assertEqual(first["parsed_messages"], 1)
+            self.assertEqual(first["new_event_observations"], 1)
+            observations = json.loads(
+                (root / "event_observations.json").read_text(encoding="utf-8")
+            )["observations"]
+            self.assertEqual(len(observations), 1)
+            self.assertEqual(observations[0]["earthquake_id"], "20261226203500")
+            self.assertEqual(observations[0]["magnitude"], 4.2)
+            self.assertEqual(second["new_event_observations"], 0)
             self.assertTrue((root / "messages").exists())
             self.assertEqual(
                 (root / "messages" / next((root / "messages").iterdir()).name).read_bytes(),
