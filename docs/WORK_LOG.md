@@ -520,3 +520,13 @@ Investigate potential JMA/USGS correspondences without treating nearby events as
 
 ### Remaining work
 - Inspect the first candidate artifact; review each candidate against the original source records and assess ambiguity before considering any validated linkage dataset.
+
+
+### Verification addendum — Session 013
+- Package version 0.8.0 installed successfully in GitHub Actions.
+- Test workflow run 51953289136 completed successfully: 60 unit tests passed and all CLI help smoke checks passed.
+- Collection workflow run 51953289147 completed successfully, including the new cross-agency candidate report step and artifact upload.
+- The live normalized sample contained 34 JMA rows and 11 USGS rows. The default 120-second / 75-km candidate gate produced 7 pairs, involving 7 JMA rows and 7 USGS rows; 27 JMA and 4 USGS rows had no candidates. No ambiguous candidate pairs were flagged.
+- Candidate examples included close time/space pairs such as JMA 20261225080035 vs USGS us7000u8dl (23.005 seconds, 6.857 km), and less spatially close pairs such as JMA 20261221155403 vs USGS us7000u7k7 (6.166 seconds, 50.193 km). This illustrates why the report is for manual review only.
+- All candidate pairs retain original source identifiers and URLs. No source records were merged. The normalized catalog audit remained at 45 unique source/event keys, with zero duplicates, invalid identities, invalid origin times, or invalid magnitudes.
+- Artifact inspected: reports/crossmatch_candidates.json from the successful collection run. The report includes thresholds, all pairwise candidate metrics, mutual-best ranking flags, and ambiguity flags.
