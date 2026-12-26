@@ -33,3 +33,4 @@ jobs:
           quake-lab --help
           quake-lab collect --help
           quake-lab collect-jma --help
+          quake-lab backtest --help
