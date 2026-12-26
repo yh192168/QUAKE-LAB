@@ -12,7 +12,7 @@
       "sha256": "40f02db65ffbd002d9a2f80b1444052b1926156e6ee45affa03dab25bae813e3",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 46031,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -27,7 +27,7 @@
       "sha256": "fd9ef2aaa15f271fa9f77f41dd0e4ef69459de8e5eadc793ec5e6601f9ad0d1a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21034,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -42,7 +42,7 @@
       "sha256": "cc33736427f971232ddfe67aaca948b6c0698b072257cab299bfde28bd59c9be",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22725,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -57,7 +57,7 @@
       "sha256": "b40a10b139508b42d92ec52d5725384c2dcf150e6d3e5e4c9e83eedc5af80792",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 40754,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -72,7 +72,7 @@
       "sha256": "27ac1ddef36b769c0cc2e09be1ccc0362ba760d205415d583c69c022a67ab3ad",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29087,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -87,7 +87,7 @@
       "sha256": "e91f7c8a77c597ea166155a3642dec5923a085178ada011eee85e66bc2434b28",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23232,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -102,7 +102,7 @@
       "sha256": "0ce1205cb0741ec2a6e4bb41f91ea336b48ae79cf825981496059780a4027113",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 41879,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -117,7 +117,7 @@
       "sha256": "e182ad575f97d2bbea7d44bc0db840ca71aced9e64739de5f01cd7c9f2119c57",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29592,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -132,7 +132,7 @@
       "sha256": "2412382fbe41ebefe350116d0500910fb4c256c2ed294329bd39d3c084dc79d9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 49148,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -147,7 +147,7 @@
       "sha256": "5ae20180ccffea2173cb41c8db9d4fed4c837bd22ed00fba3865378c93ac9962",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22521,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -162,10 +162,12 @@
       "sha256": "c3d6bbe9b860dd5f8d6ff51f20e7255bbdd791740e1faf296417224842e27fa5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2356,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "7381b4c187b69f41bd9c3542cfcf91d93042486956a84442a89d7842dbd43d10"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261226050031_0_VFVO53_010000.xml",
@@ -177,7 +179,7 @@
       "sha256": "adf99319bd3937ad07a143eb477e771c882ae89c149c552efade411e5e9e88f2",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29410,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -192,7 +194,7 @@
       "sha256": "4a2233f01468da893618e09ceb03196c5cefc33eb771c1de8ff32fd0babeaa81",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 51002,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -207,7 +209,7 @@
       "sha256": "c430753edc0efeca0fbd30e04c16a9ca3a260b024099bbb531117b74af20287b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23705,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -222,7 +224,7 @@
       "sha256": "77f825847cfe1c69b716a13292d006153139585036189b3971e172af7446f821",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23433,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -237,7 +239,7 @@
       "sha256": "776db71a76f1aeb9d7aa902e7a292ca2e2990f93bcbcd2fd5d20e7bac0d52a7c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 43158,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -252,10 +254,12 @@
       "sha256": "28cf69d23f43eba42cbd2b8c40e89f520e00dda23e3acec373151a4f68280dc5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 10330,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "9ee237458f596b9a45be1da03025f17187a5fac82e6c52429a203b13a83d0ad3"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261226020034_0_VFVO53_010000.xml",
@@ -267,7 +271,7 @@
       "sha256": "01d5c53cd422473f45eab3f27e175c6205ad4e6c01613338bcf63fcdf4207fe8",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 53371,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -282,7 +286,7 @@
       "sha256": "81b6f13c210a3b0d5ad01a9398f7edeb199231d154d2c64735a7077f980aecad",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24779,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -297,7 +301,7 @@
       "sha256": "5a9d5f12aba9ee6fced69c5b92b9f6b8ccd11e654e1b9079c279fbe704e4de7b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23976,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -312,7 +316,7 @@
       "sha256": "cf83ccab2d8741d2514467f3cd64cf43fbbbc66218f1e25d756b55e49d8468cc",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 43697,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -327,7 +331,7 @@
       "sha256": "3e989379f1ce0187f3aa9f8b517612e7c24314939df58345bb5ba185d35b8c45",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30125,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -342,10 +346,12 @@
       "sha256": "239b515a3b6d4fd11da8cfc129debfa7d586227eb78af2ff9e2291a376d6856b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 6254,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "65931d5fa051eb77ee0afb50df6a754420acd6e30aa038f9d57bce3b09ca5837"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261226003445_0_VXSE53_270000.xml",
@@ -357,10 +363,12 @@
       "sha256": "63a99a17e03b098bd7aa63c5a1a085361346211323db43d180c4108408a9f9b7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2350,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "ed08c27b711941d1734c7a97ed3d64a1fab35e4e9bb6b4498fded72e1651475f"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261225230043_0_VFVO53_010000.xml",
@@ -372,7 +380,7 @@
       "sha256": "b2b929a2f47e5771d768cb36c6ef36d4927f63a7ab17af8f4618d94210efefc3",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24669,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -387,7 +395,7 @@
       "sha256": "dadddc8ddce7343e0e9c540c2bd5d04b3566546937d3da578b93b8dc58ea479e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 44311,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -402,7 +410,7 @@
       "sha256": "4e9d0a609119543132704da4558a7974c5a8ea260bf143e082658fd16aa95fee",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29975,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -417,7 +425,7 @@
       "sha256": "bed51f186202d665350e55a7f315e30aa67e240e38aacfd38fb42dff94918952",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 53816,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -432,7 +440,7 @@
       "sha256": "627d53408eeb2378896b581a2d841830a3785fbc0e711d0ba1b9ed6cb57208fb",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26367,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -447,7 +455,7 @@
       "sha256": "39d0f186c75216abc3b0b2beb19d247182026b9eef5e76bdc3fd798f5feffe9c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 55512,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -462,7 +470,7 @@
       "sha256": "5877f819fcd4380e84e9df54f3e739945513b81a03ee7574b0c4568cbe7e05a0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26305,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -477,7 +485,7 @@
       "sha256": "c80188d67a1c3170a0daea9b170f22a4e1ac88171f59861fc2ff6bd1b951340a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24921,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -492,7 +500,7 @@
       "sha256": "970ccd3df98c12b1b740a3b8a2f94c07a137dbfcd3cf9da842d726c1ba7e0aa0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 46048,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -507,7 +515,7 @@
       "sha256": "be6beaffcf33a3722b5c88647049257aa3c334eca726ebf455acdede028afe24",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29536,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -522,7 +530,7 @@
       "sha256": "5491eec6fa1bfd13312457700292bc5a3ffa52fb1dcc2db90056c2bd917c4613",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27337,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -537,7 +545,7 @@
       "sha256": "e06e1512b98804ea2bafda4d30ae64a2ba1e37f892600b12ce2db809e16495cf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25740,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -552,7 +560,7 @@
       "sha256": "97c77ad792e625a2b2ba8a2a548e0cbb303bf07e6fee63c23726601bf4bf4d5b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 45346,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -567,7 +575,7 @@
       "sha256": "e6fb849713127ad04986411fe95d4b356ad7ce0336b5897477765898d7ffd08f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29138,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -582,7 +590,7 @@
       "sha256": "47be77bf332d6ae8293d50d3364695bae8fd2da21e2a328b17fd314d40cd3fbc",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 55148,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -597,7 +605,7 @@
       "sha256": "167e8c8e59e22fda1a5bddc64b39f06472cd934acd9e17e4755dbb88123e51ed",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25270,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -612,7 +620,7 @@
       "sha256": "8bbe5bff0f0bf9a780a7036f1de48c609191b5e9a7b599faa14541a9c542c848",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 45587,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -627,7 +635,7 @@
       "sha256": "61a5372a4426c242b64545c7f8f29582d23327100408e42381d9dddaeab5eae1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29393,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -642,7 +650,7 @@
       "sha256": "ab6c659a1edfa828746be113afb03b457a41b2f049633de77e2e9bfd34702787",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 56709,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -657,7 +665,7 @@
       "sha256": "7f6e7ada1997ecdde67e7274a2db55b906fee769704fe8119bf7414bef0b70dc",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27444,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -672,10 +680,12 @@
       "sha256": "700642a2371159fb7b2de573cac6ad28d3394a3c16ea1ed8a72fc15607a4e003",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 12876,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "7e8f662a87244302d439d89cc4cf6aac780d207fd284af31cd337b0270e34d53"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261225125133_0_VXSE52_270000.xml",
@@ -687,10 +697,12 @@
       "sha256": "55275b77ea6b6e13ef3c17026b48bd1593fa6eddaed1318187c715223bc645d6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1650,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE52",
+      "event_observation_ids": [
+        "9584f372a65e7a58d3ccd12e50061f5291f43aae9b1ee01e7b06ba3266ffbe21"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261225125037_0_VXSE51_010000.xml",
@@ -702,9 +714,9 @@
       "sha256": "956843c0ec0a110cb40941326b95ad51a17844786477d535fe31364621271814",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1804,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
+      "message_type_code": "VXSE51",
       "event_observation_ids": []
     },
     {
@@ -717,7 +729,7 @@
       "sha256": "14de3622a3f0aef7fc0ee7d62f87804312f66d9bf7ad001dde56afbe0a1e3de9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 46090,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -732,7 +744,7 @@
       "sha256": "a8c53e417450a4eea73a01ea4f6008f69d084ed5567b98f792e98860508fdccb",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29791,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -747,7 +759,7 @@
       "sha256": "a5425f309d5a6d0bbae6c917cc0499cd9527dd6e61afdbe129cb82a660738dc9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 55673,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -762,7 +774,7 @@
       "sha256": "91fb236a14b14ed0bfa391672b2814cb742c1018f9c3614e4aa27164fa091bca",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 28025,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -777,7 +789,7 @@
       "sha256": "ed093450ec984353fe5514170c736ebf6d9fcecbfe1db167c545df28bb0618d0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25500,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -792,10 +804,12 @@
       "sha256": "88de70d5a1875a010410f427116ef12df1fa58e176f42ef1ffcff12f4906b608",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3049,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "e96ce6422ba59ef104a57d53c67291f33e9e494fa4e5f1c49e7804d693d61280"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261225080030_0_VFVO53_010000.xml",
@@ -807,7 +821,7 @@
       "sha256": "c735ff5f5486f2c8e63f4b2b8e08f6975819d7f7cccef948d6026f055ababbb6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30109,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -822,7 +836,7 @@
       "sha256": "0a701dd0f933588ba0c8578e498e1e72f83586fefc57e93e61ea14423b8c752f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 56016,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -837,7 +851,7 @@
       "sha256": "ba7ca875527dfba4975cd7ffd6891cb02d64ce8ffca40f334f80e31dc216a291",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 28403,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -852,7 +866,7 @@
       "sha256": "d797464c195187284d82f94132a9afa9ab8d2722ccfce065d2098bd50ba8c76d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25608,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -867,7 +881,7 @@
       "sha256": "ebe3ebb0aeaf04c6aa781b71ea48bbb44f5326d72bc28fa435ad48b00607484c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 45440,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -882,7 +896,7 @@
       "sha256": "f185f2069d87473aa8824945cc81b567b028db7092bf8a145d6db1f4501e8fb1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4740,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -897,7 +911,7 @@
       "sha256": "5c27ff5e6de123787a3670c98324ea4df763f8c959962521dfd6e26cccae7f6d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4676,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -912,7 +926,7 @@
       "sha256": "d25883c806a097106401e1b37ae4cf24402e08cccca8c44555e1ed668d6b95a0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3879,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -927,7 +941,7 @@
       "sha256": "16d5234d5270f850af172a8234d65bebb36b7cfac9bddb916f8dc9bc4ef55e0f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 5708,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -942,7 +956,7 @@
       "sha256": "6da5fc7fed6ee87ae3bbe56bc5ad39b09661cf95ec8d1c65f63fd61649610f7f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 5184,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -957,7 +971,7 @@
       "sha256": "e25065797b54680a763652a8876377d0cc48ac98823dcb02784cb7921023e5de",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3722,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -972,7 +986,7 @@
       "sha256": "3c68f03217e1ba4e1b865635ab286683d65171c87ad0bbc7986e29daa815babf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3660,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -987,7 +1001,7 @@
       "sha256": "8a90bc78950213fb90bda1808f1ccdd67ee39ba34ec7b37c41c0f8d3268326e9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4039,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1002,7 +1016,7 @@
       "sha256": "724e96238f0617665622f4bd61ae3a500f296eb4cb554c2db8b364d52146e5a0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30045,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1017,7 +1031,7 @@
       "sha256": "82218f3d35df08a058e6afd3cb9e295018392896ba89009e3c8041e222feaaec",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 53650,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1032,7 +1046,7 @@
       "sha256": "9f64392495457ee44f6c74b76feb20b4e7fa01b1f0bd67fbf2fa7aaf433de500",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27982,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1047,7 +1061,7 @@
       "sha256": "87be45f74b1d8ebbaf0944683ecc055496432565d4a8ae867f7ee13b2904244a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 44484,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1062,7 +1076,7 @@
       "sha256": "fa5ed1efcbcb9d0d41f80ba7d0465984be82544e4939677ebd132120e73cab7f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25305,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1077,7 +1091,7 @@
       "sha256": "97d0506d3056516c74c9699cb1d96dcf38232ab79eac99996d05ec6c268a465c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25297,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1092,7 +1106,7 @@
       "sha256": "82833af6ece47f644fe6d21773b3bad66db6755df9cb31ead5464f58d0c51de4",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 43648,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1107,7 +1121,7 @@
       "sha256": "b4b4ea0fe3edf9d8f04f2a89347e0c3b7b74f4d4cb2a073d196c3dcb93394bc7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29811,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1122,7 +1136,7 @@
       "sha256": "f2555eecd060ddf973164d17147cc99fe112244bc55157a73e69fc064503ab79",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27681,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1137,7 +1151,7 @@
       "sha256": "6d4bbdd1057b8b2ee68b5daee6b934420ddb4b848d773f7239e7f7abf0a6cabf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 50966,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1152,10 +1166,12 @@
       "sha256": "856ecad89baedf7bd6bc7bf72969212c46942712eb33c648dc8dc213805a7ff1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 82875,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "228811f009e69e6a82a962316e8ce4589997a71a68c3ff47c4c1b8a2a6e0a2cc"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224230507_0_VXSE53_010000.xml",
@@ -1167,10 +1183,12 @@
       "sha256": "aa0c35acb7369842c1c9ab58997e0f8466f61524161dbc36bf07fc648c9dc28e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 78470,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "28016cdc04b77a338f23675adf6458b1daa217a9736a35281f8b7f1f15215e62"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224230321_0_VXSE52_010000.xml",
@@ -1182,10 +1200,12 @@
       "sha256": "029e4cd9585cbac85c32747fe57f970cb1fa9befec8bd652156aad52b5e96b22",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1642,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE52",
+      "event_observation_ids": [
+        "bca305ec1ab2af6aaf1ce9489b855d2838ec1741006e47aea7fb7b7b2551aa82"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224230307_0_VXSE51_010000.xml",
@@ -1197,9 +1217,9 @@
       "sha256": "58d5eacaa19b411ee3cf9e2e2bc9dad32952d704a3c0ad75c79b5ae4540992c4",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1956,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
+      "message_type_code": "VXSE51",
       "event_observation_ids": []
     },
     {
@@ -1212,9 +1232,9 @@
       "sha256": "293182d668cb2a86b478f743cd62b42b279d21b66d9cb21628cbcb8a61740eee",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1810,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
+      "message_type_code": "VXSE51",
       "event_observation_ids": []
     },
     {
@@ -1227,7 +1247,7 @@
       "sha256": "6dcecab47caa4926646839b02d17f56d3d1ba54f6ec5c7448d3292b2dfb8a20a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 53069,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1242,7 +1262,7 @@
       "sha256": "93217747db7d3013e53e8d512b1983055202734654fbb1f8d80f526bd1b39da3",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26689,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1257,7 +1277,7 @@
       "sha256": "e38a6880a39c6cffaf21ff1c067ec9ecf99aee7d37fd7d4d9fac6270464c56cd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24903,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1272,7 +1292,7 @@
       "sha256": "6829e53d591ceec4569e531a686320567a6538c99a9f0e6bbfe8a833a7fe9324",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 46248,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1287,7 +1307,7 @@
       "sha256": "83b23fc1ce2f754a132fa3ee99755f1a240df24d6d43ba43d9f323abf069ada0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29420,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1302,10 +1322,12 @@
       "sha256": "53d259ee008f9ff2eafc82af6ec3d159801605df09c35a384b54b471051c1dd6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 11617,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "bde00d8eb99a2e6df169b6f46e155e6226ffa018ed8148c0e67fd577899a3993"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224200030_0_VFVO53_010000.xml",
@@ -1317,7 +1339,7 @@
       "sha256": "1145da5158313ecbd6e7fc446e53e0e1103c63b6266494ae8f40200db790c598",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30279,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1332,7 +1354,7 @@
       "sha256": "c4ec3285876df70cdc23e1da41e061f7b35cb47e0ddcde78f347b9493ef11469",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 58879,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1347,7 +1369,7 @@
       "sha256": "fac96c586793d4d06199417706d204c4c3a7cbd5712c88050abe87d937c7f1ae",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26233,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1362,7 +1384,7 @@
       "sha256": "6b4e38db90efb314f3ce37071d92f73c505195b76195997978cf8c5f401621e9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24006,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1377,7 +1399,7 @@
       "sha256": "e6d2d2774d643b4d6a78cefdde148d242a57dd7eeb6e0f2e1272dcf394535a28",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 48124,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1392,7 +1414,7 @@
       "sha256": "3864b04995a2181fe25b5ca3fe788f185724cf321685764095572299c8685d97",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 59725,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1407,7 +1429,7 @@
       "sha256": "9f5beea003fa8f8346c6b3ef11a1a808009001beec2998092804e8717c6e4cbd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24875,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1422,7 +1444,7 @@
       "sha256": "5ab9d0533b204146ca495d9fbbba4424b04d92674e09e2bb5f144216d5f9ac93",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23025,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1437,7 +1459,7 @@
       "sha256": "3a1068d031a8baef0ac530c7bcd47eb5bf4f7bac7dafa413463c22aa0fbfe2a0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 49636,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1452,7 +1474,7 @@
       "sha256": "7e21225ce6f948e19ad5e438617324aaa7cc6de88444c823608c140415cb6ee2",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29852,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1467,7 +1489,7 @@
       "sha256": "9debd34324872fc30bfe7aab170a9bd7f51f7a4c6422a932823bebccfdef7363",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 49338,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1482,7 +1504,7 @@
       "sha256": "ac33e1d66b5e8e1771d1a80e2a40eefb6ba9480efe4011234eb8cfa3b4d867bb",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30112,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1497,7 +1519,7 @@
       "sha256": "129d61e915409986ce20a8c4d41080d800e3567b1a3c16c67b08925baf1aba41",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 64186,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1512,7 +1534,7 @@
       "sha256": "eaee3e1d700d231ffe45c4820958f61a1b1b871291f9756de20ba99e6eeb0d09",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23643,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1527,7 +1549,7 @@
       "sha256": "34637321236372c70738495e47964c886fdeb34b96a0fadf860e7a48d48cb416",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22086,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1542,7 +1564,7 @@
       "sha256": "be5780dfa9181c3bcb4ac6ddc261a21138c3e7dedd4fd55ec892b11407c73319",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 28918,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1557,7 +1579,7 @@
       "sha256": "e2f08f3e64be67ce3f84c4a2444ddc8f952b4d9019d43a3b11b119a952b664a6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 61765,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1572,7 +1594,7 @@
       "sha256": "53389f03ad1c04feb5a1d849aca15b09c20183e2877f6c0c5ae07909278c7db9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22530,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1587,7 +1609,7 @@
       "sha256": "838f8adb8ce0aa5fbc822b99f362f102c751b17d74cc27de89ea97bc459df49c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22356,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1602,7 +1624,7 @@
       "sha256": "a7c6674b3418150f0d93e2f17e006e2c67d2196b3549057b4f30fd5f0e8ff148",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 50709,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1617,10 +1639,12 @@
       "sha256": "a02932c9b3af07b835cf67ca13a5111982c23826a5112e4ea7b37c5307000311",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2505,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "97c9014e9fc035d80a824b4937555d1fa9c69026899f69736364184e274343d2"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224080030_0_VFVO53_010000.xml",
@@ -1632,7 +1656,7 @@
       "sha256": "6a4f9101b0db935c5cf2920ec273b3e031d54cc69fd94d035a71492e958e8fc7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 28112,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1647,7 +1671,7 @@
       "sha256": "fd1fabb1df084162840cd233f122ee10ceb5f73ea3729f9f1657d506d0558980",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 58471,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1662,7 +1686,7 @@
       "sha256": "916587348bb12c64e6916d9dece71e601e257dcaabe486d2d6d05684d6a091b5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23133,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1677,7 +1701,7 @@
       "sha256": "956cfd3e8da73c2f22fca588425d94f18692d84ace9d37039a13d84b59b18ee7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21522,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1692,7 +1716,7 @@
       "sha256": "508be3f3dd1f9cf870ecd82c3189d7902b1fae2011ae568d2fe8c82e84524968",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 45279,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1707,7 +1731,7 @@
       "sha256": "8e31e1add3292b91dfa6765c034b8729cd45eec04a4408e2958bba65a2852aef",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 62716,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1722,7 +1746,7 @@
       "sha256": "81003c72fbd5d55874ed230501553aaf8882aa80592aa0ab65da54c2f751ebcc",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21954,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1737,7 +1761,7 @@
       "sha256": "bb9478eb5f3054ae39c648ceec91f0d126691709769ee481c64224d17f34e19e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27363,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1752,7 +1776,7 @@
       "sha256": "a19d226ee5213f79f119b5f79d6d7b22c300d4253610cfe233152f1720dd72a0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 48573,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1767,7 +1791,7 @@
       "sha256": "50408371fa767124e1a25e3d4dd90564564403cffe55f228cd48c470c1424a10",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21816,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1782,10 +1806,12 @@
       "sha256": "0cb336cd6da6186c81ca883afe58967189fbddd7667966a25aa114bb7c9d228e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 8895,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "427e98223a88ab50a04a041015a71d423f6def6366fdffeb3f24bb321d3d8427"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224020035_0_VFVO53_010000.xml",
@@ -1797,7 +1823,7 @@
       "sha256": "c4e3f5a954c189c884d7329cd442fafd057ca8c1c2eee544613518ddbf8e2946",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 58984,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1812,7 +1838,7 @@
       "sha256": "f447b9b94995421944f18319db1c80e2832bcce4e8fea481f7990314955fbf92",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 47282,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1827,7 +1853,7 @@
       "sha256": "0ec24a0af7c20451d474d88ce88b3c353de5efa5231065a39059950642efd4ae",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21207,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1842,7 +1868,7 @@
       "sha256": "a540e0b3862b98ad322a8673107be256e2b3b3f4db4b9360653be79f4bbd923d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22233,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1857,7 +1883,7 @@
       "sha256": "d22a876fe40b130f802ceb169a2929a50fedea62abfc7ae33f59bf7e66ee0b3d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26156,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1872,10 +1898,12 @@
       "sha256": "94cdf300206f17e4134ae63720de18b4babc723246d19398930f98b18bd28877",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29337,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "708459d564ef99837ac6697b974063e075a647b9ddfb6297aa6c7cd99d30f664"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261224014757_0_VXSE53_010000.xml",
@@ -1887,10 +1915,12 @@
       "sha256": "aab7523ae87a9daaa79f0c95a3feec5583f2e53a9df4fa66f9303874a649aff7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4852,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "83b5a540cf81fe75950999014e2973ee604263f0234c721363947861697fd0e2"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223230043_0_VFVO53_010000.xml",
@@ -1902,7 +1932,7 @@
       "sha256": "efd9393164b9e14bc773c4d39fc710bdb38235cc00badc287331648c14e49904",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22443,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1917,7 +1947,7 @@
       "sha256": "256f10045c9ac2789dc99035c65428c48fc94e51931dfa0d7a38669e644ada3d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 20976,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1932,7 +1962,7 @@
       "sha256": "d64bffa4721e55a8a876ded502f6035c0703d01aaefce629ac916eb301a8ce07",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 38959,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1947,7 +1977,7 @@
       "sha256": "809258f1a4b0493a81ebe6b08f542580259eea301d0f16b405c2eed8a960ea87",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 51280,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1962,7 +1992,7 @@
       "sha256": "cbf667f56fb47e8293551f91eea674836d5fecb2358c94761761cc9b7b5a5b4c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26131,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -1977,10 +2007,12 @@
       "sha256": "f26180c76aa67d58eda6ced184ab18ff2e6470fedc7b4d4eb9c7798de364dbe1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3151,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "6ef2328cfb34bfe78932f40c2df615fa2f8b7f043bed6973a2a1ecf829554876"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223221303_0_VXSE53_010000.xml",
@@ -1992,10 +2024,12 @@
       "sha256": "78a6acd34caa36d110d513f20c63494b92b485a685878f05a52d6ef965a58e52",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2372,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "4fa1c969505eb7bb0e1effdd67f93bf286ddfc03d89d7bb4a4cdecf1338c26ab"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223215312_0_VXSE53_270000.xml",
@@ -2007,10 +2041,12 @@
       "sha256": "4b50e4481850692cd0798fb2eae13a8c5e5e6cf70be7530d8e2a47805edfb227",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3730,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "3fdc705c1c9b98b201bc3d690eb5aabf872573419185548c6d484043f308062c"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223200030_0_VFVO53_010000.xml",
@@ -2022,7 +2058,7 @@
       "sha256": "01ec83cbb64b60dbaac1f8da0be513d88c701c24dbab71e8e9c694cfd966035f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25401,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2037,7 +2073,7 @@
       "sha256": "35a72e527ef3e7b3e3adec997b99904ed6e6a99a9820be65eff3c368fa8d0030",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 41407,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2052,7 +2088,7 @@
       "sha256": "0d1d340486b0c3b6544c846f8760dc58e64eda1ce7c2baf099b3e9a0faac36f4",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19884,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2067,7 +2103,7 @@
       "sha256": "dff7a2190e18efbe26a5a7bb07026ca6a521ecffe7140f02e404b351de88892b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 35541,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2082,7 +2118,7 @@
       "sha256": "a9f1a520e507aca54d81efd2bce005c4f3bd18485ef92f8f593756481a314fee",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 20130,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2097,7 +2133,7 @@
       "sha256": "76716674443dc98530a7753835d6701c2cfb5e10c6424ae8cc0c9ddd183f6f22",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25802,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2112,7 +2148,7 @@
       "sha256": "e0e1c6ade63ef4620f8d6ffa2851a880b7ddabbf314ee6c02395c944620669bf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 37644,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2127,7 +2163,7 @@
       "sha256": "087a5aa3c9b75d8eb75e91c720ee957d4dbaa60a9e09ba769b99bc3f851c90a2",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 31689,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2142,7 +2178,7 @@
       "sha256": "4a1fcd211e3da6ab1ef4bd65f28f54bdcbd6d52bc56fc99d7c69a2da4d2202db",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19926,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2157,7 +2193,7 @@
       "sha256": "3c2132b2141f445016d4b5a8d7f08156d64ce34c2ba1fc15f1cd0b07da414981",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19332,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2172,10 +2208,12 @@
       "sha256": "5ad03aa4f86ac75ded0970a43cc839e4eb322fb226fb7bac8f7ce55cb1f1d49f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2511,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "269c8a229a9abd4d0155d851da9a011922e7596108851c508d4cb58f23a65248"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223140047_0_VFVO53_010000.xml",
@@ -2187,7 +2225,7 @@
       "sha256": "515831262b5768f632d3989f62e397b69bd505fbb55f0e61e639f857edb02540",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32000,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2202,7 +2240,7 @@
       "sha256": "cfa2724d8703b6020bddab234d7ccc750a5b69f05731f5a12876243c2af23f1d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 39396,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2217,7 +2255,7 @@
       "sha256": "042d1d2e3ba538cf8194be7539d51a60956f373db5ead3dbe38068998edf3020",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26541,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2232,7 +2270,7 @@
       "sha256": "0d94ec24651b8811cc998887cfa264ff6a89b1e727e09ae2d351f093ac4ec3bd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18954,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2247,7 +2285,7 @@
       "sha256": "eb0ffbfa70c9ad76f2095c698fe0e9fd4f4c18fbbae7b24a744b6243833bdeba",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18786,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2262,10 +2300,12 @@
       "sha256": "e0bf1775ecca764fc11c9fcb18f97a910e2ced67ce6bb5b5453e7e3fe9d631a5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2547,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "e3fa9e418832a9daf109d1acc35f518de94bf2e25af285cd14a821c95d951b84"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223130354_0_VXSE53_270000.xml",
@@ -2277,10 +2317,12 @@
       "sha256": "41e79d715446505441e4cfb75149c5dc2096c7e1c3d2dc22646ded14afab70d4",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2547,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "88ca6d1c7a8936d376f465a92cfb130cb1014def22dfb4dbd804696ce5968444"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223122950_0_VXSE53_010000.xml",
@@ -2292,10 +2334,12 @@
       "sha256": "f7f5b20766aa9b5cb26a83dd989383237e4e5d5cf193c3479edfbdfea63fc418",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2501,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "76bf7b12ac7ce7d4f52693c8f5a0ae87d3e38ff16d50f9371d6821801447e163"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261223110046_0_VFVO53_010000.xml",
@@ -2307,7 +2351,7 @@
       "sha256": "4874ad0063a8071777d54881825899a2704abad32821261329e79783061cc263",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 31724,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2322,7 +2366,7 @@
       "sha256": "26919db47d05ec3b970b7d0ba2e34a95b6a57bf448eacedc998689926e4ddb21",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26191,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2337,7 +2381,7 @@
       "sha256": "4c5a0636af66ae4556e2af43b6489ec7ef18f8e8705e5feb5f4c14cb2aa03c82",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 38127,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2352,7 +2396,7 @@
       "sha256": "878579964412d30843dc071a3ac4e193eb29ce0848c4cee3d159cbbaed66cdcf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19083,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2367,7 +2411,7 @@
       "sha256": "66675cacf60be3cd6f67001804449d879bfbc9681dcfd154f905d3609acf129d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18009,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2382,7 +2426,7 @@
       "sha256": "ea06eaf10427b04719e6821f6f799152d13dc73b38afde6e3e24d6229cc1c7d4",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19461,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2397,7 +2441,7 @@
       "sha256": "5ac6999bbff228119615b7e946787073f73b3965d0ee9e43fc41fffb7e3c8d0f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 37448,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2412,7 +2456,7 @@
       "sha256": "f54f97c2b5f391ac4df7845446ef9e7ebbdc977328c09222605831ddb40bd047",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30820,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2427,7 +2471,7 @@
       "sha256": "a86dbef8da62215bad3318cf45f251a92796bea93af5427b94fa2618a74fb554",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26996,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2442,7 +2486,7 @@
       "sha256": "ead37849d3657e4ecdfd5eaa4b227ecb47a8d80888e0b24a604e97f0ddaa442e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17217,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2457,7 +2501,7 @@
       "sha256": "95d692cfdd7f434acc3283996a639b6cca5ae2d324f8c9983fb32e67544672ac",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36443,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2472,7 +2516,7 @@
       "sha256": "4c2ff7a8f7909775d4ac8420b2c03f2837b867d0038f9debec3e38d2c486580c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25377,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2487,7 +2531,7 @@
       "sha256": "f4a9d550f3d4597a47c5853ba570454550c8e2998b2e1250d1caa5b55df4a6c7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17148,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2502,7 +2546,7 @@
       "sha256": "2409e604fd4585e69bc076f7c56f9a95ac85e944f271142a137271eb004f8649",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 31237,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2517,7 +2561,7 @@
       "sha256": "e9b5a1faf93836c46085818cfd7d8e1c8e2781a016ecfb5f88be9eecb8fea5cc",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19962,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2532,7 +2576,7 @@
       "sha256": "34976449f79942000ad3851f6320ace26818a0ee4cbca50c52f8cb766b82e1c1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24408,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2547,7 +2591,7 @@
       "sha256": "baaf9f4ca9a71c1e2234cf955a10d1647833f94b7c0950caed189e416bb90fc9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36497,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2562,7 +2606,7 @@
       "sha256": "5642610350e4db620ca74fcf00e87b634679a71c523f41574aadf30bef05b924",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 20433,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2577,7 +2621,7 @@
       "sha256": "5a3b09dd0752dabc14c33641632ec123d865ad84a80dce0a5b179035ebb49cc0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17154,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2592,7 +2636,7 @@
       "sha256": "010689f274bff221855b31dfc2c8396249045228864d69a15eaa8c2f79365326",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 31705,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2607,7 +2651,7 @@
       "sha256": "ab74e12a022bf501c2c309f9caa0f9c8690a468a14b6ca4bd069b35a28da12a6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36888,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2622,7 +2666,7 @@
       "sha256": "a6936e17d0bde30a2c804127fa19d7097f626ec0764e42e078c5df6115bb920e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19785,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2637,7 +2681,7 @@
       "sha256": "56f3a6c22cce6bff01a3786ba3f6caa65d87a6cd9aed9ee49b4795059a4d14ad",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24571,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2652,7 +2696,7 @@
       "sha256": "6aaab7a522d351430da50bb5a23017a94e1aa293ff5a3a7b786910f38cfa74cd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 33020,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2667,7 +2711,7 @@
       "sha256": "324a43320e0453bec87a365edd68bdedafa86211c6cf2420326bbc3bc11062e0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17493,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2682,7 +2726,7 @@
       "sha256": "be3bdeb1db59abbbe222a72d9d0c99254517cdf6c5b25f0f98cb9beea0fea620",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18804,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2697,7 +2741,7 @@
       "sha256": "573ac9be12912e20265eb2826b653e3132a59575ffb44a9823e612ed27373084",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17328,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2712,7 +2756,7 @@
       "sha256": "27bd860ce9b490d353502e0b24b43e62b6bb44734252350a4dff61bdeff531ba",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32896,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2727,7 +2771,7 @@
       "sha256": "675e454f06dbc663d1e0427e411f1a4909ca35751059496020926d7bf7fc2b3b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22886,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2742,7 +2786,7 @@
       "sha256": "6a9d790f4f7bf168aa87e4b65d1518009075dc952c28f024e81a9b5e048e11cd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 37010,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2757,7 +2801,7 @@
       "sha256": "d4288f5f65c915a8c3cdd6a313a73f90129b2dd037f273bdd011fc5b97b22ad8",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18042,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2772,7 +2816,7 @@
       "sha256": "14241069bc7d14a8825a7f06ae7e536ca6a0f46f6e4ad91038f8da5e60a2a4ec",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17040,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2787,7 +2831,7 @@
       "sha256": "41d0faca1fb4b78713267da1a922508075e347785665fa6901d10036e7fc22f1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36318,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2802,7 +2846,7 @@
       "sha256": "2f8ffc8abefff886a1f3c411b5bbe7962be7beaa7f42bb786743fbb803c832f9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22164,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2817,7 +2861,7 @@
       "sha256": "36825a2b2b574a3f7c5f70b8c19272b26b6521e66ed749b7e98bffd2ed9022f9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32564,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2832,7 +2876,7 @@
       "sha256": "aa4bc13ce787957d6a542ddcf787d161a460828099d8147c0495054b192b609f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 37637,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2847,7 +2891,7 @@
       "sha256": "5e3ec973b45606512824088a9a3bfe276f6f65d4f7e12a02ea05d698e35af1c8",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17160,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2862,7 +2906,7 @@
       "sha256": "b803463cbe1aee20092c87816f4d059b7e3290badc1daa2806053044142e1166",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32149,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2877,7 +2921,7 @@
       "sha256": "f522494c2ae657f9d8937f394da172d4151e277baf47bc8c13fde68cf7a0c627",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23129,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2892,7 +2936,7 @@
       "sha256": "bbe283684aeb237bc84b4f94013a67a9ccfc44a6ab66cdefe35f1016b6a9613c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17394,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2907,10 +2951,12 @@
       "sha256": "d9096779d64d2de56a9aae9b87730da042deddbc842101cff0195a16e1c726ae",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4446,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "cd04cf4e6dc4a270e27e734cdc72b25fdfac57a2d650d553af75702079484ff5"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261222110039_0_VFVO53_010000.xml",
@@ -2922,7 +2968,7 @@
       "sha256": "ee8691508034e29af351e20bea9a57cd2d4b6ce7de93ce47905fc5da0a483dfd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17157,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2937,7 +2983,7 @@
       "sha256": "3d5454321536e289aa2a7402a0ce59ddb2c981b3df3d232441d67e895f59b81b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17409,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2952,7 +2998,7 @@
       "sha256": "3a06809f1a5bd86fd14074a546cc837f6983d3119f15ef6aa7632b877946064a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23531,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2967,7 +3013,7 @@
       "sha256": "9f9dc4f233ac9b1a1cea3cf0dad633f2731dc39a1804b0164157584d244618b3",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 38372,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2982,7 +3028,7 @@
       "sha256": "039c5089ee29dab483fac520be9c35b57dbf2bec2d2515b118a25ba240ee670b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 33596,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -2997,10 +3043,12 @@
       "sha256": "dcf31bb748253a739331755e489593203f7aa923e383c31c644087efbc171fa8",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4316,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "bac65be87f93b2a362c6a20fdc8fdccacd0a1b1cfbeba87d7ef327b241d2b3c0"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261222080031_0_VFVO53_010000.xml",
@@ -3012,7 +3060,7 @@
       "sha256": "19b42bd6703bc4278dd938a44fefe6ec240625e9326c8112475ac1c8cc7b9bcc",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23262,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3027,7 +3075,7 @@
       "sha256": "638655026d1c00d0650827cd13c0d5d8d4bfa183dbad7b09948b79744496864b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 40079,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3042,7 +3090,7 @@
       "sha256": "da9dc5feafc888c45a61e5252869fdc6d86708c56df2f6e7b95aae81c57157cf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17370,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3057,7 +3105,7 @@
       "sha256": "98867574e5f030ae09b82ca8983d981f783e3f2233c4c1963a8abd6f0ec7571d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17625,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3072,7 +3120,7 @@
       "sha256": "230b0a9e79305b17a0fc418fafcfbd7e69b8dd79df5db74f573609d003581537",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32105,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3087,7 +3135,7 @@
       "sha256": "03afdd86828ca4fcda22f345ab9a08f1b0433cf442c47a62502a23478271e1c6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 16572,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3102,7 +3150,7 @@
       "sha256": "0f7f6b8f186f1a1b6d5273e2306c09ec7b1c7119ac523d619ffd621fb037156b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 39048,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3117,7 +3165,7 @@
       "sha256": "31b072fea3a756b28ad2b26725ffe40c4573dbd6dc26d83dc5c7dc41ff943b67",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30056,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3132,7 +3180,7 @@
       "sha256": "cb329a05ac6877b13c199bf88ddf7036b9eca9fa341bf381f92cac9a345d64f7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22788,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3147,7 +3195,7 @@
       "sha256": "763f1228f12b830d8cf146ea9b62c6fbe005d03b4eef17f1ff907e5db534ce98",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17526,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3162,7 +3210,7 @@
       "sha256": "c5df6fd58f92b89a4dcc08c2be1c416d5789a914f8d40f1ace07c1b1f12721d5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36857,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3177,7 +3225,7 @@
       "sha256": "e4be2ac9f1bc118fc260c03483067efefeb7e40b7db3b817b0fb576b05436f7f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17820,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3192,7 +3240,7 @@
       "sha256": "31c7a0f655cd74a3541828b6b91db373c4aed215283b4bbb115ee6289b786f19",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29665,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3207,7 +3255,7 @@
       "sha256": "d08d0df46002f485690d0d4e30903ec58855045bafe5c339be4fb4d14f34e133",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22632,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3222,7 +3270,7 @@
       "sha256": "657e8ddf0a5037926d442f8086e5a470eef1816044fe4f9c1e1a13cd06558274",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 16410,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3237,7 +3285,7 @@
       "sha256": "41dc7cdb609b56608f2f138d093cad58e54cf683712d14dc4bb9d61a6592eaed",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22861,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3252,7 +3300,7 @@
       "sha256": "c327cdbe4c2b247b6f11622c08af418da69cf18627ac6dfe1e7638caeb7f60ff",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2633,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3267,7 +3315,7 @@
       "sha256": "c78dc6060a68966ad8ed81c485fdf02d3d6a4bcb25b96987e7b4204b30b73bdd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22431,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3282,7 +3330,7 @@
       "sha256": "aaa240285fe97b72500424f8c4ca6de8b4cb041531fdebd8db72f3309d7eab8b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29991,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3297,7 +3345,7 @@
       "sha256": "29321ea70f65f242bc39e82401b30f929f5957b58e1ba62d0fab4628a38ff928",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17919,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3312,7 +3360,7 @@
       "sha256": "2f9cf376530a1c09fe30c47ab4fda07387a7e957af0e227c3ba152941a84b787",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 16617,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3327,7 +3375,7 @@
       "sha256": "b638cf36bf2030d7ff8d9e7289249c9c2a73a68b6dd267ab519fbe78ceda3189",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36715,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3342,7 +3390,7 @@
       "sha256": "311078d05fb27bd255434c4328e5c0a74fe26eb46036bb656bd068f0811eeb63",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 17976,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3357,7 +3405,7 @@
       "sha256": "3bcbf2b7310ceb7bdf3f73f7426016f892e50e0aedcd91678a647a21d2dc5e98",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29842,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3372,7 +3420,7 @@
       "sha256": "f6f7d6c0e959de8e048d42d1574c7ea2730aba1889d9f3a8a30f669ae586b889",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22233,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3387,7 +3435,7 @@
       "sha256": "a62fbf7e824502bc5523e339bcd3605be97f8fab04a53058e29e4dc7ced98364",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 36092,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3402,7 +3450,7 @@
       "sha256": "cff8dafa063e32d7e6d619051c4b824806bdfefbf679f50a3f7d9886c2878ef8",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 16965,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3417,10 +3465,12 @@
       "sha256": "a8a003947bf8bc1ab0745140c07175eb5d6554a51c92812e7856cea8150fd3ba",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2561,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "ec08103397e6fdbcef5b872c4e415b3a221d650c0b3bd36eee17c182c7a98ae8"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221180720_0_VXSE53_010000.xml",
@@ -3432,10 +3482,12 @@
       "sha256": "ef235218e01db42ffb6ade56bb8390a1a70889b20568b63b350f478cfc540260",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2347,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "5e461b6475a4f1fe85ec8e113ced5d2b3e02d67db2fba61dca941402f6348589"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221170035_0_VFVO53_010000.xml",
@@ -3447,7 +3499,7 @@
       "sha256": "52d2ad9d14da55358e8f174dd57e59a373f55b637e67c1225178ba6b26ca1250",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 34406,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3462,7 +3514,7 @@
       "sha256": "6213b9a3c82b0b3c136dc2d8b79a6ece8452dfd78aa415e551a3ab1fcd807f58",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18383,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3477,7 +3529,7 @@
       "sha256": "1336ba2f8a2147df1ec8c462d0acbc89c11848a0234f417390f8be930f84e4ff",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 28950,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3492,7 +3544,7 @@
       "sha256": "31c8237432e8d0d3f85f66ef9e32a4d2ab75f099bd94ec1e6bdb618b86331d5a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21330,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3507,7 +3559,7 @@
       "sha256": "7de2b39d9ffe472aa8d7e2f5b6d3d7ff34572d59fa649e32296be61b00fa73fd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18330,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3522,7 +3574,7 @@
       "sha256": "26a71ef7067d3b7da4f3b056ba62170ba8a4afc45d6583f16f5c5003b2a116d4",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21752,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3537,7 +3589,7 @@
       "sha256": "b18deb54b4c36ff325105f09728139c6ab96679e5d3cbec1458de87c8d721dee",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32539,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3552,7 +3604,7 @@
       "sha256": "d8e7ff76521633f785ec9962f5391c9c1f797e1a5870a6d8e8e6090315248834",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18217,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3567,7 +3619,7 @@
       "sha256": "d095ae6aeff3bd46dc25a33c7994b1cd4bcb1dc80a9869636daa42da04243584",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18834,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3582,7 +3634,7 @@
       "sha256": "75dc02e2aed4352984b51c05e22283bcea2349265d8f7eb76da5bb8b3219271c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27163,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3597,10 +3649,12 @@
       "sha256": "09ec861a42578108055cb52430ceae948e664acec64140e28a9c2f09b178cdf0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 4171,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "d2da9cc3e99bb6ca107321b88b1511000e924a1bc51c190a8a5e5320593a71c4"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221110046_0_VFVO53_010000.xml",
@@ -3612,7 +3666,7 @@
       "sha256": "c958160507fcda03db7420ae993ad5a794ec13eb463e638fa66328bd17e9b8b6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26804,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3627,7 +3681,7 @@
       "sha256": "5a71f5479c6b76b630263daf3a8615d71a78b7fbd9774470406818f7d540d1e9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22936,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3642,7 +3696,7 @@
       "sha256": "3448d27e0144640c0ba4bb3124e129d98df2394532c48daffbe71e2cfce2301b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 33473,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3657,7 +3711,7 @@
       "sha256": "fc718a3043c9499d3448e9b4bd5addadc62865eb56d374be8128324aee2d2125",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19234,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3672,7 +3726,7 @@
       "sha256": "30751520983dc9950f14ae12b09242536b2c5aec710174185c1ae9f266600f81",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 18759,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3687,7 +3741,7 @@
       "sha256": "e4d436adbbbdb0e6f2a118dab80252d1fd0a6fcb87fc8125e15825ddb56da295",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 20060,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3702,7 +3756,7 @@
       "sha256": "8f912c825022675feac78c8749eb0ba56e5aa4b4e4c25293e438ccd5ba616c02",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30577,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3717,7 +3771,7 @@
       "sha256": "157c6be0d9e6cde2f45e6dea103ac8bf8fe7a7aeddcf9d40d278a3ca5dc6b9fa",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26993,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3732,7 +3786,7 @@
       "sha256": "900bf2c55c3aa22461c7091e7fc20a1add1514a6e9214fafca735618d168bfd0",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24413,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3747,7 +3801,7 @@
       "sha256": "2bfb779fc49937b4e592ec51a30634d460a5dd595a532552953f254a18239879",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19203,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3762,7 +3816,7 @@
       "sha256": "4064225e83a682b18957b0f5b4282bfed23b4e71db8bd5af9b662473ce8ec385",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 5221,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3777,10 +3831,12 @@
       "sha256": "8badf7cfd596b95bfdc612116a824158b09bd06095965acc1609f6d23aefabbb",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 14653,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "7ef018de2b7fd301c9b390cffd63d96070f24266f8d93c2e5052e5899084b4e9"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221065648_0_VXSE52_010000.xml",
@@ -3792,10 +3848,12 @@
       "sha256": "1a0ccf1d2246dc6b3a02611b02ffc6fcf2f2854425dad0b454fac031169f2e2e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1641,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE52",
+      "event_observation_ids": [
+        "6c66d12f1dfb48111b95aad2b5a3c7fc5e19454495f747f5ff171b8590ccfcf0"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221065548_0_VXSE51_010000.xml",
@@ -3807,9 +3865,9 @@
       "sha256": "3f16342094ccd707d9c818a9f57eeba70ea2e1599927d051dfdec217fe9cb4df",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 1810,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
+      "message_type_code": "VXSE51",
       "event_observation_ids": []
     },
     {
@@ -3822,7 +3880,7 @@
       "sha256": "10eb72ddc50efbdc4c1159e672b82e72bfe6cbef9a89c5d28a821c454568e0da",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19548,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3837,7 +3895,7 @@
       "sha256": "bfd0bb788d779de158266d1480afb5b0f1f337823fb1f3364633158b1f7742db",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27304,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3852,7 +3910,7 @@
       "sha256": "95f68bcff01a06f777950099fc56288f3c196afe3519c7bb3b5d7ddfb67857b9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24542,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3867,7 +3925,7 @@
       "sha256": "bb0511f6fe98fd2d497016b79baddd4962e44c63e97f6e778b9c49c26dd2dce9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 20816,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3882,7 +3940,7 @@
       "sha256": "dec7c657ad679d662d5595883c932256b66ea8052e34d6219807fe665a4b1452",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 31056,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3897,10 +3955,12 @@
       "sha256": "a7a478394c821dc1a027dc5d4826b6287f671a2fcd7e0018197ecaa4e17c555a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2684,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "51e02029ee357bdd54260bcdaa671edd990619096e396e7e4b50e23cabc296db"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221025241_0_VXSE53_010000.xml",
@@ -3912,10 +3972,12 @@
       "sha256": "203989972eedd640b976909475ccc865044f2b1203405829098542f3663f4eab",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2955,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "2e13ceb530704d412c40fc448f1a1cfde96cdb3107f905a3e18f6a81d4fcf259"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221024841_0_VXSE53_270000.xml",
@@ -3927,10 +3989,12 @@
       "sha256": "311f3198f5313d22fcc8d65c07d735e411a18f78bbf50aa7e54075d609962fdd",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2374,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "8589511e2544224fea4377ae6bd67862cdb36bf90ae27cbfef1f9e9d8abc4046"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261221020031_0_VFVO53_010000.xml",
@@ -3942,7 +4006,7 @@
       "sha256": "95ff9e78d6af201e265bc59cf0beba0e3efbf219c26a8d7c59bf895adc8845bf",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22831,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3957,7 +4021,7 @@
       "sha256": "fa8231927c4356216d520f318040203a61c961693de5db8205d0e8a84dc203ec",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32657,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3972,7 +4036,7 @@
       "sha256": "78021b2aaf4cb98f1c75924edfadcf0e1835dad250b28ce751616101fbf57ad1",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 19962,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -3987,7 +4051,7 @@
       "sha256": "13c2456fd27598bce2d926529b10d088d49e990bb24cf2ff2de6097dffb5543d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27629,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4002,7 +4066,7 @@
       "sha256": "054a480f02ec1cfd80bae2d1d20fb59270b891162cf66a29bd759ced809cd9a5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21999,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4017,7 +4081,7 @@
       "sha256": "5dfb6edae467c1d3f5fb2527b144a97e14ace5646ccfbae36e2b3c4c96f1b399",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25117,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4032,7 +4096,7 @@
       "sha256": "c3a10016206ded53804268d3176f27cccd08807ddd0b4e04f996db7357aef240",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 35217,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4047,7 +4111,7 @@
       "sha256": "99dc7bb7a57250b517aef170a48f93f543e2bd8affb56f75b19c86ea617681ed",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22686,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4062,7 +4126,7 @@
       "sha256": "4c7c308f18395cbcda09d3b9e7214bb727ed1297ff43449869e2410571346ea2",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 20733,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4077,7 +4141,7 @@
       "sha256": "25a5c9bb8a297ea347f39d86c6ad7e830522d4497d50387975c1c31e7ce93bba",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30626,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4092,7 +4156,7 @@
       "sha256": "662f24447e138b55b49205598acf1e8049765abd81dec6a11e5c8ad0645ce330",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25306,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4107,7 +4171,7 @@
       "sha256": "6ccf74560bbc060f42145516381da3e6bd18b44e2a80147f5030ed7abfd78ace",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 37592,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4122,7 +4186,7 @@
       "sha256": "d25fa93fdfbd29caf97247a6d1a876ce48c4dab312534667bd083af48ac4c223",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23301,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4137,7 +4201,7 @@
       "sha256": "5f358131982ef05725a53aa8bf56313f036f17035331b45578001f8e3e3fb62c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21714,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4152,7 +4216,7 @@
       "sha256": "8004b8d2f1e4ceb2ea892c22aa8ab95646dd31ea7d0e8d06ee0d35b4ff62b15a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 32459,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4167,10 +4231,12 @@
       "sha256": "d19ed1e0b008d1889cafd082ff4f5d93d5358bbc6b5434ef001b3e7187369be9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3220,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "320a05e3be2e50a2b0af96c1570e34554ae0c2c64366adcde81c95d7e8f8cec9"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261220170039_0_VFVO53_010000.xml",
@@ -4182,7 +4248,7 @@
       "sha256": "6327f75af88466ac7b5824c49c86c21c5201e7c391e3e456a80138daa38fba74",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24543,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4197,7 +4263,7 @@
       "sha256": "e4b363a50a547ca2d1d21dd040a83623c6fedaca8bd4ee727d2b024fe8e9c082",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22476,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4212,7 +4278,7 @@
       "sha256": "c3c2fdd29f20f2a6758d14842aa24fb832bd1a7c003b9be0fbf40386ec353bfe",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 34335,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4227,7 +4293,7 @@
       "sha256": "f6685b1602c54677db853154b7a14af28b6679adb11e389d258a2daf116ac7ff",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25499,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4242,7 +4308,7 @@
       "sha256": "145b7bfec01a9bbd9fd15059e1be72c314f0f481251b0546a961d009e0cc9c73",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 38920,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4257,7 +4323,7 @@
       "sha256": "edeb2019cf32c7465ece1b5934f4bd4069d6788d579d3f33478bc436d52ca6a5",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24532,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4272,7 +4338,7 @@
       "sha256": "bde98db80e66fe306181af3b8f2faa446ded397437258bfef4437f1f69c97288",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25727,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4287,7 +4353,7 @@
       "sha256": "99f8a0fbe24803e1100362db4c6333df736050841c0ba0e17f28f3ed1916fa1f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22800,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4302,7 +4368,7 @@
       "sha256": "f19f0cc04a881bffb4e45da185e9b424dfc682296a397ef7f0148fa4d326e929",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 34066,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4317,7 +4383,7 @@
       "sha256": "563a60bcd19b3db2c4219e649e01eba14fa93a5a0cfbaee989c60fdb7125b989",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 40641,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4332,7 +4398,7 @@
       "sha256": "2e1825950080b2bb2ff4230a36f8d03dcbe839946ddbb44e3d980c5117af651f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22995,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4347,7 +4413,7 @@
       "sha256": "8ea525b2004566e7f3160844579b3ff808d173dcd788b7a614e89453e7247600",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 35188,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4362,7 +4428,7 @@
       "sha256": "ee0e95b8dd76f5a034c816e2f722806e2e7824482ef9410881962f5be49e9cc9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25563,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4377,7 +4443,7 @@
       "sha256": "a7fb67662e61a81e4bbb5fedb15f7d0da3f4206d8012305919c8935ef25508c7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 40415,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4392,7 +4458,7 @@
       "sha256": "df930820b39bd17bdc34c79444e95fc22e2b0763530c1c2a86d2e4b2d28d047e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25460,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4407,7 +4473,7 @@
       "sha256": "f2191a71c2441cc336946d3ff5640f80fd3c9d66111571d5d5fed9111309540d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 25010,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4422,7 +4488,7 @@
       "sha256": "cef0836267f207fbcf43b5e7f5c27ace378ac043e0f45d371636f03dade62370",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23523,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4437,7 +4503,7 @@
       "sha256": "1a50bbd5f89d193ae3c7332ea40f0064beac9522adacb0319b5e52bd8e73d3a7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 35218,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4452,7 +4518,7 @@
       "sha256": "1feda9e2917191dda1567dad07a8801345ac67c0861e4cd26aeb660bd3d9e5b2",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26268,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4467,7 +4533,7 @@
       "sha256": "57477d8f9b0b696f513fccaad8c3569a608899dc99c37e699225fbc87707be33",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 41899,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4482,10 +4548,12 @@
       "sha256": "55bed28f37f4447ed54b49c0214a082c9c1297df705e591d417565c67331f30e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2514,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "00c76abc2b12b644b7acecb12396d05f3d70d0d3464eca80c4b383ae82c63ddc"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261220050039_0_VFVO53_010000.xml",
@@ -4497,7 +4565,7 @@
       "sha256": "cfb126407c280467d2fc7a850a50c8813a25b6d2a1aadc9c5fd68bb875af384b",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23919,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4512,7 +4580,7 @@
       "sha256": "c688f5fe00bddcde55426ad08294782953580d81da6ed1db159e866a27dcdb67",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22248,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4527,7 +4595,7 @@
       "sha256": "6d1afb61433d3bbbf3aaf9b02682ec20ab7dc5dedee0d30e5e9729db8848755d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 34634,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4542,7 +4610,7 @@
       "sha256": "2f610f0c886f7fd9c02598ea8a2f35bb8c17604b391685d4650c45a48a4c459c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 26849,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4557,7 +4625,7 @@
       "sha256": "33449c2a15d21d195b26bd1cd907ea5aca0c680435473b36ed23a23bcc065f9e",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 44486,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4572,7 +4640,7 @@
       "sha256": "48044695b8c6b27df184e75df2288c555bf357972baa36f8eda5f0c2757ea804",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21933,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4587,7 +4655,7 @@
       "sha256": "4af797b021fa7f720819fcbe79e94ad5255d25c3237a690f06ec5adc3d92ebe6",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 34668,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4602,7 +4670,7 @@
       "sha256": "db6baea696ada10b01003e05e9b87583f063fb9a3a76ca0081ef69912b96ba5a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 27569,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4617,7 +4685,7 @@
       "sha256": "4c64e7a1d907ab10177b2965ad3e3ca204420f233e33640e6d7e2dd51ee91773",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23070,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4632,7 +4700,7 @@
       "sha256": "743a2dfe40a5bc5139551a05fe5e4ffa98c5045db764d36d4df24878e742d280",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 44741,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4647,7 +4715,7 @@
       "sha256": "835f684718f08ac854a50095d943e634e2bcd25f3835e8a7ca84fafd7767ddeb",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 29560,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4662,7 +4730,7 @@
       "sha256": "29253e1a4f2094e178cc5273320884e057716acf4ce915ec9bca1d055d8b0cca",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 50298,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4677,7 +4745,7 @@
       "sha256": "ddbb0eef98bb7817f30b7cea3b61cb59ddc5cc2e09470c701bcac283e765e5a9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21670,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4692,7 +4760,7 @@
       "sha256": "7cf9cd98503a72bf42b20f78388507090c121acbfb597c2f4ac1d536e713f69f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 21909,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4707,7 +4775,7 @@
       "sha256": "cb62d0ab1beacbcf704f8c4baebb8ad6cbde8d21f5afcc0d4de16fec805a1a1f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 37732,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4722,10 +4790,12 @@
       "sha256": "6252edfc8a4848da92e06c949912266d430e7b2d47d077d4f886182848371447",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2358,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "bbe9309e91b23a6edb0af8cf762b7ca4c8110c7038e9473e5981f67519f8dac4"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261219200030_0_VFVO53_010000.xml",
@@ -4737,7 +4807,7 @@
       "sha256": "2f820190d7a468cd0c82ff865ad835722b6b8bbffe2b6b372b932e861524024c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30676,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4752,7 +4822,7 @@
       "sha256": "581a9d0ca25f5169431dc17133c81a8881364a6c41fbf690d178e7a28a8c5368",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 57593,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4767,7 +4837,7 @@
       "sha256": "e69a11e8b707386b2c6c17d42ecea900109212180c2adf166bc9876fd74b8b1d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22984,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4782,7 +4852,7 @@
       "sha256": "85a382f4e5a739a6bd32724dd7b24458b869c804b325d397cbbeeae5425cf276",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 43511,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4797,7 +4867,7 @@
       "sha256": "d091597553b46223cc410bf92c411b139029bafc7fbd0b14acb644d4fac2ea36",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 22413,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4812,7 +4882,7 @@
       "sha256": "e19dce9732c9dff46a09306822fe6387b1ce4358341861d72d7d0459e7ac9cd9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 65110,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4827,7 +4897,7 @@
       "sha256": "a06d7796e3fd0cb65f24e80780a8c78bb0469a52616139bb33561b86e33c1dd3",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23303,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4842,7 +4912,7 @@
       "sha256": "479b5fc0a26558ff10442bb6f0ac785f87225117e4d98b23c21392349f6fcc9c",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23442,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4857,7 +4927,7 @@
       "sha256": "fc8c1bc4e9a733bb599cedfc374f2037c52d5a2ceede7b803133d804a254f32a",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 30135,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4872,7 +4942,7 @@
       "sha256": "3a64d7f648e90f88e6480271d879c3a4cad9c31c5079959df1235aee11aac6c2",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 47181,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4887,10 +4957,12 @@
       "sha256": "a63c4a7c0437ca52f36404d7554ec1fa90c72946a521a2b2ff1d23f297a0123d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 3700,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "b6ce365774c84e2fe9a5439bbce06dd3ca40d3f5311072aba6192637c13a9e6e"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261219165119_0_VXSE53_010000.xml",
@@ -4902,10 +4974,12 @@
       "sha256": "aa1c989f73e8eb732a4a8f737dfec0583d1ead00572617aa4a359dc5647e7266",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2684,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "e8b8723aeb29a5ef8bbdc32c0659eb9dd19b953f1202df94b09d86c89411a0da"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261219141606_0_VXSE53_270000.xml",
@@ -4917,10 +4991,12 @@
       "sha256": "cf260157d0a752264b0409302ef3e49bcb7dfa15c4b1674cba17d71bb3fb3950",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 2785,
-      "event_parser_version": 1,
-      "event_parse_status": "unsupported_message_type",
-      "message_type_code": "",
-      "event_observation_ids": []
+      "event_parser_version": 2,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "6122bd7a2c147a5da93ccdb3b54e90cab5e79193c151ce3e8e1c0812d6612d2e"
+      ]
     },
     {
       "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261219140040_0_VFVO53_010000.xml",
@@ -4932,7 +5008,7 @@
       "sha256": "6d5ee4b2cd1e20a15d9a43d8f09e59be308f05a2ebdf0ab7cff521b04e130aea",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 24114,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4947,7 +5023,7 @@
       "sha256": "5d588064414c547bffb4b9e5b204bcf07024897630e850b80e7792fcc7a27c8d",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 23052,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4962,7 +5038,7 @@
       "sha256": "19bcd50018695238bab9111e48797c9a1f1039ed9ebf55c83af28d3d170730f9",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 53158,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4977,7 +5053,7 @@
       "sha256": "7507394f5f5ab0b845ee53b794216f4ca976830a5e0af33b640329bcc4550e4f",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 31660,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -4992,7 +5068,7 @@
       "sha256": "df8be9e0199bbad70225b9e2cb392871aa87ce29cebaf54876a8eda726b332d7",
       "retrieved_at_utc": "2026-12-26T12:49:30.283505Z",
       "xml_bytes": 67253,
-      "event_parser_version": 1,
+      "event_parser_version": 2,
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "",
       "event_observation_ids": []
@@ -5013,6 +5089,22 @@
       "parsed_messages": 333,
       "new_event_observations": 0,
       "total_event_observations": 0,
+      "failures": []
+    },
+    {
+      "feed": "long-term",
+      "feed_url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
+      "started_at_utc": "2026-12-26T12:52:17.026778Z",
+      "retrieved_at_utc": "2026-12-26T12:52:17.252261Z",
+      "finished_at_utc": "2026-12-26T12:52:19.460789Z",
+      "feed_entries": 333,
+      "unique_entries": 333,
+      "selected_entries": 333,
+      "new_messages": 0,
+      "already_archived": 333,
+      "parsed_messages": 333,
+      "new_event_observations": 38,
+      "total_event_observations": 38,
       "failures": []
     }
   ]
