@@ -13,6 +13,7 @@ The first implementation provides:
 - Deduplicated local GeoJSON and CSV storage.
 - Descriptive daily activity summaries.
 - Append-only USGS event-revision archive for time-aware research.
+- Catalog quality audit for normalized event records: missing fields, duplicate/conflicting IDs, invalid timestamps/coordinates, depth and magnitude distributions, and retrieval latency.
 - Rolling-origin Gamma-Poisson evaluation with explicit leakage controls and a matched-mean Poisson plug-in benchmark.
 - Network-independent unit tests.
 - An hourly GitHub Actions collector that stores source data in the repository and attaches run outputs as artifacts.
@@ -27,6 +28,7 @@ Requires Python 3.11 or newer. Runtime code uses only the Python standard librar
     quake-lab collect --days 30 --region japan
     quake-lab collect --days 7 --region global
     quake-lab collect-jma --feed long-term
+    quake-lab audit
     quake-lab backtest --start-date 20XX-XX-XX --lookback-days 90 --horizon-days 7
     python -m unittest discover -s tests -v
 
@@ -37,8 +39,9 @@ Default outputs:
 - data/raw/jma/event_observations.json
 - data/processed/events.csv
 - reports/latest_summary.json
+- reports/catalog_audit.json
 
-Use --help to see all options. The backtest command forecasts aggregate event counts above a chosen magnitude within a fixed region and horizon; it is a statistical baseline, not a prediction of an individual earthquake. It uses only catalog versions observed by each historical issue time and excludes records whose observation time is unknown. Each eligible issue window compares a Gamma-Poisson posterior-predictive distribution with a Poisson plug-in using the exact same posterior-mean event count; this isolates the impact of rate uncertainty/overdispersion rather than changing the estimated average rate. Both are scored on identical windows with Brier and count negative-log scores. This comparison does not establish forecast skill. The initial historical import cannot be used as if it had been known years ago: meaningful rolling backtests require enough continuously collected, time-stamped history. The default minimum is five eligible training events per issue window. Local manual runs write to the same data paths. The scheduled GitHub workflow commits new or revised source records to the repository so the archive survives between clean runners; unchanged polls do not create data commits.
+Use --help to see all options. The audit command reads the normalized CSV and reports missingness, duplicate/conflicting event keys, malformed values, timestamp ordering, catalog time coverage, magnitude/depth distributions, and retrieval latency. It measures internal consistency only: it cannot certify detection completeness or estimate how many earthquakes were missed. The backtest command forecasts aggregate event counts above a chosen magnitude within a fixed region and horizon; it is a statistical baseline, not a prediction of an individual earthquake. It uses only catalog versions observed by each historical issue time and excludes records whose observation time is unknown. Each eligible issue window compares a Gamma-Poisson posterior-predictive distribution with a Poisson plug-in using the exact same posterior-mean event count; this isolates the impact of rate uncertainty/overdispersion rather than changing the estimated average rate. Both are scored on identical windows with Brier and count negative-log scores. This comparison does not establish forecast skill. The initial historical import cannot be used as if it had been known years ago: meaningful rolling backtests require enough continuously collected, time-stamped history. The default minimum is five eligible training events per issue window. Local manual runs write to the same data paths. The scheduled GitHub workflow commits new or revised source records to the repository so the archive survives between clean runners; unchanged polls do not create data commits.
 
 ## Research principles
 
@@ -59,4 +62,4 @@ Use --help to see all options. The backtest command forecasts aggregate event co
 
 ## Status
 
-Early development. The current release collects USGS event records, archives JMA XML bulletins, extracts selected JMA event observations, and includes a leakage-aware statistical backtest baseline. Forecast skill has not yet been demonstrated; continuous historical snapshots must accumulate before meaningful evaluation.
+Early development. The current release collects USGS event records, archives JMA XML bulletins, extracts selected JMA event observations, audits normalized catalog quality, and includes leakage-aware statistical baseline comparisons. Forecast skill has not yet been demonstrated; continuous historical snapshots must accumulate before meaningful evaluation.
