@@ -65,7 +65,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     audit = subparsers.add_parser(
         "audit",
-        help="audit normalized catalog completeness and data-quality indicators",
+        help="audit normalized catalog consistency and coverage indicators",
     )
     audit.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
     audit.add_argument("--output", type=Path, default=Path("reports/catalog_audit.json"))
