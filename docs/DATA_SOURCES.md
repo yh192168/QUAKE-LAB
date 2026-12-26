@@ -29,12 +29,6 @@ JMA warns that feed delivery may be delayed or interrupted and asks users to avo
 
 ## Provenance requirements
 
-Every normalized event must retain:
-- original source name;
-- source event identifier;
-- origin time in UTC;
-- retrieval timestamp for the collection run;
-- source event URL or message identifier;
-- original raw response archived separately.
+Each normalized record stores the source name, source event identifier, origin time in UTC, retrieval timestamp in UTC, and source event URL. The original GeoJSON response is archived separately, and the summary JSON records the exact query URL and request/retrieval timestamps.
 
 Do not silently merge events from different agencies based only on nearby coordinates and timestamps. Cross-catalog matching requires a separately documented methodology.
