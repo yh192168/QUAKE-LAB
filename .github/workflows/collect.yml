@@ -45,6 +45,9 @@ jobs:
       - name: Archive newly published JMA long-term bulletins
         run: quake-lab collect-jma --feed long-term
 
+      - name: Rebuild current JMA rows in normalized catalog
+        run: quake-lab sync-jma-catalog
+
       - name: Audit normalized catalog quality
         run: quake-lab audit
 
