@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>降灰予報（定時）</Title>
+<DateTime>2026-12-21T23:00:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>火山名　薩摩硫黄島　降灰予報（定時）</Title>
+<ReportDateTime>2026-12-22T08:00:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-22T09:00:00+09:00</TargetDateTime>
+<ValidDateTime>2026-12-23T03:00:00+09:00</ValidDateTime>
+<EventID>508</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>降灰予報</InfoKind>
+<InfoKindVersion>1.1_0</InfoKindVersion>
+<Headline>
+<Text>　現在、薩摩硫黄島は噴火警戒レベル２（火口周辺規制）です。薩摩硫黄島で噴火が発生した場合には、２２日０９時から１２時までは火口から南方向、２２日２１時から２４時までは火口から南方向に降灰が予想されます。</Text>
+<Information type="降灰予報（対象火山）">
+<Item>
+<Kind>
+<Name>降灰予報（定時）</Name>
+<Code>06</Code>
+</Kind>
+<Areas codeType="火山名">
+<Area>
+<Name>薩摩硫黄島</Name>
+<Code>508</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+<Information type="降灰予報（対象市町村等）">
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/volcanology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<VolcanoInfo type="降灰予報（対象火山）">
+<Item>
+<Kind>
+<Name>降灰予報（定時）</Name>
+<Code>06</Code>
+</Kind>
+<Areas codeType="火山名">
+<Area>
+<Name>薩摩硫黄島</Name>
+<Code>508</Code>
+<Coordinate description="北緯３０度４７．５８分　東経１３０度１８．３２分　標高７０４ｍ">+3047.58+13018.32+704/</Coordinate>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<VolcanoInfo type="降灰予報（対象市町村等）">
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<AshInfos type="降灰予報（定時）">
+<AshInfo type="予報　３時間後">
+<StartTime>2026-12-22T09:00:00+09:00</StartTime>
+<EndTime>2026-12-22T12:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+30.8199+130.3000/+30.8197+130.3200/+30.8000+130.3397/+30.7800+130.3398/+30.7600+130.3356/+30.7403+130.3200/+30.7400+130.3200/+30.7200+130.3191/+30.7000+130.3165/+30.6800+130.3107/+30.6608+130.3000/+30.6600+130.2998/+30.6400+130.2956/+30.6200+130.2848/+30.6138+130.2800/+30.6000+130.2720/+30.5800+130.2629/+30.5764+130.2600/+30.5637+130.2400/+30.5600+130.2361/+30.5400+130.2226/+30.5367+130.2200/+30.5248+130.2000/+30.5233+130.1800/+30.5322+130.1600/+30.5400+130.1552/+30.5600+130.1537/+30.5768+130.1600/+30.5800+130.1607/+30.6000+130.1632/+30.6200+130.1719/+30.6302+130.1800/+30.6400+130.1838/+30.6600+130.1963/+30.6640+130.2000/+30.6800+130.2060/+30.6958+130.2200/+30.7000+130.2212/+30.7200+130.2317/+30.7286+130.2400/+30.7400+130.2413/+30.7598+130.2600/+30.7600+130.2600/+30.7800+130.2602/+30.7999+130.2800/+30.8000+130.2800/+30.8199+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+30.8188+130.3000/+30.8023+130.3200/+30.8000+130.3223/+30.7800+130.3245/+30.7754+130.3200/+30.7626+130.3000/+30.7800+130.2828/+30.8000+130.2812/+30.8188+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南東">南東</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　６時間後">
+<StartTime>2026-12-22T12:00:00+09:00</StartTime>
+<EndTime>2026-12-22T15:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+30.8200+130.3000/+30.8199+130.3200/+30.8000+130.3399/+30.7942+130.3400/+30.7800+130.3533/+30.7600+130.3588/+30.7474+130.3600/+30.7400+130.3658/+30.7200+130.3702/+30.7000+130.3736/+30.6800+130.3758/+30.6600+130.3721/+30.6400+130.3653/+30.6367+130.3600/+30.6214+130.3400/+30.6239+130.3200/+30.6283+130.3000/+30.6400+130.2855/+30.6454+130.2800/+30.6600+130.2681/+30.6800+130.2607/+30.6825+130.2600/+30.7000+130.2522/+30.7200+130.2519/+30.7400+130.2544/+30.7478+130.2600/+30.7600+130.2603/+30.7800+130.2611/+30.7991+130.2800/+30.8000+130.2800/+30.8200+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">20</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+30.8188+130.3000/+30.8000+130.3194/+30.7800+130.3194/+30.7629+130.3000/+30.7800+130.2829/+30.8000+130.2811/+30.8188+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　９時間後">
+<StartTime>2026-12-22T15:00:00+09:00</StartTime>
+<EndTime>2026-12-22T18:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+30.8199+130.3000/+30.8199+130.3200/+30.8131+130.3400/+30.8025+130.3600/+30.8000+130.3658/+30.7958+130.3800/+30.7856+130.4000/+30.7800+130.4070/+30.7600+130.4171/+30.7517+130.4200/+30.7400+130.4277/+30.7200+130.4373/+30.7053+130.4400/+30.7000+130.4423/+30.6910+130.4400/+30.6800+130.4390/+30.6600+130.4384/+30.6400+130.4288/+30.6237+130.4200/+30.6255+130.4000/+30.6241+130.3800/+30.6400+130.3670/+30.6452+130.3600/+30.6600+130.3470/+30.6678+130.3400/+30.6800+130.3296/+30.7000+130.3203/+30.7007+130.3200/+30.7200+130.3039/+30.7400+130.3002/+30.7402+130.3000/+30.7600+130.2806/+30.7800+130.2800/+30.8000+130.2801/+30.8199+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南東">南東</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">20</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+30.8188+130.3000/+30.8003+130.3200/+30.8000+130.3203/+30.7800+130.3242/+30.7756+130.3200/+30.7647+130.3000/+30.7800+130.2848/+30.8000+130.2812/+30.8188+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南東">南東</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１２時間後">
+<StartTime>2026-12-22T18:00:00+09:00</StartTime>
+<EndTime>2026-12-22T21:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+30.8199+130.3000/+30.8198+130.3200/+30.8000+130.3398/+30.7800+130.3400/+30.7686+130.3400/+30.7600+130.3485/+30.7400+130.3578/+30.7200+130.3593/+30.7092+130.3600/+30.7000+130.3661/+30.6800+130.3688/+30.6600+130.3732/+30.6400+130.3729/+30.6200+130.3691/+30.6036+130.3600/+30.6000+130.3564/+30.5905+130.3400/+30.5829+130.3200/+30.5814+130.3000/+30.5920+130.2800/+30.6000+130.2716/+30.6200+130.2655/+30.6331+130.2600/+30.6400+130.2567/+30.6600+130.2573/+30.6800+130.2548/+30.7000+130.2579/+30.7042+130.2600/+30.7200+130.2616/+30.7400+130.2637/+30.7600+130.2678/+30.7757+130.2800/+30.7800+130.2800/+30.8000+130.2801/+30.8199+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">20</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+30.8188+130.3000/+30.8000+130.3188/+30.7800+130.3182/+30.7631+130.3000/+30.7800+130.2833/+30.8000+130.2812/+30.8188+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１５時間後">
+<StartTime>2026-12-22T21:00:00+09:00</StartTime>
+<EndTime>2026-12-23T00:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+30.8085+130.2800/+30.8200+130.3000/+30.8199+130.3200/+30.8000+130.3399/+30.7800+130.3400/+30.7600+130.3399/+30.7507+130.3400/+30.7400+130.3485/+30.7200+130.3511/+30.7000+130.3519/+30.6800+130.3518/+30.6600+130.3436/+30.6555+130.3400/+30.6400+130.3284/+30.6291+130.3200/+30.6202+130.3000/+30.6212+130.2800/+30.6330+130.2600/+30.6400+130.2515/+30.6600+130.2439/+30.6682+130.2400/+30.6800+130.2322/+30.7000+130.2277/+30.7200+130.2281/+30.7400+130.2305/+30.7526+130.2400/+30.7600+130.2425/+30.7800+130.2545/+30.7856+130.2600/+30.8000+130.2700/+30.8085+130.2800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">20</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+30.8189+130.3000/+30.8000+130.3189/+30.7800+130.3162/+30.7643+130.3000/+30.7800+130.2843/+30.8000+130.2811/+30.8189+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１８時間後">
+<StartTime>2026-12-23T00:00:00+09:00</StartTime>
+<EndTime>2026-12-23T03:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+30.8649+130.2600/+30.8600+130.2752/+30.8594+130.2800/+30.8428+130.3000/+30.8400+130.3025/+30.8200+130.3189/+30.8199+130.3200/+30.8000+130.3398/+30.7800+130.3399/+30.7600+130.3341/+30.7451+130.3200/+30.7400+130.3192/+30.7200+130.3145/+30.7022+130.3000/+30.7000+130.2980/+30.6800+130.2853/+30.6745+130.2800/+30.6691+130.2600/+30.6787+130.2400/+30.6800+130.2365/+30.6885+130.2200/+30.7000+130.2127/+30.7200+130.2058/+30.7400+130.2033/+30.7466+130.2000/+30.7600+130.1890/+30.7800+130.1911/+30.8000+130.1939/+30.8200+130.1995/+30.8208+130.2000/+30.8400+130.2135/+30.8450+130.2200/+30.8571+130.2400/+30.8600+130.2480/+30.8649+130.2600/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">10</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+30.8189+130.3000/+30.8000+130.3189/+30.7800+130.3150/+30.7649+130.3000/+30.7800+130.2847/+30.8000+130.2810/+30.8189+130.3000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県三島村</Name>
+<Code>4630300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+</AshInfos>
+<VolcanoInfoContent>
+<VolcanoHeadline>　現在、薩摩硫黄島は噴火警戒レベル２（火口周辺規制）です。薩摩硫黄島で噴火が発生した場合には、２２日０９時から１２時までは火口から南方向、２２日２１時から２４時までは火口から南方向に降灰が予想されます。</VolcanoHeadline>
+<VolcanoActivity>　２２日９時から２３日３時までに噴火が発生した場合には、以下の方向・距離に降灰及び小さな噴石の落下が予想されます。
+　
+　時刻　　　　　　　　　　　　火口からの方向　降灰の距離　小さな噴石の距離
+　２２日０９時から１２時まで　南　　　　　　　３０ｋｍ　　２ｋｍ　　　　　
+　２２日１２時から１５時まで　南　　　　　　　２０ｋｍ　　２ｋｍ　　　　　
+　２２日１５時から１８時まで　南東　　　　　　２０ｋｍ　　２ｋｍ　　　　　
+　２２日１８時から２１時まで　南　　　　　　　２０ｋｍ　　２ｋｍ　　　　　
+　２２日２１時から２４時まで　南　　　　　　　２０ｋｍ　　２ｋｍ　　　　　
+　２３日００時から０３時まで　南西　　　　　　１０ｋｍ　　２ｋｍ　　　　　
+
+　
+　期間中に噴火が発生した場合には、以下の市町村に降灰が予想されます。
+　鹿児島県：三島村
+　</VolcanoActivity>
+<VolcanoPrevention>　噴煙が火口縁上１０００ｍまで上がった場合の火山灰及び小さな噴石の落下範囲を示しています。
+　噴火発生時、小さな噴石の落下が予想される範囲内では、屋内や頑丈な屋根の下などに移動してください。
+　</VolcanoPrevention>
+</VolcanoInfoContent>
+</Body>
+</Report>

@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>降灰予報（定時）</Title>
+<DateTime>2026-12-22T17:00:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>火山名　諏訪之瀬島　降灰予報（定時）</Title>
+<ReportDateTime>2026-12-23T02:00:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-23T03:00:00+09:00</TargetDateTime>
+<ValidDateTime>2026-12-23T21:00:00+09:00</ValidDateTime>
+<EventID>511</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>降灰予報</InfoKind>
+<InfoKindVersion>1.1_0</InfoKindVersion>
+<Headline>
+<Text>　現在、諏訪之瀬島は噴火警戒レベル２（火口周辺規制）です。諏訪之瀬島で噴火が発生した場合には、２３日０９時から１２時までは火口から南西方向に降灰が予想されます。</Text>
+<Information type="降灰予報（対象火山）">
+<Item>
+<Kind>
+<Name>降灰予報（定時）</Name>
+<Code>06</Code>
+</Kind>
+<Areas codeType="火山名">
+<Area>
+<Name>諏訪之瀬島</Name>
+<Code>511</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+<Information type="降灰予報（対象市町村等）">
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/volcanology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<VolcanoInfo type="降灰予報（対象火山）">
+<Item>
+<Kind>
+<Name>降灰予報（定時）</Name>
+<Code>06</Code>
+</Kind>
+<Areas codeType="火山名">
+<Area>
+<Name>諏訪之瀬島</Name>
+<Code>511</Code>
+<Coordinate description="北緯２９度３８．３０分　東経１２９度４２．８３分　標高７９６ｍ">+2938.30+12942.83+796/</Coordinate>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<VolcanoInfo type="降灰予報（対象市町村等）">
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<AshInfos type="降灰予報（定時）">
+<AshInfo type="予報　３時間後">
+<StartTime>2026-12-23T03:00:00+09:00</StartTime>
+<EndTime>2026-12-23T06:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+29.6600+129.7000/+29.6600+129.7200/+29.6400+129.7400/+29.6200+129.7400/+29.6000+129.7395/+29.5800+129.7388/+29.5600+129.7379/+29.5400+129.7346/+29.5200+129.7333/+29.5000+129.7297/+29.4851+129.7200/+29.4800+129.7179/+29.4600+129.7108/+29.4416+129.7000/+29.4400+129.6985/+29.4272+129.6800/+29.4200+129.6748/+29.4009+129.6600/+29.4000+129.6562/+29.3940+129.6400/+29.3943+129.6200/+29.3961+129.6000/+29.4000+129.5959/+29.4200+129.5906/+29.4400+129.5901/+29.4600+129.5904/+29.4800+129.5942/+29.4880+129.6000/+29.5000+129.6045/+29.5200+129.6143/+29.5274+129.6200/+29.5400+129.6228/+29.5600+129.6395/+29.5605+129.6400/+29.5800+129.6447/+29.5959+129.6600/+29.6000+129.6604/+29.6200+129.6632/+29.6368+129.6800/+29.6400+129.6800/+29.6600+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+29.6479+129.7000/+29.6588+129.7200/+29.6400+129.7388/+29.6207+129.7200/+29.6292+129.7000/+29.6400+129.6921/+29.6479+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">1</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　６時間後">
+<StartTime>2026-12-23T06:00:00+09:00</StartTime>
+<EndTime>2026-12-23T09:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+29.6684+129.7000/+29.6757+129.7200/+29.6600+129.7357/+29.6400+129.7400/+29.6200+129.7400/+29.6000+129.7399/+29.5800+129.7398/+29.5600+129.7399/+29.5527+129.7400/+29.5400+129.7442/+29.5200+129.7464/+29.5000+129.7456/+29.4800+129.7441/+29.4620+129.7400/+29.4600+129.7397/+29.4400+129.7381/+29.4200+129.7305/+29.4005+129.7200/+29.4000+129.7196/+29.3800+129.7121/+29.3636+129.7000/+29.3600+129.6954/+29.3484+129.6800/+29.3474+129.6600/+29.3516+129.6400/+29.3600+129.6318/+29.3800+129.6238/+29.4000+129.6247/+29.4200+129.6232/+29.4400+129.6265/+29.4600+129.6269/+29.4800+129.6312/+29.5000+129.6383/+29.5034+129.6400/+29.5200+129.6420/+29.5400+129.6454/+29.5600+129.6517/+29.5699+129.6600/+29.5800+129.6608/+29.6000+129.6622/+29.6200+129.6779/+29.6221+129.6800/+29.6400+129.6800/+29.6600+129.6916/+29.6684+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+29.6548+129.7000/+29.6588+129.7200/+29.6400+129.7388/+29.6206+129.7200/+29.6237+129.7000/+29.6400+129.6852/+29.6548+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">1</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　９時間後">
+<StartTime>2026-12-23T09:00:00+09:00</StartTime>
+<EndTime>2026-12-23T12:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+29.6775+129.7000/+29.6792+129.7200/+29.6683+129.7400/+29.6600+129.7574/+29.6590+129.7600/+29.6400+129.7781/+29.6200+129.7734/+29.6000+129.7650/+29.5904+129.7600/+29.5800+129.7554/+29.5659+129.7400/+29.5600+129.7346/+29.5427+129.7200/+29.5400+129.7146/+29.5322+129.7000/+29.5211+129.6800/+29.5200+129.6780/+29.5058+129.6600/+29.5008+129.6400/+29.5012+129.6200/+29.5200+129.6001/+29.5400+129.6022/+29.5600+129.6109/+29.5709+129.6200/+29.5800+129.6239/+29.5965+129.6400/+29.6000+129.6414/+29.6196+129.6600/+29.6200+129.6601/+29.6400+129.6791/+29.6410+129.6800/+29.6600+129.6824/+29.6775+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">20</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+29.6491+129.7000/+29.6589+129.7200/+29.6400+129.7389/+29.6210+129.7200/+29.6298+129.7000/+29.6400+129.6909/+29.6491+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">1</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１２時間後">
+<StartTime>2026-12-23T12:00:00+09:00</StartTime>
+<EndTime>2026-12-23T15:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+29.6754+129.7000/+29.6786+129.7200/+29.6600+129.7390/+29.6590+129.7400/+29.6545+129.7600/+29.6485+129.7800/+29.6400+129.7970/+29.6389+129.8000/+29.6234+129.8200/+29.6200+129.8239/+29.6000+129.8210/+29.5935+129.8200/+29.5800+129.8184/+29.5666+129.8000/+29.5600+129.7844/+29.5569+129.7800/+29.5476+129.7600/+29.5420+129.7400/+29.5400+129.7331/+29.5337+129.7200/+29.5221+129.7000/+29.5207+129.6800/+29.5200+129.6756/+29.5128+129.6600/+29.5177+129.6400/+29.5200+129.6375/+29.5400+129.6318/+29.5600+129.6328/+29.5696+129.6400/+29.5800+129.6419/+29.6000+129.6506/+29.6095+129.6600/+29.6200+129.6614/+29.6388+129.6800/+29.6400+129.6800/+29.6600+129.6846/+29.6754+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">20</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+29.6426+129.7000/+29.6589+129.7200/+29.6400+129.7389/+29.6210+129.7200/+29.6369+129.7000/+29.6400+129.6973/+29.6426+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">1</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１５時間後">
+<StartTime>2026-12-23T15:00:00+09:00</StartTime>
+<EndTime>2026-12-23T18:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+29.6717+129.7200/+29.6600+129.7321/+29.6400+129.7400/+29.6380+129.7400/+29.6200+129.7550/+29.6016+129.7600/+29.6000+129.7616/+29.5800+129.7727/+29.5646+129.7800/+29.5600+129.7848/+29.5400+129.7933/+29.5200+129.7989/+29.5000+129.7996/+29.4800+129.7966/+29.4600+129.7936/+29.4400+129.7833/+29.4359+129.7800/+29.4228+129.7600/+29.4217+129.7400/+29.4200+129.7371/+29.4056+129.7200/+29.4038+129.7000/+29.4000+129.6852/+29.3925+129.6800/+29.3839+129.6600/+29.4000+129.6581/+29.4200+129.6509/+29.4400+129.6457/+29.4600+129.6443/+29.4800+129.6468/+29.5000+129.6472/+29.5200+129.6521/+29.5369+129.6600/+29.5400+129.6602/+29.5600+129.6609/+29.5800+129.6617/+29.6000+129.6657/+29.6152+129.6800/+29.6200+129.6800/+29.6400+129.6800/+29.6600+129.7000/+29.6600+129.7050/+29.6717+129.7200/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+29.6420+129.7000/+29.6588+129.7200/+29.6400+129.7388/+29.6203+129.7200/+29.6354+129.7000/+29.6400+129.6980/+29.6420+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南西">南西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">1</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１８時間後">
+<StartTime>2026-12-23T18:00:00+09:00</StartTime>
+<EndTime>2026-12-23T21:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+29.6599+129.7000/+29.6600+129.7200/+29.6400+129.7400/+29.6200+129.7400/+29.6000+129.7397/+29.5800+129.7391/+29.5600+129.7384/+29.5400+129.7376/+29.5200+129.7365/+29.5000+129.7356/+29.4800+129.7346/+29.4600+129.7301/+29.4400+129.7314/+29.4200+129.7247/+29.4035+129.7200/+29.4000+129.7192/+29.3800+129.7089/+29.3600+129.7049/+29.3476+129.7000/+29.3400+129.6954/+29.3283+129.6800/+29.3200+129.6680/+29.3132+129.6600/+29.3066+129.6400/+29.3077+129.6200/+29.3200+129.6060/+29.3259+129.6000/+29.3400+129.5914/+29.3600+129.5891/+29.3800+129.5888/+29.4000+129.5925/+29.4200+129.6000/+29.4400+129.6056/+29.4600+129.6070/+29.4795+129.6200/+29.4800+129.6201/+29.5000+129.6234/+29.5200+129.6320/+29.5292+129.6400/+29.5400+129.6411/+29.5600+129.6442/+29.5768+129.6600/+29.5800+129.6602/+29.6000+129.6607/+29.6200+129.6726/+29.6274+129.6800/+29.6400+129.6801/+29.6599+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">40</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+29.6525+129.7000/+29.6588+129.7200/+29.6400+129.7388/+29.6200+129.7215/+29.6182+129.7200/+29.6188+129.7000/+29.6200+129.6989/+29.6400+129.6875/+29.6525+129.7000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="南">南</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">3</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>鹿児島県十島村</Name>
+<Code>4630400</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+</AshInfos>
+<VolcanoInfoContent>
+<VolcanoHeadline>　現在、諏訪之瀬島は噴火警戒レベル２（火口周辺規制）です。諏訪之瀬島で噴火が発生した場合には、２３日０９時から１２時までは火口から南西方向に降灰が予想されます。</VolcanoHeadline>
+<VolcanoActivity>　２３日３時から２３日２１時までに噴火が発生した場合には、以下の方向・距離に降灰及び小さな噴石の落下が予想されます。
+　
+　時刻　　　　　　　　　　　　火口からの方向　降灰の距離　小さな噴石の距離
+　２３日０３時から０６時まで　南　　　　　　　３０ｋｍ　　１ｋｍ　　　　　
+　２３日０６時から０９時まで　南　　　　　　　３０ｋｍ　　１ｋｍ　　　　　
+　２３日０９時から１２時まで　南西　　　　　　２０ｋｍ　　１ｋｍ　　　　　
+　２３日１２時から１５時まで　南　　　　　　　２０ｋｍ　　１ｋｍ　　　　　
+　２３日１５時から１８時まで　南　　　　　　　３０ｋｍ　　１ｋｍ　　　　　
+　２３日１８時から２１時まで　南　　　　　　　４０ｋｍ　　３ｋｍ　　　　　
+
+　
+　期間中に噴火が発生した場合には、以下の市町村に降灰が予想されます。
+　鹿児島県：十島村
+　</VolcanoActivity>
+<VolcanoPrevention>　噴煙が火口縁上１０００ｍまで上がった場合の火山灰及び小さな噴石の落下範囲を示しています。
+　噴火発生時、小さな噴石の落下が予想される範囲内では、屋内や頑丈な屋根の下などに移動してください。
+　</VolcanoPrevention>
+</VolcanoInfoContent>
+</Body>
+</Report>

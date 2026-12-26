@@ -1,0 +1,652 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>降灰予報（定時）</Title>
+<DateTime>2026-12-22T11:00:00Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>火山名　阿蘇山　降灰予報（定時）</Title>
+<ReportDateTime>2026-12-22T20:00:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-22T21:00:00+09:00</TargetDateTime>
+<ValidDateTime>2026-12-23T15:00:00+09:00</ValidDateTime>
+<EventID>503</EventID>
+<InfoType>発表</InfoType>
+<Serial>1</Serial>
+<InfoKind>降灰予報</InfoKind>
+<InfoKindVersion>1.1_0</InfoKindVersion>
+<Headline>
+<Text>　現在、阿蘇山は噴火警戒レベル２（火口周辺規制）です。阿蘇山で噴火が発生した場合には、２２日２１時から２４時までは火口から北東方向、２３日０９時から１２時までは火口から北方向に降灰が予想されます。</Text>
+<Information type="降灰予報（対象火山）">
+<Item>
+<Kind>
+<Name>降灰予報（定時）</Name>
+<Code>06</Code>
+</Kind>
+<Areas codeType="火山名">
+<Area>
+<Name>阿蘇山</Name>
+<Code>503</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+<Information type="降灰予報（対象市町村等）">
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県小国町</Name>
+<Code>4342400</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県日田市</Name>
+<Code>4420400</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県由布市</Name>
+<Code>4421300</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/volcanology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<VolcanoInfo type="降灰予報（対象火山）">
+<Item>
+<Kind>
+<Name>降灰予報（定時）</Name>
+<Code>06</Code>
+</Kind>
+<Areas codeType="火山名">
+<Area>
+<Name>阿蘇山</Name>
+<Code>503</Code>
+<Coordinate description="北緯３２度５３．０７分　東経１３１度０６．２３分　標高１５９２ｍ">+3253.07+13106.23+1592/</Coordinate>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<VolcanoInfo type="降灰予報（対象市町村等）">
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県小国町</Name>
+<Code>4342400</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県日田市</Name>
+<Code>4420400</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県由布市</Name>
+<Code>4421300</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<AshInfos type="降灰予報（定時）">
+<AshInfo type="予報　３時間後">
+<StartTime>2026-12-22T21:00:00+09:00</StartTime>
+<EndTime>2026-12-23T00:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+33.1044+131.2200/+33.1000+131.2331/+33.0989+131.2400/+33.1000+131.2548/+33.1011+131.2600/+33.1068+131.2800/+33.1088+131.3000/+33.1000+131.3123/+33.0800+131.3169/+33.0641+131.3000/+33.0600+131.2957/+33.0474+131.2800/+33.0400+131.2682/+33.0329+131.2600/+33.0227+131.2400/+33.0200+131.2366/+33.0031+131.2200/+33.0000+131.2181/+32.9800+131.2024/+32.9774+131.2000/+32.9600+131.1934/+32.9443+131.1800/+32.9400+131.1780/+32.9227+131.1600/+32.9200+131.1581/+32.9030+131.1400/+32.9000+131.1384/+32.8818+131.1200/+32.8800+131.1199/+32.8600+131.1000/+32.8600+131.0942/+32.8474+131.0800/+32.8549+131.0600/+32.8600+131.0539/+32.8752+131.0400/+32.8800+131.0352/+32.9000+131.0313/+32.9191+131.0400/+32.9200+131.0401/+32.9400+131.0462/+32.9555+131.0600/+32.9600+131.0638/+32.9789+131.0800/+32.9800+131.0813/+32.9991+131.1000/+33.0000+131.1009/+33.0200+131.1200/+33.0400+131.1336/+33.0453+131.1400/+33.0600+131.1516/+33.0722+131.1600/+33.0800+131.1697/+33.0877+131.1800/+33.0872+131.2000/+33.1000+131.2130/+33.1044+131.2200/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県由布市</Name>
+<Code>4421300</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+32.9163+131.0800/+32.9143+131.1000/+32.9000+131.1142/+32.8800+131.1169/+32.8631+131.1000/+32.8611+131.0800/+32.8800+131.0611/+32.9000+131.0638/+32.9163+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　６時間後">
+<StartTime>2026-12-23T00:00:00+09:00</StartTime>
+<EndTime>2026-12-23T03:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+33.1287+131.1600/+33.1200+131.1718/+33.1159+131.1800/+33.1127+131.2000/+33.1163+131.2200/+33.1123+131.2400/+33.1132+131.2600/+33.1000+131.2742/+33.0800+131.2686/+33.0713+131.2600/+33.0600+131.2486/+33.0539+131.2400/+33.0461+131.2200/+33.0416+131.2000/+33.0400+131.1976/+33.0200+131.1803/+33.0197+131.1800/+33.0090+131.1600/+33.0000+131.1562/+32.9816+131.1400/+32.9800+131.1395/+32.9600+131.1349/+32.9400+131.1311/+32.9200+131.1216/+32.9182+131.1200/+32.9000+131.1199/+32.8800+131.1199/+32.8601+131.1000/+32.8600+131.0800/+32.8623+131.0600/+32.8800+131.0422/+32.8859+131.0400/+32.9000+131.0250/+32.9105+131.0200/+32.9200+131.0110/+32.9400+131.0062/+32.9600+131.0071/+32.9800+131.0168/+32.9850+131.0200/+33.0000+131.0244/+33.0200+131.0347/+33.0258+131.0400/+33.0400+131.0568/+33.0442+131.0600/+33.0600+131.0728/+33.0679+131.0800/+33.0800+131.0929/+33.0877+131.1000/+33.1000+131.1149/+33.1035+131.1200/+33.1068+131.1400/+33.1200+131.1536/+33.1287+131.1600/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="北">北</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県小国町</Name>
+<Code>4342400</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+32.9130+131.0800/+32.9096+131.1000/+32.9000+131.1091/+32.8800+131.1153/+32.8647+131.1000/+32.8612+131.0800/+32.8800+131.0611/+32.9000+131.0672/+32.9130+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　９時間後">
+<StartTime>2026-12-23T03:00:00+09:00</StartTime>
+<EndTime>2026-12-23T06:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+33.1027+131.2000/+33.1074+131.2200/+33.1107+131.2400/+33.1120+131.2600/+33.1059+131.2800/+33.1000+131.2869/+33.0800+131.2959/+33.0600+131.2818/+33.0582+131.2800/+33.0400+131.2628/+33.0374+131.2600/+33.0222+131.2400/+33.0200+131.2317/+33.0134+131.2200/+33.0000+131.2082/+32.9928+131.2000/+32.9800+131.1904/+32.9699+131.1800/+32.9600+131.1734/+32.9464+131.1600/+32.9400+131.1579/+32.9200+131.1403/+32.9197+131.1400/+32.9000+131.1389/+32.8810+131.1200/+32.8800+131.1199/+32.8601+131.1000/+32.8600+131.0800/+32.8800+131.0600/+32.8806+131.0600/+32.9000+131.0412/+32.9112+131.0400/+32.9200+131.0308/+32.9400+131.0271/+32.9600+131.0344/+32.9698+131.0400/+32.9800+131.0426/+33.0000+131.0526/+33.0104+131.0600/+33.0200+131.0666/+33.0314+131.0800/+33.0400+131.0953/+33.0447+131.1000/+33.0600+131.1183/+33.0617+131.1200/+33.0640+131.1400/+33.0800+131.1579/+33.0820+131.1600/+33.0965+131.1800/+33.1000+131.1946/+33.1027+131.2000/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+32.9137+131.0800/+32.9124+131.1000/+32.9000+131.1124/+32.8800+131.1139/+32.8661+131.1000/+32.8612+131.0800/+32.8800+131.0612/+32.9000+131.0666/+32.9137+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１２時間後">
+<StartTime>2026-12-23T06:00:00+09:00</StartTime>
+<EndTime>2026-12-23T09:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+33.1655+131.3400/+33.1672+131.3600/+33.1600+131.3673/+33.1400+131.3720/+33.1200+131.3645/+33.1146+131.3600/+33.1000+131.3414/+33.0983+131.3400/+33.0800+131.3340/+33.0600+131.3280/+33.0532+131.3200/+33.0413+131.3000/+33.0400+131.2985/+33.0200+131.2810/+33.0188+131.2800/+33.0000+131.2649/+32.9959+131.2600/+32.9838+131.2400/+32.9800+131.2350/+32.9687+131.2200/+32.9600+131.2046/+32.9559+131.2000/+32.9402+131.1800/+32.9400+131.1798/+32.9207+131.1600/+32.9200+131.1597/+32.9000+131.1400/+32.8800+131.1200/+32.8601+131.1000/+32.8601+131.0800/+32.8800+131.0601/+32.9000+131.0600/+32.9200+131.0607/+32.9400+131.0665/+32.9566+131.0800/+32.9600+131.0809/+32.9800+131.0877/+32.9939+131.1000/+33.0000+131.1052/+33.0163+131.1200/+33.0200+131.1259/+33.0341+131.1400/+33.0400+131.1457/+33.0581+131.1600/+33.0600+131.1615/+33.0800+131.1764/+33.0845+131.1800/+33.1000+131.1922/+33.1081+131.2000/+33.1181+131.2200/+33.1200+131.2231/+33.1345+131.2400/+33.1400+131.2577/+33.1411+131.2600/+33.1475+131.2800/+33.1513+131.3000/+33.1594+131.3200/+33.1600+131.3216/+33.1655+131.3400/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">40</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県由布市</Name>
+<Code>4421300</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+32.9178+131.0800/+32.9163+131.1000/+32.9000+131.1155/+32.8800+131.1149/+32.8651+131.1000/+32.8612+131.0800/+32.8800+131.0612/+32.9000+131.0627/+32.9178+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="北東">北東</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１５時間後">
+<StartTime>2026-12-23T09:00:00+09:00</StartTime>
+<EndTime>2026-12-23T12:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+33.1620+131.0800/+33.1699+131.1000/+33.1693+131.1200/+33.1600+131.1271/+33.1400+131.1383/+33.1366+131.1400/+33.1200+131.1433/+33.1141+131.1400/+33.1000+131.1360/+33.0800+131.1325/+33.0600+131.1299/+33.0400+131.1239/+33.0351+131.1200/+33.0200+131.1167/+33.0000+131.1116/+32.9800+131.1036/+32.9600+131.1022/+32.9400+131.1120/+32.9200+131.1189/+32.9000+131.1199/+32.8800+131.1198/+32.8602+131.1000/+32.8600+131.0800/+32.8609+131.0600/+32.8800+131.0406/+32.8817+131.0400/+32.8978+131.0200/+32.9000+131.0174/+32.9200+131.0016/+32.9370+131.0000/+32.9400+130.9989/+32.9600+130.9913/+32.9800+130.9987/+32.9823+131.0000/+33.0000+131.0041/+33.0200+131.0111/+33.0400+131.0163/+33.0600+131.0199/+33.0602+131.0200/+33.0800+131.0301/+33.1000+131.0372/+33.1032+131.0400/+33.1200+131.0596/+33.1210+131.0600/+33.1400+131.0657/+33.1600+131.0780/+33.1620+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="北">北</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県小国町</Name>
+<Code>4342400</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県日田市</Name>
+<Code>4420400</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+32.9178+131.0800/+32.9107+131.1000/+32.9000+131.1098/+32.8902+131.1000/+32.8800+131.0988/+32.8612+131.0800/+32.8800+131.0611/+32.9000+131.0628/+32.9178+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="北">北</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+<AshInfo type="予報　１８時間後">
+<StartTime>2026-12-23T12:00:00+09:00</StartTime>
+<EndTime>2026-12-23T15:00:00+09:00</EndTime>
+<Item>
+<Kind>
+<Name>降灰</Name>
+<Code>70</Code>
+<Property>
+<jmx_eb:Polygon type="位置（度）">+33.1390+131.1600/+33.1316+131.1800/+33.1314+131.2000/+33.1200+131.2129/+33.1008+131.2200/+33.1000+131.2202/+33.0800+131.2243/+33.0600+131.2217/+33.0547+131.2200/+33.0400+131.2168/+33.0200+131.2153/+33.0000+131.2089/+32.9800+131.2042/+32.9722+131.2000/+32.9600+131.1958/+32.9400+131.1900/+32.9251+131.1800/+32.9200+131.1783/+32.9000+131.1708/+32.8800+131.1619/+32.8777+131.1600/+32.8605+131.1400/+32.8600+131.1388/+32.8495+131.1200/+32.8489+131.1000/+32.8600+131.0882/+32.8600+131.0800/+32.8800+131.0600/+32.8971+131.0600/+32.9000+131.0572/+32.9200+131.0513/+32.9400+131.0554/+32.9481+131.0600/+32.9600+131.0612/+32.9800+131.0649/+33.0000+131.0733/+33.0110+131.0800/+33.0200+131.0862/+33.0348+131.1000/+33.0400+131.1035/+33.0600+131.1190/+33.0617+131.1200/+33.0800+131.1328/+33.1000+131.1396/+33.1009+131.1400/+33.1200+131.1523/+33.1390+131.1600/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="降灰の方向" unit="漢字" description="北">北</jmx_eb:PlumeDirection>
+<Distance type="降灰の到達距離" unit="km">30</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南小国町</Name>
+<Code>4342300</Code>
+</Area>
+<Area>
+<Name>熊本県小国町</Name>
+<Code>4342400</Code>
+</Area>
+<Area>
+<Name>熊本県産山村</Name>
+<Code>4342500</Code>
+</Area>
+<Area>
+<Name>熊本県高森町</Name>
+<Code>4342800</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+<Area>
+<Name>大分県竹田市</Name>
+<Code>4420800</Code>
+</Area>
+<Area>
+<Name>大分県九重町</Name>
+<Code>4446100</Code>
+</Area>
+</Areas>
+</Item>
+<Item>
+<Kind>
+<Name>小さな噴石の落下</Name>
+<Code>75</Code>
+<Property>
+<Size type="小さな噴石の大きさ" unit="cm">1</Size>
+<jmx_eb:Polygon type="位置（度）">+32.9181+131.0800/+32.9000+131.0985/+32.8800+131.0994/+32.8612+131.0800/+32.8800+131.0612/+32.9000+131.0625/+32.9181+131.0800/</jmx_eb:Polygon>
+<jmx_eb:PlumeDirection type="小さな噴石の落下方向" unit="漢字" description="北西">北西</jmx_eb:PlumeDirection>
+<Distance type="小さな噴石の到達距離" unit="km">2</Distance>
+</Property>
+</Kind>
+<Areas codeType="気象・地震・火山情報／市町村等">
+<Area>
+<Name>熊本県阿蘇市</Name>
+<Code>4321400</Code>
+</Area>
+<Area>
+<Name>熊本県南阿蘇村</Name>
+<Code>4343300</Code>
+</Area>
+</Areas>
+</Item>
+</AshInfo>
+</AshInfos>
+<VolcanoInfoContent>
+<VolcanoHeadline>　現在、阿蘇山は噴火警戒レベル２（火口周辺規制）です。阿蘇山で噴火が発生した場合には、２２日２１時から２４時までは火口から北東方向、２３日０９時から１２時までは火口から北方向に降灰が予想されます。</VolcanoHeadline>
+<VolcanoActivity>　２２日２１時から２３日１５時までに噴火が発生した場合には、以下の方向・距離に降灰及び小さな噴石の落下が予想されます。
+　
+　時刻　　　　　　　　　　　　火口からの方向　降灰の距離　小さな噴石の距離
+　２２日２１時から２４時まで　北東　　　　　　３０ｋｍ　　２ｋｍ　　　　　
+　２３日００時から０３時まで　北　　　　　　　３０ｋｍ　　２ｋｍ　　　　　
+　２３日０３時から０６時まで　北東　　　　　　３０ｋｍ　　２ｋｍ　　　　　
+　２３日０６時から０９時まで　北東　　　　　　４０ｋｍ　　２ｋｍ　　　　　
+　２３日０９時から１２時まで　北　　　　　　　３０ｋｍ　　２ｋｍ　　　　　
+　２３日１２時から１５時まで　北　　　　　　　３０ｋｍ　　２ｋｍ　　　　　
+
+　
+　期間中に噴火が発生した場合には、以下の市町村に降灰が予想されます。
+　熊本県　：阿蘇市、南小国町、産山村、高森町、南阿蘇村、小国町
+　大分県　：竹田市、由布市、九重町、日田市
+　</VolcanoActivity>
+<VolcanoPrevention>　噴煙が火口縁上１０００ｍまで上がった場合の火山灰及び小さな噴石の落下範囲を示しています。
+　噴火発生時、小さな噴石の落下が予想される範囲内では、屋内や頑丈な屋根の下などに移動してください。
+　</VolcanoPrevention>
+</VolcanoInfoContent>
+</Body>
+</Report>
