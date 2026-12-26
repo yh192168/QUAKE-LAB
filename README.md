@@ -13,7 +13,7 @@ The first implementation provides:
 - Deduplicated local GeoJSON and CSV storage.
 - Descriptive daily activity summaries.
 - Append-only USGS event-revision archive for time-aware research.
-- Rolling-origin Gamma-Poisson baseline evaluation with explicit leakage controls.
+- Rolling-origin Gamma-Poisson evaluation with explicit leakage controls and a matched-mean Poisson plug-in benchmark.
 - Network-independent unit tests.
 - An hourly GitHub Actions collector that stores source data in the repository and attaches run outputs as artifacts.
 
@@ -38,7 +38,7 @@ Default outputs:
 - data/processed/events.csv
 - reports/latest_summary.json
 
-Use --help to see all options. The backtest command forecasts aggregate event counts above a chosen magnitude within a fixed region and horizon; it is a statistical baseline, not a prediction of an individual earthquake. It uses only catalog versions observed by each historical issue time and excludes records whose observation time is unknown. This means the initial historical import cannot be used as if it had been known years ago: meaningful rolling backtests require enough continuously collected, time-stamped history. The default minimum is five eligible training events per issue window. Local manual runs write to the same data paths. The scheduled GitHub workflow commits new or revised source records to the repository so the archive survives between clean runners; unchanged polls do not create data commits.
+Use --help to see all options. The backtest command forecasts aggregate event counts above a chosen magnitude within a fixed region and horizon; it is a statistical baseline, not a prediction of an individual earthquake. It uses only catalog versions observed by each historical issue time and excludes records whose observation time is unknown. Each eligible issue window compares a Gamma-Poisson posterior-predictive distribution with a Poisson plug-in using the exact same posterior-mean event count; this isolates the impact of rate uncertainty/overdispersion rather than changing the estimated average rate. Both are scored on identical windows with Brier and count negative-log scores. This comparison does not establish forecast skill. The initial historical import cannot be used as if it had been known years ago: meaningful rolling backtests require enough continuously collected, time-stamped history. The default minimum is five eligible training events per issue window. Local manual runs write to the same data paths. The scheduled GitHub workflow commits new or revised source records to the repository so the archive survives between clean runners; unchanged polls do not create data commits.
 
 ## Research principles
 
