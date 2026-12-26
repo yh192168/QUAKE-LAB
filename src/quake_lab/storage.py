@@ -206,6 +206,58 @@ def upsert_csv(path: Path, records: Iterable[dict[str, Any]]) -> int:
     return len(ordered)
 
 
+
+def replace_source_rows(
+    path: Path,
+    *,
+    source: str,
+    records: Iterable[dict[str, Any]],
+) -> int:
+    """Replace one source's current-view rows while preserving all other sources.
+
+    This is used for sources such as JMA where later bulletins can revise or
+    cancel an event. It prevents stale source rows surviving a cancellation.
+    """
+    rows: dict[tuple[str, str], dict[str, Any]] = {}
+    if path.exists():
+        with path.open("r", encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                if row.get("source") != source:
+                    rows[(row["source"], row["event_id"])] = row
+
+    for record in records:
+        if str(record.get("source") or "") != source:
+            raise ValueError(f"record source must be {source!r}")
+        key = (source, str(record["event_id"]))
+        rows[key] = {
+            field: "" if record.get(field) is None else str(record.get(field, ""))
+            for field in CSV_FIELDS
+        }
+
+    ordered = sorted(
+        rows.values(),
+        key=lambda row: (row["time_utc"], row["source"], row["event_id"]),
+    )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, temporary_name = tempfile.mkstemp(
+        prefix=f".{path.name}.", dir=path.parent, text=True
+    )
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(
+                handle, fieldnames=CSV_FIELDS, extrasaction="ignore"
+            )
+            writer.writeheader()
+            writer.writerows(ordered)
+        os.replace(temporary_name, path)
+    except Exception:
+        try:
+            os.unlink(temporary_name)
+        except FileNotFoundError:
+            pass
+        raise
+    return len(ordered)
+
 def read_csv(path: Path) -> list[dict[str, str]]:
     """Read normalized event rows."""
     if not path.exists():
