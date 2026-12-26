@@ -401,4 +401,5 @@ Add a reproducible data-quality report before attempting additional forecast mod
 ### Verification
 - GitHub Actions run 51949749713 succeeded against the audit engine and first 45-test suite.
 - Package build/install succeeded as quake-lab 0.7.0; CLI help including `quake-lab audit --help` succeeded.
-- An additional annual magnitude-bin cross-tab and matching test were added after that run; final CI verification for the expanded suite is pending.
+- An additional annual magnitude-bin cross-tab and matching assertion were added in commits 5b2461b and 839c5f8.
+- GitHub Actions run 51949847132 completed successfully on the updated implementation and tests: 45 tests passed, quake-lab 0.7.0 built/installed, and all CLI help checks including audit passed.
