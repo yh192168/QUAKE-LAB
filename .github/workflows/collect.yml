@@ -48,6 +48,9 @@ jobs:
       - name: Rebuild current JMA rows in normalized catalog
         run: quake-lab sync-jma-catalog
 
+      - name: Generate cross-agency review candidates
+        run: quake-lab crossmatch-candidates
+
       - name: Audit normalized catalog quality
         run: quake-lab audit
 
@@ -78,5 +81,6 @@ jobs:
             data/processed/events.csv
             reports/latest_summary.json
             reports/catalog_audit.json
+            reports/crossmatch_candidates.json
           if-no-files-found: error
           retention-days: 90
