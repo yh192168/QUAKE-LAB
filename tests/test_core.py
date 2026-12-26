@@ -4,10 +4,25 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 from quake_lab.analysis import daily_summary
-from quake_lab.collectors.usgs import build_query_url, normalize_feature
+from quake_lab.collectors.usgs import (
+    build_query_url,
+    fetch_geojson_pages,
+    normalize_feature,
+)
 from quake_lab.storage import read_csv, upsert_csv
+
+
+def make_feature(event_id: str, time_ms: int) -> dict:
+    return {
+        "type": "Feature",
+        "id": event_id,
+        "properties": {"time": time_ms, "mag": 2.5},
+        "geometry": {"type": "Point", "coordinates": [140.0, 35.0, 10.0]},
+    }
 
 
 class UsgsCollectorTests(unittest.TestCase):
@@ -17,36 +32,92 @@ class UsgsCollectorTests(unittest.TestCase):
         self.assertIn("minlatitude=20", url)
         self.assertIn("maxlongitude=155", url)
         self.assertIn("2026-12-19T00%3A00%3A00Z", url)
-        self.assertIn("format=geojson", url)
+        params = parse_qs(urlsplit(url).query)
+        self.assertEqual(params["format"], ["geojson"])
+        self.assertEqual(params["eventtype"], ["earthquake"])
+        self.assertEqual(params["offset"], ["1"])
+        self.assertEqual(params["limit"], ["20000"])
 
     def test_reject_invalid_query(self) -> None:
         with self.assertRaises(ValueError):
             build_query_url(days=0)
         with self.assertRaises(ValueError):
             build_query_url(region="mars")
+        with self.assertRaises(ValueError):
+            build_query_url(min_magnitude=float("nan"))
 
     def test_normalize_feature(self) -> None:
-        feature = {
-            "id": "test-event",
-            "properties": {
-                "time": 1798243200000,
-                "updated": 1798243260000,
-                "mag": 4.2,
-                "magType": "mb",
-                "place": "near Japan",
-                "type": "earthquake",
-                "status": "reviewed",
-                "url": "https://example.test/event",
-            },
-            "geometry": {"type": "Point", "coordinates": [140.0, 35.0, 25.0]},
-        }
+        feature = make_feature("test-event", 1798243200000)
+        feature["properties"].update({
+            "updated": 1798243260000,
+            "magType": "mb",
+            "place": "near Japan",
+            "type": "earthquake",
+            "status": "reviewed",
+            "url": "https://example.test/event",
+        })
         event = normalize_feature(feature)
         self.assertEqual(event["event_id"], "test-event")
         self.assertEqual(event["longitude"], 140.0)
         self.assertEqual(event["latitude"], 35.0)
-        self.assertEqual(event["depth_km"], 25.0)
+        self.assertEqual(event["depth_km"], 10.0)
         self.assertTrue(event["time_utc"].endswith("Z"))
         self.assertEqual(event["source"], "USGS")
+
+    def test_normalize_rejects_invalid_coordinates_and_magnitude(self) -> None:
+        feature = make_feature("bad-lat", 1798243200000)
+        feature["geometry"]["coordinates"][1] = 91
+        with self.assertRaises(ValueError):
+            normalize_feature(feature)
+
+        feature = make_feature("bad-mag", 1798243200000)
+        feature["properties"]["mag"] = float("nan")
+        with self.assertRaises(ValueError):
+            normalize_feature(feature)
+
+    def test_pagination_uses_offset_and_combines_pages(self) -> None:
+        base_url = build_query_url(days=1, region="global")
+        first_page = {
+            "type": "FeatureCollection",
+            "metadata": {"count": 3},
+            "features": [
+                make_feature("event-1", 1000),
+                make_feature("event-2", 2000),
+            ],
+        }
+        second_page = {
+            "type": "FeatureCollection",
+            "metadata": {"count": 3},
+            "features": [make_feature("event-3", 3000)],
+        }
+        seen_offsets: list[int] = []
+
+        def fake_fetch(url: str, *, timeout: int) -> dict:
+            offset = int(parse_qs(urlsplit(url).query)["offset"][0])
+            seen_offsets.append(offset)
+            return first_page if offset == 1 else second_page
+
+        with patch("quake_lab.collectors.usgs.fetch_geojson", side_effect=fake_fetch):
+            result = fetch_geojson_pages(base_url, page_size=2)
+
+        self.assertEqual(seen_offsets, [1, 3])
+        self.assertEqual(
+            [item["id"] for item in result["features"]],
+            ["event-1", "event-2", "event-3"],
+        )
+        self.assertEqual(result["metadata"]["quake_lab_pagination"]["pages_fetched"], 2)
+
+    def test_pagination_stops_on_short_page_without_count(self) -> None:
+        base_url = build_query_url(days=1, region="global")
+        page = {"type": "FeatureCollection", "features": [make_feature("one", 1000)]}
+        with patch("quake_lab.collectors.usgs.fetch_geojson", return_value=page) as fetch:
+            result = fetch_geojson_pages(base_url, page_size=2)
+        self.assertEqual(fetch.call_count, 1)
+        self.assertEqual(len(result["features"]), 1)
+
+    def test_pagination_validates_page_size(self) -> None:
+        with self.assertRaises(ValueError):
+            fetch_geojson_pages(build_query_url(), page_size=20001)
 
 
 class StorageTests(unittest.TestCase):
