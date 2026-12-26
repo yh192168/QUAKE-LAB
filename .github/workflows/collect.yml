@@ -43,7 +43,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/raw/usgs_events.geojson data/raw/jma data/processed/events.csv
+          git add -f data/raw/usgs_events.geojson data/raw/usgs_event_revisions.jsonl data/raw/jma data/processed/events.csv
           if git diff --cached --quiet; then
             echo "No new or revised catalog records; repository data is unchanged."
           else
@@ -57,6 +57,7 @@ jobs:
           name: quake-lab-data
           path: |
             data/raw/usgs_events.geojson
+            data/raw/usgs_event_revisions.jsonl
             data/raw/jma/index.json
             data/raw/jma/event_observations.json
             data/raw/jma/messages/*.xml
