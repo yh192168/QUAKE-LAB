@@ -30,7 +30,7 @@ JMA warns that feed delivery may be delayed or interrupted and asks users to avo
 
 ## Provenance requirements
 
-Each normalized record stores the source name, source event identifier, origin time in UTC, first retrieval timestamp in UTC, and source event URL. Repeated identical polls preserve the first retrieval timestamp; a changed source record refreshes it. The raw GeoJSON archive preserves the latest known feature for each source event ID. The summary JSON records the exact query URL and request/retrieval timestamps. GitHub Actions commits the merged GeoJSON, normalized CSV, and JMA message archive so the next clean runner can resume from the existing dataset.
+Each normalized record stores the source name, source event identifier, origin time in UTC, first retrieval timestamp in UTC, and source event URL. Repeated identical polls preserve the first retrieval timestamp; a changed source record refreshes it. The raw GeoJSON archive preserves the latest known feature for each source event ID. The append-only data/raw/usgs_event_revisions.jsonl stores each distinct feature version, its SHA-256, and when QUAKE-LAB first observed it. Pre-existing catalog records are marked with unknown observation time rather than assigned a fabricated historical timestamp. The collection workflow persists this revision log on each successful data update, which is required for historical as-of snapshots and leakage-aware backtesting.
 
 Do not silently merge events from different agencies based only on nearby coordinates and timestamps. Cross-catalog matching requires a separately documented methodology.
 
