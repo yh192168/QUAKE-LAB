@@ -9,7 +9,7 @@ import sys
 
 from quake_lab.analysis import daily_summary
 from quake_lab.collectors.jma import collect_feed
-from quake_lab.collectors.usgs import build_query_url, fetch_geojson, normalize_features
+from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
 from quake_lab.storage import merge_geojson, read_csv, upsert_csv, write_json
 
 
@@ -53,7 +53,7 @@ def run_collect(args: argparse.Namespace) -> int:
         min_magnitude=args.min_magnitude,
         end=started,
     )
-    payload = fetch_geojson(url, timeout=args.timeout)
+    payload = fetch_geojson_pages(url, timeout=args.timeout)
     retrieved_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     records = normalize_features(payload)
     for record in records:
@@ -62,6 +62,7 @@ def run_collect(args: argparse.Namespace) -> int:
     raw_total = merge_geojson(args.raw_path, payload)
     csv_total = upsert_csv(args.csv_path, records)
     summary = daily_summary(read_csv(args.csv_path))
+    pagination = (payload.get("metadata") or {}).get("quake_lab_pagination", {})
     summary.update({
         "generated_at_utc": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "request_started_at_utc": started.isoformat().replace("+00:00", "Z"),
@@ -72,16 +73,17 @@ def run_collect(args: argparse.Namespace) -> int:
         "query_days": args.days,
         "query_min_magnitude": args.min_magnitude,
         "received_this_run": len(records),
+        "pages_fetched": pagination.get("pages_fetched", 1),
+        "catalog_reported_total": pagination.get("reported_total"),
         "stored_raw_events": raw_total,
         "stored_normalized_events": csv_total,
     })
     write_json(args.summary_path, summary)
 
     print(f"Received: {len(records)} events")
+    print(f"Pages:    {summary['pages_fetched']}")
     print(f"Stored:   {csv_total} normalized events")
     print(f"Summary:  {args.summary_path}")
-    if len(records) >= 20000:
-        print("WARNING: API result reached the 20,000-event limit; this time window may be truncated.", file=sys.stderr)
     print("This report is descriptive only; it does not predict earthquakes.")
     return 0
 
@@ -105,10 +107,7 @@ def run_collect_jma(args: argparse.Namespace) -> int:
     if result["failures"]:
         print(f"Bulletin download failures: {len(result['failures'])}", file=sys.stderr)
         for failure in result["failures"]:
-            print(
-                f"- {failure['message_id']}: {failure['error']}",
-                file=sys.stderr,
-            )
+            print(f"- {failure['message_id']}: {failure['error']}", file=sys.stderr)
         return 2
     print("Original JMA XML bulletins are archived; they are not yet interpreted as earthquake-event records.")
     return 0
