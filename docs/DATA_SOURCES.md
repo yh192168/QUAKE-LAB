@@ -66,3 +66,10 @@ The `quake-lab audit` command audits the normalized event CSV without changing t
 It also summarizes valid origin-time coverage by UTC year, magnitude types and magnitude bins, depth ranges, coordinate bounds, and event-to-retrieval latency. Empty datasets produce an explicit `no_data` status rather than a fabricated zero-quality assessment.
 
 These diagnostics only describe the records that are present. A clean audit cannot prove that a source detected every earthquake, that its magnitude threshold remained stable, or that records were not omitted before retrieval. Catalog completeness still requires source-specific external evidence and cross-catalog study; cross-agency event matching remains a separate research task.
+
+
+## JMA current-view catalog normalization
+
+The raw JMA bulletin observation archive is not itself an event table: one earthquake may have multiple reports, revisions, or a cancellation. The `quake-lab sync-jma-catalog` command selects the latest observation per JMA EventID using publication time, then retrieval time as a fallback. If the latest state is a cancellation, that event is omitted from the current-view catalog. A later subsequent valid report can restore it. Observations without a usable origin timestamp are counted and excluded from the current event view, while remaining preserved in the raw observation archive.
+
+The command replaces only JMA rows in `data/processed/events.csv`, preserving all USGS rows. The source key remains part of the row identity: a USGS event and a JMA event are not assumed to be the same physical earthquake even if their time and coordinates are close. Cross-agency reconciliation is intentionally deferred until a matching method can be independently validated. The hourly collection workflow rebuilds this JMA current view before running the catalog audit.
