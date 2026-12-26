@@ -14,6 +14,7 @@ The first implementation provides:
 - Descriptive daily activity summaries.
 - Append-only USGS event-revision archive for time-aware research.
 - Catalog quality audit for normalized event records: missing fields, duplicate/conflicting IDs, invalid timestamps/coordinates, depth and magnitude distributions, and retrieval latency.
+- Current-view JMA event catalog derived from bulletin revisions, with cancellations removed and original observations retained.
 - Rolling-origin Gamma-Poisson evaluation with explicit leakage controls and a matched-mean Poisson plug-in benchmark.
 - Network-independent unit tests.
 - An hourly GitHub Actions collector that stores source data in the repository and attaches run outputs as artifacts.
@@ -28,6 +29,7 @@ Requires Python 3.11 or newer. Runtime code uses only the Python standard librar
     quake-lab collect --days 30 --region japan
     quake-lab collect --days 7 --region global
     quake-lab collect-jma --feed long-term
+    quake-lab sync-jma-catalog
     quake-lab audit
     quake-lab backtest --start-date 20XX-XX-XX --lookback-days 90 --horizon-days 7
     python -m unittest discover -s tests -v
@@ -37,7 +39,7 @@ Default outputs:
 - data/raw/usgs_event_revisions.jsonl
 - data/raw/jma/index.json and data/raw/jma/messages/*.xml
 - data/raw/jma/event_observations.json
-- data/processed/events.csv
+- data/processed/events.csv (USGS and JMA rows remain separate by source/event ID)
 - reports/latest_summary.json
 - reports/catalog_audit.json
 
