@@ -2,6 +2,17 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.6.0] - 2026-12-26
+
+### Added
+- Matched-mean Poisson plug-in benchmark for every eligible Gamma-Poisson forecast window.
+- Side-by-side Brier and count negative-log scores on identical issue windows.
+- CLI output and JSON report identify which baseline scored lower for each proper scoring rule.
+- Explicit statement that the comparison isolates rate uncertainty/overdispersion and does not demonstrate forecast skill.
+
+### Fixed
+- Stricter validation of observed counts and distribution parameters in the negative-binomial and Poisson scoring functions.
+
 ## [0.5.0] - 2026-12-26
 
 ### Added
