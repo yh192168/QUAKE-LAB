@@ -5,15 +5,17 @@ from __future__ import annotations
 import argparse
 from datetime import date, datetime, time, timedelta, timezone
 import hashlib
+import json
 from pathlib import Path
 import sys
 
 from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.research.catalog_audit import audit_catalog_rows
+from quake_lab.research.jma_catalog import normalize_jma_observations
 from quake_lab.collectors.jma import collect_feed
 from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
-from quake_lab.storage import merge_geojson, read_csv, upsert_csv, write_json
+from quake_lab.storage import merge_geojson, read_csv, replace_source_rows, upsert_csv, write_json
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -41,6 +43,21 @@ def build_parser() -> argparse.ArgumentParser:
     jma.add_argument("--timeout", type=int, default=30)
     jma.add_argument("--max-items", type=int, default=None)
     jma.add_argument("--data-dir", type=Path, default=Path("data/raw/jma"))
+
+    sync_jma = subparsers.add_parser(
+        "sync-jma-catalog",
+        help="rebuild current JMA event rows from the archived bulletin observations",
+    )
+    sync_jma.add_argument(
+        "--observations-path",
+        type=Path,
+        default=Path("data/raw/jma/event_observations.json"),
+    )
+    sync_jma.add_argument(
+        "--csv-path",
+        type=Path,
+        default=Path("data/processed/events.csv"),
+    )
 
     backtest = subparsers.add_parser(
         "backtest",
@@ -154,6 +171,33 @@ def run_collect_jma(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_sync_jma_catalog(args: argparse.Namespace) -> int:
+    if not args.observations_path.is_file():
+        raise FileNotFoundError(
+            f"JMA observation archive does not exist: {args.observations_path}"
+        )
+    with args.observations_path.open("r", encoding="utf-8") as handle:
+        archive = json.load(handle)
+    if not isinstance(archive, dict) or not isinstance(archive.get("observations"), list):
+        raise ValueError("JMA observation archive has an unsupported structure")
+
+    result = normalize_jma_observations(archive["observations"])
+    total = replace_source_rows(
+        args.csv_path,
+        source="JMA",
+        records=result["records"],
+    )
+    print(f"JMA bulletin observations: {result['source_observation_count']}")
+    print(f"Unique JMA EventIDs: {result['unique_event_count']}")
+    print(f"Active JMA events: {result['active_event_count']}")
+    print(f"Latest cancellations excluded: {result['cancelled_event_count']}")
+    print(f"Missing origin times excluded: {result['missing_origin_time_count']}")
+    print(f"Total normalized catalog rows: {total}")
+    print(f"Normalized catalog: {args.csv_path}")
+    print("USGS and JMA records remain separate source rows; cross-source matching is not inferred.")
+    return 0
+
+
 def run_backtest(args: argparse.Namespace) -> int:
     if args.lookback_days < 1 or args.horizon_days < 1:
         raise ValueError("lookback and horizon must be at least 1 day")
@@ -245,6 +289,8 @@ def main() -> int:
             return run_collect(args)
         if args.command == "collect-jma":
             return run_collect_jma(args)
+        if args.command == "sync-jma-catalog":
+            return run_sync_jma_catalog(args)
         if args.command == "backtest":
             return run_backtest(args)
         if args.command == "audit":
