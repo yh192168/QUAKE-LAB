@@ -7,30 +7,32 @@ from quake_lab.collectors.jma_events import parse_coordinate, parse_jma_bulletin
 
 JMA_VXSE53 = """<?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://xml.kishou.go.jp/jmaxml1/"
-        xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/">
+        xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
   <Control>
-    <Title>地震情報</Title>
-    <DateTime>2026-12-26T20:40:00+09:00</DateTime>
-  </Control>
-  <Head>
     <Title>震源・震度に関する情報</Title>
+    <DateTime>2026-12-26T20:40:00Z</DateTime>
+  </Control>
+  <Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+    <Title>震源・震度情報</Title>
     <ReportDateTime>2026-12-26T20:40:00+09:00</ReportDateTime>
-    <TargetDateTime>2026-12-26T20:35:00+09:00</TargetDateTime>
+    <TargetDateTime>2026-12-26T20:40:00+09:00</TargetDateTime>
     <EventID>20261226203500</EventID>
     <InfoType>発表</InfoType>
-    <InfoKind><Code>VXSE53</Code></InfoKind>
     <Serial>1</Serial>
+    <InfoKind>地震情報</InfoKind>
+    <InfoKindVersion>1.0_1</InfoKindVersion>
   </Head>
-  <Body>
+  <Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/seismology1/"
+        xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
     <Earthquake>
       <OriginTime>2026-12-26T20:35:00+09:00</OriginTime>
       <Hypocenter>
         <Area>
           <Name>駿河湾</Name>
-          <jmx_eb:Coordinate description="北緯３５．０度 東経１３９．０度 深さ１０ｋｍ">+35.0+139.0-10000</jmx_eb:Coordinate>
+          <jmx_eb:Coordinate description="北緯３５．０度 東経１３９．０度 深さ１０ｋｍ">+35.0+139.0-10000/</jmx_eb:Coordinate>
         </Area>
       </Hypocenter>
-      <jmx_eb:Magnitude type="Mj">4.2</jmx_eb:Magnitude>
+      <jmx_eb:Magnitude type="Mj" description="Ｍ４．２">4.2</jmx_eb:Magnitude>
     </Earthquake>
   </Body>
 </Report>
@@ -43,7 +45,7 @@ JMA_CANCEL = """<?xml version="1.0" encoding="UTF-8"?>
     <Title>震源・震度に関する情報</Title>
     <EventID>20261226203500</EventID>
     <InfoType>取消</InfoType>
-    <InfoKind><Code>VXSE53</Code></InfoKind>
+    <InfoKind>地震情報</InfoKind>
   </Head>
   <Body />
 </Report>
@@ -52,7 +54,7 @@ JMA_CANCEL = """<?xml version="1.0" encoding="UTF-8"?>
 
 class JmaEventParserTests(unittest.TestCase):
     def test_parse_coordinate(self) -> None:
-        parsed = parse_coordinate("+35.0+139.0-10000")
+        parsed = parse_coordinate("+35.0+139.0-10000/")
         self.assertEqual(parsed["latitude"], 35.0)
         self.assertEqual(parsed["longitude"], 139.0)
         self.assertEqual(parsed["depth_km"], 10.0)
@@ -72,7 +74,7 @@ class JmaEventParserTests(unittest.TestCase):
         result = parse_jma_bulletin(
             JMA_VXSE53.encode("utf-8"),
             source_message_id="urn:jma:message:001",
-            source_url="https://www.data.jma.go.jp/developer/xml/data/001.xml",
+            source_url="https://www.data.jma.go.jp/developer/xml/data/20261226204000_0_VXSE53_010000.xml",
             retrieved_at_utc="2026-12-26T11:42:00Z",
         )
         self.assertEqual(result["message_type_code"], "VXSE53")
@@ -93,6 +95,7 @@ class JmaEventParserTests(unittest.TestCase):
         result = parse_jma_bulletin(
             JMA_CANCEL.encode("utf-8"),
             source_message_id="urn:jma:message:cancel",
+            source_url="https://www.data.jma.go.jp/developer/xml/data/20261226204000_0_VXSE53_010000.xml",
         )
         self.assertEqual(result["parse_status"], "cancelled")
         self.assertEqual(len(result["observations"]), 1)
@@ -102,8 +105,11 @@ class JmaEventParserTests(unittest.TestCase):
         self.assertIsNone(event["origin_time_utc"])
 
     def test_unsupported_bulletin_is_not_coerced(self) -> None:
-        xml = JMA_VXSE53.replace("VXSE53", "VXSE56")
-        result = parse_jma_bulletin(xml.encode("utf-8"), source_message_id="urn:jma:other")
+        result = parse_jma_bulletin(
+            JMA_VXSE53.encode("utf-8"),
+            source_message_id="urn:jma:other",
+            source_url="https://www.data.jma.go.jp/developer/xml/data/20261226204000_0_VXSE56_010000.xml",
+        )
         self.assertEqual(result["parse_status"], "unsupported_message_type")
         self.assertEqual(result["observations"], [])
 
