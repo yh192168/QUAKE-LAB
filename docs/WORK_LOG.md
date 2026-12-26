@@ -50,3 +50,29 @@ Initialize QUAKE-LAB with a reproducible data-ingestion baseline and persistent 
 - Add retrieval timestamps to each collection manifest.
 - Implement JMA XML ingestion with message-ID caching.
 - Add explicit catalog completeness and revision analysis before any candidate forecasting model.
+
+## 2026-12-26 — Session 002: provenance and automated test gate
+
+### Objective
+Close a provenance gap found during review and make every scheduled/manual collection run execute the unit tests before querying the external catalog.
+
+### Files changed
+- src/quake_lab/storage.py — added retrieved_at_utc to the normalized CSV schema.
+- src/quake_lab/cli.py — timestamps every newly retrieved record; summary now stores request start, retrieval time, and exact query URL.
+- .github/workflows/collect.yml — added a unittest step before the collection step.
+- docs/DATA_SOURCES.md — documented event-level and query-level provenance.
+
+### Design decisions
+1. Event origin time and data retrieval time are separate fields and must never be conflated.
+2. Exact query URL and collection timestamps are stored in the summary so a run can be reconstructed.
+3. CI tests run before any network collection; a test failure prevents that run from proceeding to collection.
+
+### Verification and environment constraints
+- Attempted to clone the public GitHub repository into the local execution container to run tests against the checked-in files.
+- The clone did not start because the container could not resolve github.com (DNS/network unavailable). This is an environment/network limitation, not a test failure.
+- The unit tests are committed and the workflow now runs them automatically. No successful test run has yet been observed; verification remains pending.
+
+### Remaining work
+- Inspect the first GitHub Actions run and repair any runtime or dependency issues it reports.
+- Run one real collection and inspect the GeoJSON, CSV, and summary artifact.
+- Add JMA XML ingestion with feed-ID caching and source-specific parsing tests.
