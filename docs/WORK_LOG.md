@@ -461,3 +461,23 @@ Prevent combined USGS/JMA totals from hiding agency-specific differences in miss
 
 ### Remaining work
 - Inspect the first 0.7.3 audit artifact and compare per-source coverage on the current live catalog.
+
+
+## 2026-12-26 — Session 012: per-source retrieval latency
+
+### Objective
+Measure source-specific reporting delay separately, rather than allowing a combined latency distribution to hide differences between agencies.
+
+### Files changed
+- src/quake_lab/research/catalog_audit.py — added per-source retrieval latency sample count, median, p95, maximum, and retrieval-before-origin count.
+- tests/test_catalog_audit.py — verifies per-source latency metrics.
+- docs/DATA_SOURCES.md — documented the source-specific latency section.
+- CHANGELOG.md and pyproject.toml — prepared version 0.7.4.
+
+### Design decisions
+- Latency is computed as retrieval timestamp minus event origin time only when both timestamps are valid and timezone-aware.
+- Negative latency is counted separately and excluded from percentile summaries.
+- These values describe when each service made a record available to this collector; they are not measurements of earthquake detection time.
+
+### Verification
+- CI verification is pending.
