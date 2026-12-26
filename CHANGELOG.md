@@ -2,6 +2,16 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.7.0] - 2026-12-26
+
+### Added
+- Normalized-catalog audit covering required fields, duplicate and conflicting source/event keys, numeric and timestamp validity, coordinate ranges, and retrieval latency.
+- Catalog origin-time coverage, yearly counts, magnitude-type counts, magnitude bins, and depth summary statistics.
+- `quake-lab audit` command with JSON report output and CI help smoke check.
+- Explicit no-data result and warnings that internal quality checks do not establish catalog detection completeness.
+- Offline tests for valid catalogs, empty inputs, duplicates, missing values, malformed timestamps, coordinate errors, future event times, retrieval ordering, and depth outliers.
+
+
 ## [0.6.0] - 2026-12-26
 
 ### Added
