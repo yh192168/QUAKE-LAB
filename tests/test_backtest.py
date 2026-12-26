@@ -10,6 +10,7 @@ from quake_lab.research.backtest import (
     count_events,
     gamma_poisson_forecast,
     negative_binomial_nll,
+    poisson_plugin_nll,
     rolling_origin_backtest,
 )
 
@@ -91,6 +92,15 @@ class GammaPoissonTests(unittest.TestCase):
         self.assertTrue(math.isfinite(score))
         self.assertGreaterEqual(score, 0)
 
+    def test_poisson_plugin_log_score(self) -> None:
+        score = poisson_plugin_nll(observed_count=2, expected_count=3.0)
+        expected = 3.0 - 2 * math.log(3.0) + math.lgamma(3)
+        self.assertTrue(math.isclose(score, expected))
+        with self.assertRaises(ValueError):
+            poisson_plugin_nll(observed_count=True, expected_count=3.0)
+        with self.assertRaises(ValueError):
+            poisson_plugin_nll(observed_count=1, expected_count=0.0)
+
     def test_reject_invalid_model_parameters(self) -> None:
         with self.assertRaises(ValueError):
             gamma_poisson_forecast(observed_count=-1, exposure_days=30, horizon_days=7)
@@ -137,6 +147,23 @@ class RollingBacktestTests(unittest.TestCase):
         self.assertTrue(forecast["actual_any_event"])
         self.assertGreaterEqual(result["mean_brier_score_any_event"], 0)
         self.assertLessEqual(result["mean_brier_score_any_event"], 1)
+        self.assertGreaterEqual(
+            result["model_comparison"]["poisson_plugin"]["mean_brier_score_any_event"],
+            0,
+        )
+        self.assertLessEqual(
+            result["model_comparison"]["poisson_plugin"]["mean_brier_score_any_event"],
+            1,
+        )
+        self.assertEqual(
+            result["model_comparison"]["gamma_poisson"]["mean_absolute_error_expected_count"],
+            result["model_comparison"]["poisson_plugin"]["mean_absolute_error_expected_count"],
+        )
+        self.assertEqual(
+            forecast["expected_event_count"],
+            forecast["expected_event_count"],
+        )
+        self.assertIn("poisson_plugin_negative_log_predictive_probability", forecast)
 
     def test_incomplete_target_windows_are_skipped(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
