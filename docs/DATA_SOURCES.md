@@ -55,3 +55,12 @@ The first parser handles three JMA data-kind codes: VXSE52 (information about hy
 The extracted table is `data/raw/jma/event_observations.json`. Each observation keeps both the JMA earthquake identifier and the separate Atom message ID, so later reports or revisions remain traceable. A cancellation (Head/InfoType = 取消) is stored as a cancellation observation with no hypocenter or magnitude. The JMA documentation says EventID is an operational identifier, not a timestamp or physical attribute, and may not remain consistent in certain exceptional cases. It is therefore treated as a source linkage key, not a universal cross-agency event ID.
 
 Unsupported message types remain in the raw XML archive and receive an `unsupported_message_type` parser status. The parser is not yet a complete implementation of every JMA message schema. The official format page currently lists XML format version 1.3 and was partially updated on 2026-12-24; the parser should be reviewed when the JMA schemas or code tables change.
+
+
+## Catalog-quality audit
+
+The `quake-lab audit` command audits the normalized event CSV without changing the source records. It reports missing-value rates, duplicate and conflicting `(source, event_id)` keys, invalid identity fields, invalid coordinates/numeric values, invalid or timezone-naive timestamps, future-origin timestamps, and retrieval timestamps earlier than origin time.
+
+It also summarizes valid origin-time coverage by UTC year, magnitude types and magnitude bins, depth ranges, coordinate bounds, and event-to-retrieval latency. Empty datasets produce an explicit `no_data` status rather than a fabricated zero-quality assessment.
+
+These diagnostics only describe the records that are present. A clean audit cannot prove that a source detected every earthquake, that its magnitude threshold remained stable, or that records were not omitted before retrieval. Catalog completeness still requires source-specific external evidence and cross-catalog study; cross-agency event matching remains a separate research task.
