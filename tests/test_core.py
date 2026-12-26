@@ -13,7 +13,7 @@ from quake_lab.collectors.usgs import (
     fetch_geojson_pages,
     normalize_feature,
 )
-from quake_lab.storage import read_csv, upsert_csv
+from quake_lab.storage import merge_geojson, read_csv, upsert_csv
 
 
 def make_feature(event_id: str, time_ms: int) -> dict:
@@ -142,6 +142,59 @@ class StorageTests(unittest.TestCase):
             self.assertEqual([row["event_id"] for row in rows], ["b", "a"])
             self.assertEqual(rows[1]["magnitude"], "2.5")
             self.assertEqual(rows[1]["place"], "A revised")
+
+
+    def test_upsert_preserves_first_retrieval_time_for_unchanged_event(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "events.csv"
+            record = {
+                "event_id": "stable", "source": "USGS",
+                "time_utc": "2026-01-01T00:00:00Z",
+                "retrieved_at_utc": "2026-01-01T01:00:00Z",
+                "latitude": 35.0, "longitude": 140.0, "depth_km": 10.0,
+                "magnitude": 3.1, "updated_utc": "2026-01-01T00:05:00Z",
+            }
+            upsert_csv(path, [record])
+            repeated = dict(record, retrieved_at_utc="2026-01-02T01:00:00Z")
+            upsert_csv(path, [repeated])
+            self.assertEqual(read_csv(path)[0]["retrieved_at_utc"], "2026-01-01T01:00:00Z")
+
+    def test_upsert_refreshes_retrieval_time_when_source_record_changes(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "events.csv"
+            original = {
+                "event_id": "revised", "source": "USGS",
+                "time_utc": "2026-01-01T00:00:00Z",
+                "retrieved_at_utc": "2026-01-01T01:00:00Z",
+                "magnitude": 3.1, "updated_utc": "2026-01-01T00:05:00Z",
+            }
+            upsert_csv(path, [original])
+            revised = dict(
+                original,
+                magnitude=3.2,
+                updated_utc="2026-01-02T00:05:00Z",
+                retrieved_at_utc="2026-01-02T01:00:00Z",
+            )
+            upsert_csv(path, [revised])
+            row = read_csv(path)[0]
+            self.assertEqual(row["magnitude"], "3.2")
+            self.assertEqual(row["retrieved_at_utc"], "2026-01-02T01:00:00Z")
+
+    def test_geojson_metadata_does_not_change_on_noop_poll(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "events.geojson"
+            feature = {
+                "type": "Feature",
+                "id": "event-a",
+                "properties": {"time": 1000, "mag": 2.0},
+                "geometry": {"type": "Point", "coordinates": [140.0, 35.0, 8.0]},
+            }
+            merge_geojson(path, {"metadata": {"url": "first-query"}, "features": [feature]})
+            merge_geojson(path, {"metadata": {"url": "second-query"}, "features": [feature]})
+            import json
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["metadata"]["url"], "first-query")
+            self.assertEqual(len(saved["features"]), 1)
 
 
 class AnalysisTests(unittest.TestCase):
