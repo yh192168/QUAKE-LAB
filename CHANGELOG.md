@@ -2,6 +2,13 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.1.1] - 2026-12-26
+
+### Added
+- Event-level retrieval timestamp in normalized CSV output.
+- Request start time, retrieval time, and exact query URL in collection summaries.
+- Automated unit-test step before scheduled or manually triggered catalog collection.
+
 ## [0.1.0] - 2026-12-26
 
 ### Added
