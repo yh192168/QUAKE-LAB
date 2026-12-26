@@ -15,12 +15,12 @@ import re
 from typing import Any
 import xml.etree.ElementTree as ET
 
-PARSER_VERSION = 2
+PARSER_VERSION = 3
 SUPPORTED_CODES = {"VXSE52", "VXSE53", "VXSE61"}
 COORDINATE_RE = re.compile(
     r"^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?|[+-]/|/)/?$"
 )
-MESSAGE_CODE_RE = re.compile(r"_(VX[A-Z0-9]{4})_\d{6}\.xml$")
+MESSAGE_CODE_RE = re.compile(r"_([A-Z]{4}\d{2})_\d{6}\.xml$")
 
 
 def _local_name(tag: str) -> str:
