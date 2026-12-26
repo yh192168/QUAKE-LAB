@@ -15,11 +15,12 @@ import re
 from typing import Any
 import xml.etree.ElementTree as ET
 
-PARSER_VERSION = 1
+PARSER_VERSION = 2
 SUPPORTED_CODES = {"VXSE52", "VXSE53", "VXSE61"}
 COORDINATE_RE = re.compile(
-    r"^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?|[+-]/|/)$"
+    r"^([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?|[+-]/|/)/?$"
 )
+MESSAGE_CODE_RE = re.compile(r"_(VX[A-Z0-9]{4})_\d{6}\.xml$")
 
 
 def _local_name(tag: str) -> str:
@@ -38,6 +39,33 @@ def _child(parent: ET.Element | None, name: str) -> ET.Element | None:
 def _text(parent: ET.Element | None, name: str) -> str:
     node = _child(parent, name)
     return (node.text or "").strip() if node is not None else ""
+
+
+def _message_type_code(
+    info_kind: ET.Element | None,
+    *,
+    source_url: str,
+    source_message_id: str,
+) -> str:
+    """Read legacy nested codes or extract the code from a JMA XML filename.
+
+    Current JMA bulletins commonly store a descriptive string in Head/InfoKind;
+    the operational data-kind code is encoded in the published XML filename.
+    """
+    nested_code = _text(info_kind, "Code")
+    if nested_code:
+        return nested_code
+
+    raw_info_kind = (info_kind.text or "").strip() if info_kind is not None else ""
+    if re.fullmatch(r"[A-Z]{4}\d{2}", raw_info_kind):
+        return raw_info_kind
+
+    for candidate in (source_url, source_message_id):
+        filename = candidate.split("?", 1)[0].rsplit("/", 1)[-1]
+        match = MESSAGE_CODE_RE.search(filename)
+        if match:
+            return match.group(1)
+    return ""
 
 
 def _parse_datetime(value: str) -> str | None:
@@ -136,7 +164,11 @@ def parse_jma_bulletin(
     head = _child(root, "Head")
     body = _child(root, "Body")
     info_kind = _child(head, "InfoKind")
-    code = _text(info_kind, "Code")
+    code = _message_type_code(
+        info_kind,
+        source_url=source_url,
+        source_message_id=source_message_id,
+    )
 
     result: dict[str, Any] = {
         "parser_version": PARSER_VERSION,
