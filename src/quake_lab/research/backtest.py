@@ -351,6 +351,7 @@ def rolling_origin_backtest(
             **predictive,
             "brier_score_any_event": brier,
             "negative_log_predictive_probability": nll,
+            "poisson_plugin_expected_event_count": poisson_mean,
             "poisson_plugin_probability_one_or_more_events": poisson_probability,
             "poisson_plugin_negative_log_predictive_probability": poisson_nll,
             "poisson_plugin_brier_score_any_event": poisson_brier,
