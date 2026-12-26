@@ -491,3 +491,32 @@ Measure source-specific reporting delay separately, rather than allowing a combi
 - The combined catalog audit reported 45 unique source/event keys, zero duplicate rows, zero conflicting duplicate rows, zero invalid identities, zero invalid origin timestamps, and zero invalid magnitudes.
 - Current sample magnitude reporting differs by source: JMA rows use Mj and span the 1.0–6.0 bins; USGS rows use mb and span the 4.0–6.0 bins. These are agency-specific catalog samples and are not a completeness comparison or evidence that one source is more accurate.
 - Cross-agency event matching remains intentionally unimplemented; the 45 rows are source records, not a claim of 45 distinct physical earthquakes.
+
+
+## 2026-12-26 — Session 013: conservative cross-agency candidate review
+
+### Objective
+Investigate potential JMA/USGS correspondences without treating nearby events as identical or modifying source records.
+
+### Files created
+- src/quake_lab/research/crossmatch.py — creates candidate pairs using configurable time and epicentral-distance gates; reports descriptive magnitude/depth differences, review scores, and ambiguity flags.
+- tests/test_crossmatch.py — tests candidate inclusion/exclusion, ambiguity, descriptive-only magnitude/depth differences, invalid records, and deterministic ordering.
+
+### Files changed
+- src/quake_lab/cli.py — added `quake-lab crossmatch-candidates`.
+- .github/workflows/collect.yml — generates the candidate report on each collection and attaches it to the workflow artifact.
+- .github/workflows/tests.yml — added CLI help smoke test.
+- README.md and docs/DATA_SOURCES.md — documented candidate review and limitations.
+- CHANGELOG.md and pyproject.toml — prepared version 0.8.0.
+
+### Method
+- Default candidate gate: origin-time difference <= 120 seconds and epicentral distance <= 75 km.
+- Magnitude and depth differences are reported but do not determine candidacy or review score.
+- A mutual-best flag is only a ranking aid; it is not a match decision.
+- No source rows are merged, deleted, or relabeled. Cross-agency matching remains a manual-review research task.
+
+### Verification
+- CI and live candidate report are pending.
+
+### Remaining work
+- Inspect the first candidate artifact; review each candidate against the original source records and assess ambiguity before considering any validated linkage dataset.
