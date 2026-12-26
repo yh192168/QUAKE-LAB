@@ -76,3 +76,36 @@ Close a provenance gap found during review and make every scheduled/manual colle
 - Inspect the first GitHub Actions run and repair any runtime or dependency issues it reports.
 - Run one real collection and inspect the GeoJSON, CSV, and summary artifact.
 - Add JMA XML ingestion with feed-ID caching and source-specific parsing tests.
+
+
+## Commit audit — 2026-12-26
+
+The following GitHub commits correspond to the implementation steps above. They are listed in creation order; all are on main.
+
+### Session 001: initial files
+- README.md — e61e834fd5a39653d9e900a3512846245798c2f4
+- pyproject.toml — 22e050dfef67a97c69e9588d95030d2cc64b192c
+- .gitignore — ec97a70fed4b1e4aa46a8e539cc6f77932bc5442
+- src/quake_lab/__init__.py — 2df319d5e44a2782860c1f48a3fe5bb0fc211da2
+- src/quake_lab/collectors/__init__.py — e26fd2cb51aa66624038cbb5befcd3e622391879
+- src/quake_lab/collectors/usgs.py — 4aafb09a5f777e97288cb9212dff1dc3da4238a9
+- src/quake_lab/storage.py — 22f3357709518e059ff4d3e35249ebd2a7bba799
+- src/quake_lab/analysis.py — ebf64ad4a41ed51aa618e6dfef51eb762e07d5ab
+- src/quake_lab/cli.py — 89703f802419201e7b402137d77a3aaed7559592
+- tests/test_core.py — 4eb6922927bff58864dbeed232463d9412d85fd8
+- docs/RESEARCH_PLAN.md — 0f214ca63d790df3cdd539d69b568f3925735aec
+- docs/DATA_SOURCES.md — c2d0f7947cf0adfb729ed186771a1bd5706d5839
+- docs/WORK_LOG.md (initial entry) — 7c76717fc43502e0eaa0a8d6eba0da364d7cac50
+- CHANGELOG.md — 74e4df35ab8afbd82396db561a8ded76a3f2401a
+- .github/workflows/collect.yml — 07180bc9565d1151fff2adf01a8e39f77323f3c1
+
+### Session 002: provenance and test gate
+- src/quake_lab/storage.py — 143afa4b86d98d80ba08d1d1255a63804dd2f3d2
+- src/quake_lab/cli.py — 1ad3cde79c584ec1915ef03aace3a178d4f4f63c
+- .github/workflows/collect.yml — bcbb0811a201f2de8e0d04e6caf1a81112e57d29
+- docs/DATA_SOURCES.md — d2b62b9cdb0c07a88b1390a213ab8b0f6d92a4c4
+- docs/WORK_LOG.md (Session 002 entry) — b7f87a7c0e1f604f72ac4b61a635d6da558439ee
+- CHANGELOG.md — ffa59cab3096c6647617e9158c54a83049345ecf
+
+### Actions status check
+At the time of this audit, the GitHub connector returned no workflow run associated with the latest push commit. The workflow file is present and includes the unit-test step, but a successful Actions execution has not yet been verified.
