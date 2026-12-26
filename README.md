@@ -15,7 +15,7 @@ The first implementation provides:
 - Network-independent unit tests.
 - A scheduled GitHub Actions workflow that stores run outputs as artifacts.
 
-The USGS catalog is a standardized starting point, but it is not a complete substitute for the Japan Meteorological Agency (JMA) catalog, particularly for small domestic earthquakes. JMA XML integration and source reconciliation are planned next.
+The USGS catalog is a standardized starting point, but it is not a complete substitute for the Japan Meteorological Agency (JMA) catalog, particularly for small domestic earthquakes. QUAKE-LAB also archives unique JMA Atom-feed bulletins as original XML, preserving each message ID, source URL, retrieval time, and content hash. Bulletin archival is separate from earthquake-event extraction; multiple bulletins can describe the same event.
 
 ## Quick start
 
@@ -24,10 +24,12 @@ Requires Python 3.11 or newer. Runtime code uses only the Python standard librar
     python -m pip install -e ".[dev]"
     quake-lab collect --days 30 --region japan
     quake-lab collect --days 7 --region global
+    quake-lab collect-jma --feed long-term
     python -m unittest discover -s tests -v
 
 Default outputs:
 - data/raw/usgs_events.geojson
+- data/raw/jma/index.json and data/raw/jma/messages/*.xml
 - data/processed/events.csv
 - reports/latest_summary.json
 
@@ -52,4 +54,4 @@ Use --help to see all options. Data files are local outputs and are not committe
 
 ## Status
 
-Early development. The current release is a data-ingestion and descriptive-analysis prototype; it does not produce earthquake predictions.
+Early development. The current release collects USGS event records and archives JMA XML bulletins. JMA bulletin-to-event interpretation and forecast evaluation are not yet implemented.
