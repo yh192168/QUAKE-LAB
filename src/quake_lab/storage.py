@@ -53,9 +53,10 @@ def _load_revision_hashes(path: Path) -> set[tuple[str, str]]:
 
 
 def _append_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
-    if not records:
-        return
     path.parent.mkdir(parents=True, exist_ok=True)
+    if not records:
+        path.touch(exist_ok=True)
+        return
     with path.open("ab") as handle:
         for record in records:
             line = json.dumps(
