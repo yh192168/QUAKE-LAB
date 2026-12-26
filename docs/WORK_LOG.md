@@ -109,3 +109,42 @@ The following GitHub commits correspond to the implementation steps above. They 
 
 ### Actions status check
 At the time of this audit, the GitHub connector returned no workflow run associated with the latest push commit. The workflow file is present and includes the unit-test step, but a successful Actions execution has not yet been verified.
+
+
+## 2026-12-26 — Session 003: JMA XML bulletin archive
+
+### Objective
+Add the Japan Meteorological Agency's official PULL Atom feed as a second data source while avoiding repeated downloads and preserving original source documents.
+
+### Files created
+- src/quake_lab/collectors/jma.py — Atom feed parsing, JMA-host validation, bounded download, SHA-256 file naming, resumable XML archival, and append-only per-run indexing.
+- tests/test_jma.py — offline tests for Atom parsing, invalid links, malformed feeds, deduplication, and resumability.
+
+### Files changed
+- src/quake_lab/cli.py — added collect-jma command with long-term/high-frequency feed selection, timeout and item-count controls.
+- .github/workflows/collect.yml — changed schedule to hourly, added JMA long-term archival after tests and USGS collection, and uploads JMA raw messages as workflow artifacts.
+- README.md — documented JMA archival and command usage.
+- docs/DATA_SOURCES.md — documented official feed cadence, download policy, source-message/event distinction, and archive schema.
+- docs/WORK_LOG.md — appended this session.
+
+### Experiments and design decisions
+1. Parsed Atom feeds by namespace-independent local tag names so namespace prefixes do not affect entry discovery.
+2. Used the opaque Atom entry ID as the bulletin identity; filename is SHA-256 of that ID to avoid unsafe path characters.
+3. Validated HTTPS and JMA-controlled hostnames before following bulletin links.
+4. Applied hard response-size limits to feed and bulletin downloads.
+5. Validated fetched XML before archiving it.
+6. Persisted each bulletin and index entry immediately so interrupted runs can resume.
+7. Kept JMA bulletins separate from earthquake events because multiple message types and revisions can refer to the same physical event.
+8. Scheduled the long-term feed hourly, matching its documented update cycle and reducing unnecessary traffic.
+
+### Verification
+- Added offline unit tests with synthetic Atom and XML fixtures; no live JMA requests are required by the tests.
+- Tests have not yet been executed in GitHub Actions or a local checkout. Do not mark the collector live-verified until the workflow passes.
+- JMA PULL guide states the high-frequency feed updates each minute and retains at least ten minutes; long-term feed updates hourly and retains several days. It also warns about delayed feeds and access blocking at 10 GB/day or more.
+- JMA technical materials page currently identifies XML format version 1.3 and shows updates through 2026-12-24. Parsing of individual message types remains deferred until sample/schema fixtures are incorporated.
+
+### Remaining work
+- Inspect actual JMA XML sample messages and implement type-aware event extraction.
+- Test XML fixtures for earthquake information, hypocenter, origin time, magnitude, and intensity-only bulletins.
+- Add event-to-bulletin provenance links without equating bulletin ID with earthquake ID.
+- Run the complete test suite in GitHub Actions and inspect logs.
