@@ -66,6 +66,10 @@ class CatalogAuditTests(unittest.TestCase):
         self.assertEqual(report["record_count"], 3)
         self.assertEqual(report["source_counts"], {"JMA": 1, "USGS": 2})
         self.assertEqual(report["catalog_coverage"]["event_counts_by_utc_year"], {"2026": 3})
+        self.assertEqual(
+            report["catalog_coverage"]["event_counts_by_utc_year_and_magnitude_bin"],
+            {"2026": {"<0": 1, "4.0–5.0": 1, "5.0–6.0": 1}},
+        )
         self.assertEqual(report["catalog_coverage"]["origin_time_span_days"], 31.0)
         self.assertEqual(report["magnitude"]["magnitude_type_counts"], {
             "Mj": 1, "Mw": 1, "mb": 1,
