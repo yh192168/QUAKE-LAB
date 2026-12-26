@@ -62,3 +62,14 @@ A result is not evidence of forecast skill unless it:
 - USGS coverage and magnitude reporting do not necessarily capture all small earthquakes in Japan.
 - The first analysis is descriptive and is not a forecast model.
 - JMA catalog/XML integration and source reconciliation remain open work.
+
+
+## Phase 6 — time-aware statistical baseline
+
+The initial benchmark is a stationary Gamma-Poisson event-rate model. For each historical issue date, the model is trained only on event versions observed by that issue time and whose origin times fall in the preceding lookback window. It estimates the probability distribution of the event count in a fixed, later horizon, for a predeclared geographic rectangle and magnitude threshold.
+
+The report includes issue and target time windows, lookback length, magnitude threshold, geographic bounds, eligible training-event count, posterior expected event count, probability of at least one event, realized event count, Brier score for the binary any-event outcome, negative log predictive probability for the realized count, mean absolute error of expected counts, and SHA-256 of the exact event-revision input file.
+
+A minimum training sample is required before a forecast window is scored. Target windows that have not fully elapsed are excluded. Source revisions observed after an issue date cannot enter that issue's model inputs. Legacy events imported before revision logging began have unknown observation times and remain excluded from historical model inputs.
+
+This is only a baseline for aggregate catalog counts. It does not estimate the exact time, location, or magnitude of a future earthquake, and no operational warning should be derived from it. It must be compared with alternative baselines and evaluated on sufficient time-stamped data before any claim of skill.
