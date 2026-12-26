@@ -65,6 +65,14 @@ def _magnitude_bin(magnitude: float) -> str:
     return f"{lower}.0–{lower + 1}.0"
 
 
+def _percentile(values: list[float], fraction: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    index = max(0, math.ceil(fraction * len(ordered)) - 1)
+    return round(ordered[index], 3)
+
+
 def _source_breakdown(
     records: list[dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
@@ -87,6 +95,8 @@ def _source_breakdown(
         invalid_origin_times = 0
         invalid_magnitudes = 0
         valid_coordinate_pairs = 0
+        retrieval_lags: list[float] = []
+        retrieval_before_origin = 0
 
         for row in source_rows:
             magnitude_type = str(row.get("magnitude_type") or "").strip()
@@ -99,6 +109,13 @@ def _source_breakdown(
                 magnitude_bins[bin_name] += 1
 
             origin = _timestamp(row.get("time_utc"))
+            retrieved = _timestamp(row.get("retrieved_at_utc"))
+            if origin is not None and retrieved is not None:
+                lag = (retrieved - origin).total_seconds()
+                if lag < 0:
+                    retrieval_before_origin += 1
+                else:
+                    retrieval_lags.append(lag)
             if origin is None:
                 if not _missing(row.get("time_utc")):
                     invalid_origin_times += 1
@@ -124,6 +141,15 @@ def _source_breakdown(
             "invalid_origin_time_row_count": invalid_origin_times,
             "invalid_magnitude_row_count": invalid_magnitudes,
             "valid_coordinate_pair_count": valid_coordinate_pairs,
+            "retrieval_latency_seconds": {
+                "valid_pair_count": len(retrieval_lags),
+                "retrieval_before_origin_count": retrieval_before_origin,
+                "median": round(statistics.median(retrieval_lags), 3)
+                    if retrieval_lags else None,
+                "p95": _percentile(retrieval_lags, 0.95),
+                "maximum": round(max(retrieval_lags), 3)
+                    if retrieval_lags else None,
+            },
             "magnitude_type_counts": dict(sorted(magnitude_types.items())),
             "magnitude_bins": dict(sorted(magnitude_bins.items())),
             "event_counts_by_utc_year": dict(sorted(year_counts.items())),
