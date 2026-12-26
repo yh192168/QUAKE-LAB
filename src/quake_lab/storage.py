@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import os
 import tempfile
@@ -16,8 +17,69 @@ CSV_FIELDS = [
 ]
 
 
-def merge_geojson(path: Path, incoming: dict[str, Any]) -> int:
-    """Merge events by source ID without changing metadata on unchanged polls."""
+def _feature_hash(feature: dict[str, Any]) -> str:
+    canonical = json.dumps(
+        feature, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def _load_revision_hashes(path: Path) -> set[tuple[str, str]]:
+    """Load event/version keys and remove an incomplete trailing JSONL line."""
+    if not path.exists():
+        return set()
+
+    with path.open("rb+") as handle:
+        content = handle.read()
+        if content and not content.endswith(b"\n"):
+            final_newline = content.rfind(b"\n")
+            valid_length = final_newline + 1
+            handle.seek(valid_length)
+            handle.truncate()
+            content = content[:valid_length]
+
+    known: set[tuple[str, str]] = set()
+    for line_number, line in enumerate(content.splitlines(), start=1):
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line.decode("utf-8"))
+            event_id = str(record["event_id"])
+            digest = str(record["feature_sha256"])
+        except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError) as exc:
+            raise ValueError(f"invalid revision log record at {path}:{line_number}") from exc
+        known.add((event_id, digest))
+    return known
+
+
+def _append_jsonl(path: Path, records: list[dict[str, Any]]) -> None:
+    if not records:
+        return
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("ab") as handle:
+        for record in records:
+            line = json.dumps(
+                record, ensure_ascii=False, sort_keys=True, separators=(",", ":")
+            ).encode("utf-8")
+            handle.write(line + b"\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+
+
+def merge_geojson(
+    path: Path,
+    incoming: dict[str, Any],
+    *,
+    observed_at_utc: str | None = None,
+    revision_path: Path | None = None,
+) -> int:
+    """Merge the latest feature per ID and append every newly observed version.
+
+    Revision records make it possible to reconstruct which catalog version was
+    visible at a historical forecast issue time. Existing catalogs without a
+    revision log are seeded with observation_time_unknown=true instead of
+    pretending their original retrieval time is known.
+    """
     existing: dict[str, Any] = {}
     if path.exists():
         with path.open("r", encoding="utf-8") as handle:
@@ -25,17 +87,61 @@ def merge_geojson(path: Path, incoming: dict[str, Any]) -> int:
         if existing.get("type") != "FeatureCollection":
             raise ValueError(f"{path} is not a GeoJSON FeatureCollection")
 
+    if revision_path is None:
+        revision_path = path.with_name("usgs_event_revisions.jsonl")
+
     existing_features = existing.get("features", [])
-    old_by_id = {feature.get("id"): feature for feature in existing_features if feature.get("id")}
+    old_by_id = {
+        str(feature.get("id")): feature
+        for feature in existing_features
+        if feature.get("id")
+    }
+    known_versions = _load_revision_hashes(revision_path)
+    revisions: list[dict[str, Any]] = []
+
+    # Seed a pre-existing catalog only when the revision file is absent. Its
+    # historical availability time is not known and must remain explicitly so.
+    if existing_features and not revision_path.exists():
+        for event_id, feature in old_by_id.items():
+            digest = _feature_hash(feature)
+            key = (event_id, digest)
+            if key not in known_versions:
+                revisions.append({
+                    "source": "USGS",
+                    "event_id": event_id,
+                    "observed_at_utc": None,
+                    "observation_time_unknown": True,
+                    "feature_sha256": digest,
+                    "feature": feature,
+                })
+                known_versions.add(key)
+
     merged = dict(old_by_id)
     changed = not existing
     for feature in incoming.get("features", []):
-        feature_id = feature.get("id")
+        feature_id = feature.get("id") if isinstance(feature, dict) else None
         if not feature_id:
             continue
-        if merged.get(feature_id) != feature:
+        event_id = str(feature_id)
+        digest = _feature_hash(feature)
+        key = (event_id, digest)
+        if key not in known_versions:
+            revisions.append({
+                "source": "USGS",
+                "event_id": event_id,
+                "observed_at_utc": observed_at_utc,
+                "observation_time_unknown": observed_at_utc is None,
+                "feature_sha256": digest,
+                "feature": feature,
+            })
+            known_versions.add(key)
+        if merged.get(event_id) != feature:
             changed = True
-        merged[feature_id] = feature
+        merged[event_id] = feature
+
+    # Write history first. If the process stops before the current snapshot is
+    # updated, the version hash makes the next run idempotent.
+    _append_jsonl(revision_path, revisions)
 
     features = sorted(
         merged.values(),
@@ -44,10 +150,7 @@ def merge_geojson(path: Path, incoming: dict[str, Any]) -> int:
             str(item.get("id") or ""),
         ),
     )
-    # Keep the source metadata from the last poll that changed event content.
-    # The full request URL and each poll's retrieval time are recorded in the
-    # collection summary artifact rather than forcing a repository data commit
-    # every time an unchanged seven-day window is checked.
+    # Keep source metadata from the last poll that changed event content.
     metadata = incoming.get("metadata", {}) if changed else existing.get("metadata", {})
     result = {
         "type": "FeatureCollection",
