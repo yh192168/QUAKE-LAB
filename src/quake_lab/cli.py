@@ -191,8 +191,14 @@ def run_backtest(args: argparse.Namespace) -> int:
     print(f"Forecast windows: {result['forecast_count']}")
     print(f"Skipped incomplete windows: {result['skipped_incomplete_windows']}")
     print(f"Skipped insufficient-training windows: {result['skipped_insufficient_training_windows']}")
-    print(f"Mean Brier score: {result['mean_brier_score_any_event']:.6f}")
-    print(f"Mean predictive NLL: {result['mean_negative_log_predictive_probability']:.6f}")
+    print(f"Mean Brier score (Gamma-Poisson): {result['mean_brier_score_any_event']:.6f}")
+    print(f"Mean count NLL (Gamma-Poisson): {result['mean_negative_log_predictive_probability']:.6f}")
+    comparison = result["model_comparison"]
+    poisson = comparison["poisson_plugin"]
+    print(f"Mean Brier score (Poisson plug-in): {poisson['mean_brier_score_any_event']:.6f}")
+    print(f"Mean count NLL (Poisson plug-in): {poisson['mean_count_negative_log_score']:.6f}")
+    print(f"Lower Brier score: {comparison['lower_brier_score']}")
+    print(f"Lower count log score: {comparison['lower_count_log_score']}")
     print(f"Report: {args.output}")
     print("This is an experimental aggregate-rate baseline, not an earthquake warning or exact prediction.")
     return 0
