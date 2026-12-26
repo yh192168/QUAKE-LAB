@@ -45,6 +45,9 @@ jobs:
       - name: Archive newly published JMA long-term bulletins
         run: quake-lab collect-jma --feed long-term
 
+      - name: Audit normalized catalog quality
+        run: quake-lab audit
+
       - name: Persist source data and normalized catalog
         run: |
           git config user.name "github-actions[bot]"
@@ -69,5 +72,6 @@ jobs:
             data/raw/jma/messages/*.xml
             data/processed/events.csv
             reports/latest_summary.json
+            reports/catalog_audit.json
           if-no-files-found: error
           retention-days: 90
