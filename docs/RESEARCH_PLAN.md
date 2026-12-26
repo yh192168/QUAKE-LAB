@@ -18,6 +18,8 @@ The project does not claim that exact earthquake prediction is currently possibl
 
 ### Phase 1 — ingestion and provenance
 - Collect catalog records with stable source event IDs.
+- Build a current-view JMA event table from successive bulletin observations, applying cancellations without discarding the raw archive.
+- Keep source-specific event IDs separate until cross-catalog matching has been independently validated.
 - Keep raw source responses separate from normalized records.
 - Record retrieval time, event time, source URL, and data-source version where available.
 - Detect duplicates, malformed records, and revisions.
