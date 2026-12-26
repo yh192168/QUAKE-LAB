@@ -82,6 +82,7 @@ def audit_catalog_rows(
     invalid_latitude_rows = 0
     invalid_longitude_rows = 0
     incomplete_coordinate_rows = 0
+    valid_coordinate_pair_count = 0
     invalid_depth_rows = 0
     negative_depth_rows = 0
     deep_event_rows = 0
@@ -138,6 +139,11 @@ def audit_catalog_rows(
             invalid_longitude_rows += 1
         else:
             longitudes.append(longitude)
+        if (
+            latitude is not None and -90 <= latitude <= 90
+            and longitude is not None and -180 <= longitude <= 180
+        ):
+            valid_coordinate_pair_count += 1
 
         depth = _number(row.get("depth_km"))
         if not _missing(row.get("depth_km")) and depth is None:
@@ -274,9 +280,7 @@ def audit_catalog_rows(
             "maximum": max(depths) if depths else None,
         },
         "coordinates": {
-            "valid_pair_count": total - incomplete_coordinate_rows
-                - max(0, invalid_latitude_rows - incomplete_coordinate_rows)
-                - max(0, invalid_longitude_rows - incomplete_coordinate_rows),
+            "valid_pair_count": valid_coordinate_pair_count,
             "latitude_minimum": min(latitudes) if latitudes else None,
             "latitude_maximum": max(latitudes) if latitudes else None,
             "longitude_minimum": min(longitudes) if longitudes else None,
