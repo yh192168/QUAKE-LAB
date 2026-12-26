@@ -30,7 +30,7 @@ JMA warns that feed delivery may be delayed or interrupted and asks users to avo
 
 ## Provenance requirements
 
-Each normalized record stores the source name, source event identifier, origin time in UTC, retrieval timestamp in UTC, and source event URL. The original GeoJSON response is archived separately, and the summary JSON records the exact query URL and request/retrieval timestamps.
+Each normalized record stores the source name, source event identifier, origin time in UTC, first retrieval timestamp in UTC, and source event URL. Repeated identical polls preserve the first retrieval timestamp; a changed source record refreshes it. The raw GeoJSON archive preserves the latest known feature for each source event ID. The summary JSON records the exact query URL and request/retrieval timestamps. GitHub Actions commits the merged GeoJSON, normalized CSV, and JMA message archive so the next clean runner can resume from the existing dataset.
 
 Do not silently merge events from different agencies based only on nearby coordinates and timestamps. Cross-catalog matching requires a separately documented methodology.
 
