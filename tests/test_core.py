@@ -115,6 +115,47 @@ class UsgsCollectorTests(unittest.TestCase):
         self.assertEqual(fetch.call_count, 1)
         self.assertEqual(len(result["features"]), 1)
 
+    def test_pagination_does_not_stop_on_stale_catalog_count(self) -> None:
+        base_url = build_query_url(days=1, region="global")
+        pages = [
+            {
+                "type": "FeatureCollection",
+                "metadata": {"count": 2},
+                "features": [
+                    make_feature("event-1", 1000),
+                    make_feature("event-2", 2000),
+                ],
+            },
+            {
+                "type": "FeatureCollection",
+                "metadata": {"count": 2},
+                "features": [
+                    make_feature("event-3", 3000),
+                    make_feature("event-4", 4000),
+                ],
+            },
+            {
+                "type": "FeatureCollection",
+                "metadata": {"count": 2},
+                "features": [],
+            },
+        ]
+        seen_offsets: list[int] = []
+
+        def fake_fetch(url: str, *, timeout: int) -> dict:
+            offset = int(parse_qs(urlsplit(url).query)["offset"][0])
+            seen_offsets.append(offset)
+            return pages[len(seen_offsets) - 1]
+
+        with patch("quake_lab.collectors.usgs.fetch_geojson", side_effect=fake_fetch):
+            result = fetch_geojson_pages(base_url, page_size=2)
+
+        self.assertEqual(seen_offsets, [1, 3, 5])
+        self.assertEqual(
+            [item["id"] for item in result["features"]],
+            ["event-1", "event-2", "event-3", "event-4"],
+        )
+
     def test_pagination_validates_page_size(self) -> None:
         with self.assertRaises(ValueError):
             fetch_geojson_pages(build_query_url(), page_size=20001)
