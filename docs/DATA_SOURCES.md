@@ -63,7 +63,7 @@ Unsupported message types remain in the raw XML archive and receive an `unsuppor
 
 The `quake-lab audit` command audits the normalized event CSV without changing the source records. It reports missing-value rates, duplicate and conflicting `(source, event_id)` keys, invalid identity fields, invalid coordinates/numeric values, invalid or timezone-naive timestamps, future-origin timestamps, and retrieval timestamps earlier than origin time.
 
-It also summarizes valid origin-time coverage by UTC year, magnitude types and magnitude bins, depth ranges, coordinate bounds, and event-to-retrieval latency. The report now repeats key completeness and magnitude/time distributions by source, so USGS and JMA reporting differences are not hidden inside a combined total. Empty datasets produce an explicit `no_data` status rather than a fabricated zero-quality assessment.
+It also summarizes valid origin-time coverage by UTC year, magnitude types and magnitude bins, depth ranges, coordinate bounds, and event-to-retrieval latency. The report now repeats key completeness and magnitude/time distributions by source, so USGS and JMA reporting differences are not hidden inside a combined total. Retrieval latency is also summarized independently per source. Empty datasets produce an explicit `no_data` status rather than a fabricated zero-quality assessment.
 
 These diagnostics only describe the records that are present. A clean audit cannot prove that a source detected every earthquake, that its magnitude threshold remained stable, or that records were not omitted before retrieval. Catalog completeness still requires source-specific external evidence and cross-catalog study; cross-agency event matching remains a separate research task.
 
