@@ -28,7 +28,7 @@ ATOM_FIXTURE = b"""<?xml version="1.0" encoding="UTF-8"?>
   </entry>
 </feed>
 """
-BULLETIN_FIXTURE = b"""<?xml version="1.0" encoding="UTF-8"?>
+BULLETIN_FIXTURE = """<?xml version="1.0" encoding="UTF-8"?>
 <Report xmlns="http://xml.kishou.go.jp/jmaxml1/"
         xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/">
   <Control><Title>地震情報</Title><DateTime>2026-12-26T20:40:00+09:00</DateTime></Control>
