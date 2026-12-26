@@ -110,13 +110,16 @@ def run_collect_jma(args: argparse.Namespace) -> int:
     print(f"Feed entries: {result['feed_entries']}")
     print(f"New bulletins archived: {result['new_messages']}")
     print(f"Already archived: {result['already_archived']}")
+    print(f"New event observations: {result['new_event_observations']}")
+    print(f"Total event observations: {result['total_event_observations']}")
+    print(f"Event table: {result['event_observations_path']}")
     print(f"Index: {result['index_path']}")
     if result["failures"]:
-        print(f"Bulletin download failures: {len(result['failures'])}", file=sys.stderr)
+        print(f"Download/parsing failures: {len(result['failures'])}", file=sys.stderr)
         for failure in result["failures"]:
             print(f"- {failure['message_id']}: {failure['error']}", file=sys.stderr)
         return 2
-    print("Original JMA XML bulletins are archived; they are not yet interpreted as earthquake-event records.")
+    print("Supported JMA earthquake bulletins were parsed into source-linked event observations; unsupported message types remain archived only.")
     return 0
 
 
