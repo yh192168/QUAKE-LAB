@@ -52,6 +52,7 @@ def build_parser() -> argparse.ArgumentParser:
     backtest.add_argument("--lookback-days", type=int, default=365)
     backtest.add_argument("--horizon-days", type=int, default=7)
     backtest.add_argument("--step-days", type=int, default=None, help="spacing between issue dates; defaults to horizon-days")
+    backtest.add_argument("--minimum-training-events", type=int, default=5)
     backtest.add_argument("--min-magnitude", type=float, default=4.0)
     backtest.add_argument("--min-latitude", type=float, default=20.0)
     backtest.add_argument("--max-latitude", type=float, default=50.0)
@@ -148,7 +149,7 @@ def run_collect_jma(args: argparse.Namespace) -> int:
 def run_backtest(args: argparse.Namespace) -> int:
     if args.lookback_days < 1 or args.horizon_days < 1:
         raise ValueError("lookback and horizon must be at least 1 day")
-    step_days = args.step_days or args.horizon_days
+    step_days = args.horizon_days if args.step_days is None else args.step_days
     if step_days < 1:
         raise ValueError("--step-days must be at least 1")
 
@@ -174,6 +175,7 @@ def run_backtest(args: argparse.Namespace) -> int:
         max_latitude=args.max_latitude,
         min_longitude=args.min_longitude,
         max_longitude=args.max_longitude,
+        minimum_training_events=args.minimum_training_events,
         data_through=data_through,
         prior_shape=args.prior_shape,
         prior_rate_days=args.prior_rate_days,
@@ -188,6 +190,7 @@ def run_backtest(args: argparse.Namespace) -> int:
 
     print(f"Forecast windows: {result['forecast_count']}")
     print(f"Skipped incomplete windows: {result['skipped_incomplete_windows']}")
+    print(f"Skipped insufficient-training windows: {result['skipped_insufficient_training_windows']}")
     print(f"Mean Brier score: {result['mean_brier_score_any_event']:.6f}")
     print(f"Mean predictive NLL: {result['mean_negative_log_predictive_probability']:.6f}")
     print(f"Report: {args.output}")
