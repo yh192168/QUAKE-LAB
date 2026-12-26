@@ -2,6 +2,14 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.7.2] - 2026-12-26
+
+### Added
+- Build a current-view JMA event catalog by selecting the latest bulletin state per JMA EventID.
+- Apply latest cancellations to the current view while preserving the full append-only observation archive.
+- Synchronize JMA rows into the normalized catalog while preserving USGS rows as separate source records.
+- Add offline tests for JMA revisions, cancellation/reinstatement, missing origin times, and source-row replacement.
+
 ## [0.7.1] - 2026-12-26
 
 ### Fixed
