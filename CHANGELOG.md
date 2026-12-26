@@ -2,6 +2,14 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.8.0] - 2026-12-26
+
+### Added
+- Conservative JMA/USGS cross-agency candidate generation using configurable origin-time and epicentral-distance gates.
+- Candidate reports include source IDs/URLs, time and distance differences, descriptive magnitude/depth differences, review scores, and ambiguity flags.
+- Explicitly prohibit automatic event merging; collection attaches the review report as a workflow artifact.
+- Add offline tests for candidate gates, ambiguity, ordering, invalid records, and source-preserving behavior.
+
 ## [0.7.4] - 2026-12-26
 
 ### Added
