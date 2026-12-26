@@ -148,3 +148,32 @@ Add the Japan Meteorological Agency's official PULL Atom feed as a second data s
 - Test XML fixtures for earthquake information, hypocenter, origin time, magnitude, and intensity-only bulletins.
 - Add event-to-bulletin provenance links without equating bulletin ID with earthquake ID.
 - Run the complete test suite in GitHub Actions and inspect logs.
+
+
+## 2026-12-26 — Session 004: USGS pagination and input validation
+
+### Objective
+Prevent silent catalog truncation when a query returns more than the USGS maximum of 20,000 records, and reject malformed numeric event data before it enters the normalized dataset.
+
+### Files changed
+- src/quake_lab/collectors/usgs.py — added 1-based offset pagination, response-size bounds, event-type filtering, pagination metadata, and coordinate/time/magnitude validation.
+- src/quake_lab/cli.py — switched USGS collection to all-page retrieval and records page count/catalog total.
+- tests/test_core.py — added pagination, query parameter, invalid coordinate, invalid magnitude, and API page-size tests.
+- docs/DATA_SOURCES.md — documented the official page-size cap and offset behavior.
+- docs/WORK_LOG.md — appended this session.
+
+### Experiments and design decisions
+1. Confirmed the official USGS API defines limit range 1–20,000 and a 1-based offset parameter.
+2. Added sequential pages ordered by origin time ascending; the next offset advances by the actual number of records returned.
+3. Stop conditions use a short page or the API-reported total count. A safety maximum of 10,000 pages prevents accidental unbounded loops.
+4. De-duplicate by source event ID while combining pages.
+5. Added eventtype=earthquake to exclude catalog entries that are not classified as earthquakes.
+6. Validate coordinate ranges, finite numeric values, and timestamp range before normalization.
+
+### Verification
+- Added mocked pagination tests for two-page and short-page responses; tests are deterministic and do not require the USGS service.
+- GitHub Actions remains the authoritative runtime test environment; no completed run is yet confirmed at the time of this log entry.
+
+### Remaining work
+- Add a spatial/time-bin representation with explicit completeness thresholds.
+- Add forecast targets and proper scoring metrics before attempting machine-learning models.
