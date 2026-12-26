@@ -2,6 +2,23 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.4.0] - 2026-12-26
+
+### Added
+- JMA event-observation extraction for data-kind codes VXSE52, VXSE53, and VXSE61.
+- Separate earthquake linkage key (Head/EventID) and bulletin provenance (Atom entry ID).
+- UTC-normalized origin/report times, hypocenter place, ISO 6709 coordinate parsing, depth conversion, and magnitude extraction.
+- Cancellation observations for Head/InfoType=取消.
+- Versioned, idempotent event-observation archive that can reprocess existing raw XML when the parser version changes.
+- Offline tests for supported message parsing, unknown values, cancellation semantics, and collector integration.
+
+### Fixed
+- USGS pagination now uses a short or empty final page as the termination signal instead of trusting the mutable catalog-reported count.
+
+### Changed
+- JMA collection CLI reports extracted event-observation counts.
+- The collection artifact now includes data/raw/jma/event_observations.json.
+
 ## [0.3.1] - 2026-12-26
 
 ### Fixed
@@ -36,9 +53,6 @@ All notable project changes are recorded here. Detailed implementation notes and
 ### Changed
 - GitHub Actions now runs tests, collects USGS events, archives JMA messages, and uploads all raw artifacts.
 
-### Important limitation
-- JMA XML bulletins are archived as source documents; they are not yet parsed into physical earthquake events. No earthquake prediction model is included.
-
 ## [0.1.1] - 2026-12-26
 
 ### Added
@@ -61,4 +75,3 @@ All notable project changes are recorded here. Detailed implementation notes and
 ### Not included
 - No earthquake prediction model.
 - No official warning or alert capability.
-- No JMA XML parser yet.
