@@ -12,6 +12,7 @@ import sys
 from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.research.catalog_audit import audit_catalog_rows
+from quake_lab.research.crossmatch import generate_crossmatch_candidates
 from quake_lab.research.jma_catalog import normalize_jma_observations
 from quake_lab.collectors.jma import collect_feed
 from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
@@ -58,6 +59,19 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=Path("data/processed/events.csv"),
     )
+
+    crossmatch = subparsers.add_parser(
+        "crossmatch-candidates",
+        help="generate manual-review candidates between JMA and USGS rows without merging them",
+    )
+    crossmatch.add_argument(
+        "--csv-path", type=Path, default=Path("data/processed/events.csv")
+    )
+    crossmatch.add_argument(
+        "--output", type=Path, default=Path("reports/crossmatch_candidates.json")
+    )
+    crossmatch.add_argument("--max-time-seconds", type=float, default=120.0)
+    crossmatch.add_argument("--max-distance-km", type=float, default=75.0)
 
     backtest = subparsers.add_parser(
         "backtest",
@@ -198,6 +212,29 @@ def run_sync_jma_catalog(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_crossmatch_candidates(args: argparse.Namespace) -> int:
+    if not args.csv_path.is_file():
+        raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
+    result = generate_crossmatch_candidates(
+        read_csv(args.csv_path),
+        max_time_difference_seconds=args.max_time_seconds,
+        max_distance_km=args.max_distance_km,
+    )
+    result["input_file"] = str(args.csv_path)
+    result["output_file"] = str(args.output)
+    result["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    write_json(args.output, result)
+    print(f"JMA rows with valid time/coordinates: {result['jma_records_with_valid_time_and_coordinates']}")
+    print(f"USGS rows with valid time/coordinates: {result['usgs_records_with_valid_time_and_coordinates']}")
+    print(f"Candidate pairs: {result['candidate_pair_count']}")
+    print(f"Ambiguous candidate pairs: {result['ambiguous_candidate_pair_count']}")
+    print(f"JMA rows without candidates: {result['jma_records_without_candidates']}")
+    print(f"USGS rows without candidates: {result['usgs_records_without_candidates']}")
+    print(f"Report: {args.output}")
+    print("Manual review only: no source records were merged or changed.")
+    return 0
+
+
 def run_backtest(args: argparse.Namespace) -> int:
     if args.lookback_days < 1 or args.horizon_days < 1:
         raise ValueError("lookback and horizon must be at least 1 day")
@@ -291,6 +328,8 @@ def main() -> int:
             return run_collect_jma(args)
         if args.command == "sync-jma-catalog":
             return run_sync_jma_catalog(args)
+        if args.command == "crossmatch-candidates":
+            return run_crossmatch_candidates(args)
         if args.command == "backtest":
             return run_backtest(args)
         if args.command == "audit":
