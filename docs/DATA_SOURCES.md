@@ -73,3 +73,12 @@ These diagnostics only describe the records that are present. A clean audit cann
 The raw JMA bulletin observation archive is not itself an event table: one earthquake may have multiple reports, revisions, or a cancellation. The `quake-lab sync-jma-catalog` command selects the latest observation per JMA EventID using publication time, then retrieval time as a fallback. If the latest state is a cancellation, that event is omitted from the current-view catalog. A later subsequent valid report can restore it. Observations without a usable origin timestamp are counted and excluded from the current event view, while remaining preserved in the raw observation archive.
 
 The command replaces only JMA rows in `data/processed/events.csv`, preserving all USGS rows. The source key remains part of the row identity: a USGS event and a JMA event are not assumed to be the same physical earthquake even if their time and coordinates are close. Cross-agency reconciliation is intentionally deferred until a matching method can be independently validated. The hourly collection workflow rebuilds this JMA current view before running the catalog audit.
+
+
+## Cross-agency candidate review
+
+The `quake-lab crossmatch-candidates` command generates a separate JSON report of possible JMA/USGS event correspondences. Its default candidate gate is an absolute origin-time difference of at most 120 seconds and an epicentral distance of at most 75 km. The report includes both source IDs and URLs, time and distance differences, descriptive magnitude/depth differences, a normalized review score, and flags for multiple competing candidates.
+
+Magnitude and depth are not used as candidate gates or score inputs: magnitude scales and agency solutions are not directly interchangeable, and hypocentral depth estimates can differ. The default time/distance thresholds are broad review filters, not validated physical identity criteria. The report's "mutual best" flag means only that a pair ranks first for both records among generated candidates; it is not an automatic match decision.
+
+No event rows are merged, removed, or relabeled. Every candidate must be independently reviewed, and ambiguous clusters require special care. A pair outside the thresholds is not proof that two agencies recorded different earthquakes. The scheduled collection attaches `reports/crossmatch_candidates.json` as an artifact so candidate evolution can be inspected without altering source archives.
