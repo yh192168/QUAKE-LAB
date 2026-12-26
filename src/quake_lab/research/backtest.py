@@ -156,11 +156,21 @@ def negative_binomial_nll(
     probability: float,
 ) -> float:
     """Negative log probability of an observed count under a NB distribution."""
-    if observed_count < 0 or int(observed_count) != observed_count:
+    if (
+        isinstance(observed_count, bool)
+        or not isinstance(observed_count, (int, float))
+        or not math.isfinite(observed_count)
+        or observed_count < 0
+        or int(observed_count) != observed_count
+    ):
         raise ValueError("observed_count must be a non-negative integer")
-    if shape <= 0 or not math.isfinite(shape):
+    if isinstance(shape, bool) or not math.isfinite(shape) or shape <= 0:
         raise ValueError("shape must be finite and greater than zero")
-    if not 0 < probability < 1 or not math.isfinite(probability):
+    if (
+        isinstance(probability, bool)
+        or not math.isfinite(probability)
+        or not 0 < probability < 1
+    ):
         raise ValueError("probability must be strictly between zero and one")
 
     count = int(observed_count)
@@ -172,6 +182,34 @@ def negative_binomial_nll(
         + count * math.log1p(-probability)
     )
     return -log_probability
+
+
+def poisson_plugin_nll(*, observed_count: int, expected_count: float) -> float:
+    """Negative log score for a Poisson plug-in forecast with a fixed mean.
+
+    The backtest supplies the Gamma-Poisson posterior mean as the fixed Poisson
+    mean. This isolates the effect of parameter uncertainty/overdispersion from
+    the same estimated average event rate.
+    """
+    if (
+        isinstance(observed_count, bool)
+        or not isinstance(observed_count, (int, float))
+        or not math.isfinite(observed_count)
+        or observed_count < 0
+        or int(observed_count) != observed_count
+    ):
+        raise ValueError("observed_count must be a non-negative integer")
+    if (
+        isinstance(expected_count, bool)
+        or not isinstance(expected_count, (int, float))
+        or not math.isfinite(expected_count)
+        or expected_count <= 0
+    ):
+        raise ValueError("expected_count must be finite and greater than zero")
+
+    count = int(observed_count)
+    mean = float(expected_count)
+    return mean - count * math.log(mean) + math.lgamma(count + 1)
 
 
 def rolling_origin_backtest(
@@ -287,6 +325,20 @@ def rolling_origin_backtest(
             shape=predictive["posterior_shape"],
             probability=predictive["predictive_probability_parameter"],
         )
+
+        # Compare the full posterior-predictive distribution with a Poisson
+        # plug-in that uses the exact same posterior-mean event count. This
+        # keeps the rate estimate fixed while testing the effect of rate
+        # uncertainty (negative-binomial overdispersion).
+        poisson_mean = predictive["expected_event_count"]
+        poisson_probability = -math.expm1(-poisson_mean)
+        poisson_brier = (
+            poisson_probability - (1.0 if actual_count > 0 else 0.0)
+        ) ** 2
+        poisson_nll = poisson_plugin_nll(
+            observed_count=actual_count,
+            expected_count=poisson_mean,
+        )
         forecasts.append({
             "issue_time_utc": issue_time.isoformat().replace("+00:00", "Z"),
             "target_start_utc": issue_time.isoformat().replace("+00:00", "Z"),
@@ -299,6 +351,9 @@ def rolling_origin_backtest(
             **predictive,
             "brier_score_any_event": brier,
             "negative_log_predictive_probability": nll,
+            "poisson_plugin_probability_one_or_more_events": poisson_probability,
+            "poisson_plugin_negative_log_predictive_probability": poisson_nll,
+            "poisson_plugin_brier_score_any_event": poisson_brier,
         })
         issue_day += timedelta(days=step_days)
 
@@ -308,6 +363,46 @@ def rolling_origin_backtest(
         )
 
     count = len(forecasts)
+    gamma_brier = sum(item["brier_score_any_event"] for item in forecasts) / count
+    gamma_nll = sum(
+        item["negative_log_predictive_probability"] for item in forecasts
+    ) / count
+    gamma_mae = sum(
+        abs(item["expected_event_count"] - item["actual_event_count"])
+        for item in forecasts
+    ) / count
+    poisson_brier = sum(
+        item["poisson_plugin_brier_score_any_event"] for item in forecasts
+    ) / count
+    poisson_nll = sum(
+        item["poisson_plugin_negative_log_predictive_probability"]
+        for item in forecasts
+    ) / count
+    poisson_mae = gamma_mae  # Both forecasts intentionally share the same mean.
+
+    comparison = {
+        "scoring_rule_direction": "lower_is_better",
+        "gamma_poisson": {
+            "mean_brier_score_any_event": gamma_brier,
+            "mean_count_negative_log_score": gamma_nll,
+            "mean_absolute_error_expected_count": gamma_mae,
+        },
+        "poisson_plugin": {
+            "mean_brier_score_any_event": poisson_brier,
+            "mean_count_negative_log_score": poisson_nll,
+            "mean_absolute_error_expected_count": poisson_mae,
+        },
+        "lower_brier_score": (
+            "gamma_poisson" if gamma_brier < poisson_brier
+            else "poisson_plugin" if poisson_brier < gamma_brier
+            else "tie"
+        ),
+        "lower_count_log_score": (
+            "gamma_poisson" if gamma_nll < poisson_nll
+            else "poisson_plugin" if poisson_nll < gamma_nll
+            else "tie"
+        ),
+    }
     summary = {
         "model": "gamma_poisson_stationary_rate_baseline",
         "is_probabilistic_forecast": True,
@@ -331,16 +426,10 @@ def rolling_origin_backtest(
         "forecast_count": count,
         "skipped_incomplete_windows": skipped_incomplete,
         "skipped_insufficient_training_windows": skipped_insufficient_training,
-        "mean_brier_score_any_event": sum(
-            item["brier_score_any_event"] for item in forecasts
-        ) / count,
-        "mean_negative_log_predictive_probability": sum(
-            item["negative_log_predictive_probability"] for item in forecasts
-        ) / count,
-        "mean_absolute_error_expected_count": sum(
-            abs(item["expected_event_count"] - item["actual_event_count"])
-            for item in forecasts
-        ) / count,
+        "mean_brier_score_any_event": gamma_brier,
+        "mean_negative_log_predictive_probability": gamma_nll,
+        "mean_absolute_error_expected_count": gamma_mae,
+        "model_comparison": comparison,
         "warnings": [
             "This is a stationary-rate statistical baseline, not a validated earthquake prediction system.",
             "Probabilities describe event counts above the configured magnitude threshold in the fixed region and time window only.",
