@@ -10,9 +10,9 @@ from pathlib import Path
 from typing import Any, Iterable
 
 CSV_FIELDS = [
-    "event_id", "source", "time_utc", "latitude", "longitude", "depth_km",
-    "magnitude", "magnitude_type", "place", "event_type", "status",
-    "updated_utc", "event_url",
+    "event_id", "source", "time_utc", "retrieved_at_utc",
+    "latitude", "longitude", "depth_km", "magnitude", "magnitude_type",
+    "place", "event_type", "status", "updated_utc", "event_url",
 ]
 
 
