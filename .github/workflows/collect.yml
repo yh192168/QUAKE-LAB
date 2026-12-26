@@ -5,8 +5,12 @@ on:
   schedule:
     - cron: "17 * * * *"
 
+concurrency:
+  group: quake-lab-collection
+  cancel-in-progress: false
+
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   collect:
@@ -15,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -32,6 +38,18 @@ jobs:
 
       - name: Archive newly published JMA long-term bulletins
         run: quake-lab collect-jma --feed long-term
+
+      - name: Persist source data and normalized catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/usgs_events.geojson data/raw/jma data/processed/events.csv
+          if git diff --cached --quiet; then
+            echo "No new or revised catalog records; repository data is unchanged."
+          else
+            git commit -m "data: update earthquake catalog archive"
+            git push origin HEAD:main
+          fi
 
       - name: Upload collection outputs
         uses: actions/upload-artifact@v4
