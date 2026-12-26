@@ -88,7 +88,7 @@ class JmaFeedTests(unittest.TestCase):
                 calls.append(url)
                 if url == FEED_URL:
                     return ATOM_FIXTURE
-                return BULLETIN_FIXTURE
+                return BULLETIN_FIXTURE.encode("utf-8")
 
             with patch.object(jma, "fetch_bytes", side_effect=fake_fetch):
                 first = jma.collect_feed(data_dir=root)
