@@ -1,0 +1,64 @@
+# Research plan
+
+## Objective
+
+Study whether public earthquake catalog data supports reproducible descriptions of seismic activity and whether carefully specified statistical models can improve probabilistic forecasts over transparent baselines.
+
+The project does not claim that exact earthquake prediction is currently possible. No experimental output is an official warning, and no output should guide evacuation or other safety decisions.
+
+## Research questions
+
+1. How do event counts and magnitude distributions vary across time and geographic cells?
+2. How much of an apparent change is explained by catalog completeness, sensor coverage, or revisions?
+3. Do candidate rate models outperform a stationary-rate baseline on strictly future, held-out periods?
+4. How stable are results across regions, magnitude thresholds, and time windows?
+5. What false-alarm rates and calibration errors accompany any apparent forecast skill?
+
+## Phases
+
+### Phase 1 — ingestion and provenance
+- Collect catalog records with stable source event IDs.
+- Keep raw source responses separate from normalized records.
+- Record retrieval time, event time, source URL, and data-source version where available.
+- Detect duplicates, malformed records, and revisions.
+
+### Phase 2 — quality control and descriptive analysis
+- Inspect missing values and magnitude-type changes.
+- Compare catalog event counts under multiple magnitude thresholds.
+- Produce daily/weekly counts and spatial summaries.
+- Check catalog completeness before interpreting trends.
+
+### Phase 3 — baseline models
+- Establish stationary Poisson-rate and seasonal/count baselines where assumptions are defensible.
+- Use explicit space/time bins and pre-specified target definitions.
+- Report uncertainty intervals, not only point estimates.
+
+### Phase 4 — candidate models and backtesting
+- Add one model at a time.
+- Split data chronologically; never randomly mix future events into training data.
+- Tune parameters only on training/validation periods.
+- Score untouched test periods with proper probabilistic metrics.
+- Compare every candidate with the baselines and report all tested variants.
+
+### Phase 5 — monitoring and reproducibility
+- Automate collection only at a reasonable cadence.
+- Preserve exact source responses and code version for each run.
+- Track pipeline failures and catalog revisions.
+- Keep a full work log and changelog.
+
+## Evaluation requirements
+
+A result is not evidence of forecast skill unless it:
+- defines the forecast target, region, magnitude threshold, and time horizon in advance;
+- uses only information available at the forecast issue time;
+- is evaluated on data not used to select or tune the model;
+- is compared with a baseline;
+- reports calibration, uncertainty, false alarms, and missed events;
+- is replicated on another period or region.
+
+## Initial limitations
+
+- The current collector uses the USGS global catalog filtered to a broad Japan rectangle.
+- USGS coverage and magnitude reporting do not necessarily capture all small earthquakes in Japan.
+- The first analysis is descriptive and is not a forecast model.
+- JMA catalog/XML integration and source reconciliation remain open work.
