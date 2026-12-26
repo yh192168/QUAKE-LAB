@@ -244,11 +244,16 @@ def collect_feed(
         "already_archived": skipped,
         "failures": failures,
     }
-    index["runs"].append(run_record)
-    _atomic_write(
-        index_path,
-        (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
-    )
+    # Persist only meaningful changes. A no-op hourly poll must not create a
+    # repository commit; the feed's rolling window will be checked again next run.
+    should_write_index = not index_path.exists() or downloaded > 0 or bool(failures)
+    if downloaded > 0 or failures:
+        index["runs"].append(run_record)
+    if should_write_index:
+        _atomic_write(
+            index_path,
+            (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode("utf-8"),
+        )
 
     return {
         **run_record,
