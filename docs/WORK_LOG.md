@@ -210,3 +210,41 @@ Fix a collection durability issue: GitHub-hosted runners start from a clean chec
 ### Remaining work
 - Add an append-only event revision archive to reconstruct catalog snapshots as they were observed at a past forecast issue time.
 - Build forecast targets and chronological backtesting from source data versions rather than only the current catalog snapshot.
+
+
+## 2026-12-26 — Session 006: JMA bulletin event extraction and USGS pagination hardening
+
+### Objective
+Convert selected JMA earthquake bulletins into source-linked event observations while preserving raw XML and cancellation semantics. Remove a potential USGS pagination early-stop condition that relied on the catalogue's reported count.
+
+### Files created
+- src/quake_lab/collectors/jma_events.py — message-type-aware JMA parser for VXSE52, VXSE53, and VXSE61; event-ID linkage; UTC time conversion; ISO 6709 coordinate and depth parsing; magnitude parsing; cancellation handling.
+- tests/test_jma_events.py — offline parser tests for real schema-shaped XML fixtures, unknown depth, malformed coordinates, cancellation, unsupported codes, and DTD/entity rejection.
+
+### Files changed
+- src/quake_lab/collectors/jma.py — parses every newly archived or not-yet-parsed bulletin; stores idempotent records in data/raw/jma/event_observations.json; marks parser version/status in the bulletin index; can backfill already archived XML without re-downloading.
+- src/quake_lab/collectors/usgs.py — changed pagination termination to rely only on a short/empty page; reported catalog count remains metadata, not a stop signal.
+- src/quake_lab/cli.py — shows JMA event-observation counts and output path.
+- tests/test_jma.py — collector integration fixture now verifies a JMA bulletin becomes an event observation and repeated polls do not duplicate it.
+- tests/test_core.py — added a stale-count pagination test with three pages.
+- README.md, docs/DATA_SOURCES.md, CHANGELOG.md, and .github/workflows/collect.yml — documented and exported the new observation archive.
+
+### Research and design decisions
+1. JMA Head/EventID is retained as a source-specific event linkage key; Atom entry ID remains a distinct bulletin identifier.
+2. VXSE52, VXSE53, and VXSE61 are the initial supported bulletin types. Unsupported messages are archived and explicitly marked unsupported.
+3. Head/InfoType=取消 becomes a cancellation observation, not a new event.
+4. Depth is converted from the JMA coordinate's metre representation to kilometres. Missing or unparseable values remain null.
+5. The parser version is stored per bulletin. A later parser upgrade can reprocess local archived XML without downloading it again.
+6. Observation IDs are deterministic from bulletin ID and event position, making retries idempotent while preserving separate revisions.
+7. For USGS pagination, metadata.count is recorded but no longer controls termination. A short/empty page prevents silent truncation if the count is stale.
+
+### Verification
+- Added offline unit tests for JMA parser and collector integration.
+- Added a USGS pagination test where the reported count remains stale while full pages still contain more events.
+- GitHub Actions push workflow is configured to run tests and CLI smoke checks. A successful remote run is not yet confirmed.
+
+### Remaining work
+- Execute the push-triggered Actions run and inspect the logs.
+- Inspect actual JMA sample messages for all supported codes and add fixtures from the official sample set.
+- Add a deterministic earthquake-event observation model that reconciles JMA and USGS only when evidence supports a match; otherwise keep source catalogs separate.
+- Build a catalog-completeness audit before any forecast training.
