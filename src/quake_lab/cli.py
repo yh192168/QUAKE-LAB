@@ -26,6 +26,7 @@ def build_parser() -> argparse.ArgumentParser:
     collect.add_argument("--min-magnitude", type=float, default=None)
     collect.add_argument("--timeout", type=int, default=30)
     collect.add_argument("--raw-path", type=Path, default=Path("data/raw/usgs_events.geojson"))
+    collect.add_argument("--revision-path", type=Path, default=Path("data/raw/usgs_event_revisions.jsonl"))
     collect.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
     collect.add_argument("--summary-path", type=Path, default=Path("reports/latest_summary.json"))
 
@@ -59,7 +60,12 @@ def run_collect(args: argparse.Namespace) -> int:
     for record in records:
         record["retrieved_at_utc"] = retrieved_at
 
-    raw_total = merge_geojson(args.raw_path, payload)
+    raw_total = merge_geojson(
+        args.raw_path,
+        payload,
+        observed_at_utc=retrieved_at,
+        revision_path=args.revision_path,
+    )
     csv_total = upsert_csv(args.csv_path, records)
     summary = daily_summary(read_csv(args.csv_path))
     pagination = (payload.get("metadata") or {}).get("quake_lab_pagination", {})
@@ -68,6 +74,7 @@ def run_collect(args: argparse.Namespace) -> int:
         "request_started_at_utc": started.isoformat().replace("+00:00", "Z"),
         "retrieved_at_utc": retrieved_at,
         "query_url": url,
+        "revision_log": str(args.revision_path),
         "source": "USGS FDSN Event Web Service",
         "query_region": args.region,
         "query_days": args.days,
