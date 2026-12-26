@@ -13,7 +13,7 @@ The first implementation provides:
 - Deduplicated local GeoJSON and CSV storage.
 - Descriptive daily activity summaries.
 - Network-independent unit tests.
-- A scheduled GitHub Actions workflow that stores run outputs as artifacts.
+- An hourly GitHub Actions collector that stores source data in the repository and attaches run outputs as artifacts.
 
 The USGS catalog is a standardized starting point, but it is not a complete substitute for the Japan Meteorological Agency (JMA) catalog, particularly for small domestic earthquakes. QUAKE-LAB also archives unique JMA Atom-feed bulletins as original XML, preserving each message ID, source URL, retrieval time, and content hash. Bulletin archival is separate from earthquake-event extraction; multiple bulletins can describe the same event.
 
@@ -33,7 +33,7 @@ Default outputs:
 - data/processed/events.csv
 - reports/latest_summary.json
 
-Use --help to see all options. Data files are local outputs and are not committed by default.
+Use --help to see all options. Local manual runs write to the same data paths. The scheduled GitHub workflow commits new or revised source records to the repository so the archive survives between clean runners; unchanged polls do not create data commits.
 
 ## Research principles
 
