@@ -212,6 +212,17 @@ def audit_catalog_rows(
         warnings.append("Some non-empty origin timestamps are invalid or lack a timezone.")
     if invalid_magnitude_rows:
         warnings.append("Some non-empty magnitude values are not finite numbers.")
+    if invalid_latitude_rows or invalid_longitude_rows or incomplete_coordinate_rows:
+        warnings.append("Some rows have missing, malformed, or out-of-range coordinates.")
+    if invalid_depth_rows or negative_depth_rows or deep_event_rows:
+        warnings.append("Some depth values are malformed or outside the usual review range.")
+    if (
+        invalid_origin_time_rows
+        or invalid_retrieval_time_rows
+        or future_origin_time_rows
+        or retrieval_before_origin_rows
+    ):
+        warnings.append("Some event/retrieval timestamps are invalid or chronologically inconsistent.")
     if not retrieval_lags_seconds:
         warnings.append("No valid event/retrieval timestamp pairs were available for latency analysis.")
     warnings.append(
