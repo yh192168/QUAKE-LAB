@@ -1,6 +1,12 @@
 name: Collect earthquake catalog data
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "pyproject.toml"
+      - ".github/workflows/collect.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 * * * *"
