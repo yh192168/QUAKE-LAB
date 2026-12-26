@@ -75,10 +75,12 @@ class CrossmatchCandidateTests(unittest.TestCase):
             row("JMA", "bad-time") | {"time_utc": "not-a-time"},
             row("USGS", "bad-coordinate") | {"latitude": 95},
             row("Other", "unknown"),
+            row("JMA", "missing-id") | {"event_id": ""},
         ])
         self.assertEqual(result["candidate_pair_count"], 0)
         self.assertEqual(result["skipped_rows"], {
-            "unknown_source": 1, "invalid_time": 1, "invalid_coordinates": 1
+            "unknown_source": 1, "invalid_identity": 1,
+            "invalid_time": 1, "invalid_coordinates": 1
         })
 
     def test_invalid_thresholds_are_rejected(self) -> None:
