@@ -2,6 +2,20 @@
 
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
+## [0.5.0] - 2026-12-26
+
+### Added
+- Rolling-origin Gamma-Poisson baseline for aggregate event-count probabilities.
+- Time-aware input snapshots that exclude post-issue catalog revisions and legacy records with unknown observation time.
+- Configurable issue schedule, lookback, forecast horizon, event magnitude threshold, region bounds, prior, and minimum training-event threshold.
+- Proper probabilistic scoring with Brier score and negative log predictive probability, plus expected-count MAE.
+- Backtest report records the SHA-256 of its source revision archive.
+- Offline tests for event filters, probability calculations, incomplete windows, and revision leakage.
+
+### Fixed
+- Collection workflow now commits and uploads the append-only USGS event-revision log, so time-aware backtests can use persistent source-observation history.
+- CI checks the backtest CLI help command.
+
 ## [0.4.0] - 2026-12-26
 
 ### Added
@@ -14,10 +28,6 @@ All notable project changes are recorded here. Detailed implementation notes and
 
 ### Fixed
 - USGS pagination now uses a short or empty final page as the termination signal instead of trusting the mutable catalog-reported count.
-
-### Changed
-- JMA collection CLI reports extracted event-observation counts.
-- The collection artifact now includes data/raw/jma/event_observations.json.
 
 ## [0.3.1] - 2026-12-26
 
@@ -73,5 +83,4 @@ All notable project changes are recorded here. Detailed implementation notes and
 - Scheduled and manually triggered GitHub Actions workflow with run artifacts.
 
 ### Not included
-- No earthquake prediction model.
-- No official warning or alert capability.
+- No official warning or safety decision capability.
