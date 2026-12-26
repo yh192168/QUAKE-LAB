@@ -127,7 +127,7 @@ class CatalogAuditTests(unittest.TestCase):
         self.assertEqual(report["invalid_identity_row_count"], 1)
         self.assertEqual(report["validation"]["future_origin_time_row_count"], 1)
         self.assertEqual(report["validation"]["retrieval_before_origin_row_count"], 1)
-        self.assertEqual(report["retrieval_latency_seconds"]["valid_pair_count"], 0)
+        self.assertEqual(report["retrieval_latency_seconds"]["valid_pair_count"], 1)
 
     def test_depth_outliers_are_reported_without_silent_rejection(self) -> None:
         report = audit_catalog_rows([
