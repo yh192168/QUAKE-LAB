@@ -18,15 +18,15 @@ USGS is an international catalog, not the domestic authority for every Japanese 
 
 The FDSN service limits each query to 20,000 events and provides a 1-based offset parameter. QUAKE-LAB now requests consecutive pages in origin-time order, combines the records, and records page count and the catalog-reported total. If a query returns an incomplete page sequence or hits the configured maximum number of pages, collection fails rather than quietly presenting a truncated catalog.
 
-## Japan Meteorological Agency (planned)
+## Japan Meteorological Agency
 
 - XML format information and retrieval guide: https://xml.kishou.go.jp/xmlpull.html
 - High-frequency earthquake/volcano feed: https://www.data.jma.go.jp/developer/xml/feed/eqvol.xml
 - Long-term earthquake/volcano feed: https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml
 
-JMA documents high-frequency Atom feeds updated every minute with at least the latest ten minutes of incoming messages, and long-term feeds updated hourly with several days of messages. The feeds are operational messages, not automatically a complete long-term research catalog. XML message types and schema details must be understood before parsing.
+JMA documents high-frequency Atom feeds updated every minute with at least the latest ten minutes of incoming messages, and long-term feeds updated hourly with several days of messages. The feeds are operational messages, not a complete long-term research catalog. QUAKE-LAB polls the long-term feed hourly and retains original source XML.
 
-JMA warns that feed delivery may be delayed or interrupted and asks users to avoid repeatedly downloading previously retrieved files; excessive downloads may be blocked. Any JMA collector must cache message identifiers, respect update intervals, and preserve original XML messages.
+JMA warns that feed delivery may be delayed or interrupted and asks users to avoid repeatedly downloading previously retrieved files; excessive downloads may be blocked. QUAKE-LAB caches message identifiers, respects the hourly update interval, and preserves original XML messages. The high-frequency feed is an explicit manual option, not the default scheduled feed.
 
 ## Provenance requirements
 
@@ -48,6 +48,10 @@ The collector follows only HTTPS links on JMA-controlled hosts, validates that r
 
 JMA warns that delivery may be delayed or interrupted and that access involving at least 10 GB of downloads per day may be blocked. The collector therefore avoids repeated message downloads and uses the hourly long-term feed by default. The high-frequency feed is available as an explicit command option, but the project should not poll it more often than needed.
 
-## JMA bulletin versus earthquake event
+## JMA bulletin-to-event extraction
 
-An Atom entry identifies a published information bulletin, not necessarily one unique physical earthquake. Several bulletins can refer to the same earthquake, and some bulletins summarize activity or intensity rather than provide a single hypocenter record. QUAKE-LAB archives source messages first and does not silently treat each bulletin as a separate earthquake. Event extraction will be added only with message-type-aware parsing and fixture-based validation against JMA's current technical materials.
+The first parser handles three JMA data-kind codes: VXSE52 (information about hypocenter), VXSE53 (hypocenter and intensity information), and VXSE61 (updates to notable hypocenter parameters). It extracts Head/EventID, Head/InfoType, publication/target timestamps, Body/Earthquake/OriginTime, Hypocenter/Area/Name, ISO 6709 coordinates, and Magnitude. UTC conversion is explicit; coordinate depth is converted from metres to kilometres. Unknown coordinates or magnitudes remain null rather than being guessed.
+
+The extracted table is `data/raw/jma/event_observations.json`. Each observation keeps both the JMA earthquake identifier and the separate Atom message ID, so later reports or revisions remain traceable. A cancellation (Head/InfoType = 取消) is stored as a cancellation observation with no hypocenter or magnitude. The JMA documentation says EventID is an operational identifier, not a timestamp or physical attribute, and may not remain consistent in certain exceptional cases. It is therefore treated as a source linkage key, not a universal cross-agency event ID.
+
+Unsupported message types remain in the raw XML archive and receive an `unsupported_message_type` parser status. The parser is not yet a complete implementation of every JMA message schema. The official format page currently lists XML format version 1.3 and was partially updated on 2026-12-24; the parser should be reviewed when the JMA schemas or code tables change.
