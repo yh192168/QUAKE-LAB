@@ -6,6 +6,7 @@ All notable project changes are recorded here. Detailed implementation notes and
 
 ### Added
 - Normalized-catalog audit covering required fields, duplicate and conflicting source/event keys, numeric and timestamp validity, coordinate ranges, and retrieval latency.
+- Catalog coverage summaries by UTC year and year-by-magnitude bin, alongside magnitude-type and depth distributions.
 - Catalog origin-time coverage, yearly counts, magnitude-type counts, magnitude bins, and depth summary statistics.
 - `quake-lab audit` command with JSON report output and CI help smoke check.
 - Explicit no-data result and warnings that internal quality checks do not establish catalog detection completeness.
