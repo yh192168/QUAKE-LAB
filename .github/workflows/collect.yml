@@ -58,6 +58,7 @@ jobs:
           path: |
             data/raw/usgs_events.geojson
             data/raw/jma/index.json
+            data/raw/jma/event_observations.json
             data/raw/jma/messages/*.xml
             data/processed/events.csv
             reports/latest_summary.json
