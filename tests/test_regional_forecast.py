@@ -32,7 +32,7 @@ class RegionalForecastTests(unittest.TestCase):
         self.assertEqual(by_key[("hokkaido_tohoku", "M5.0-5.9")]["observed_count"], 1)
         self.assertEqual(result["catalog_rows_in_lookback"], 3)
         self.assertEqual(len(result["daily_time_buckets"]), 2)
-        self.assertGreater(result["expected_total_count"], 0)
+        self.assertAlmostEqual(result["expected_total_count"], (0.5 + 2) * 2 / (30 + 7), places=10)
 
     def test_rejects_naive_issue_time_and_missing_file(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
