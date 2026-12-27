@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.16.0] - 2026-12-27
+- Add chronological walk-forward performance splits by decade.
+- Add analog top-k sensitivity evaluations for 10, 20, and 50 historical windows where available.
+- Extend spatial evaluation with top-five cell precision and evaluation-window hit rate.
+
 ## [0.15.0] - 2026-12-27
 - Add chronological walk-forward evaluation for similarity-weighted historical sequence analogs.
 - Compare analog evidence with an equal-weight all-prior-window baseline using Brier scores, count MAE, conditional timing MAE, and held-out spatial-cell coverage.
