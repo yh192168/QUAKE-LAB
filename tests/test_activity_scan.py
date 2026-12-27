@@ -117,7 +117,9 @@ class CatalogMergeTests(unittest.TestCase):
         }
         historical["features"][0]["properties"]["title"] = "Historical title"
         recent["features"][0]["properties"]["title"] = "Recent title"
-        merged, stats = merge_usgs_catalogs(historical, recent) 
+        historical["features"][0]["bbox"] = [139.0, 35.0, 0.0]
+        recent["features"][0]["bbox"] = [139.0, 35.0, 1.0]
+        merged, stats = merge_usgs_catalogs(historical, recent)
         by_id = {item["id"]: item for item in merged}
         self.assertEqual(len(merged), 3)
         self.assertEqual(by_id["event-a"]["properties"]["mag"], 4.6)
@@ -129,6 +131,8 @@ class CatalogMergeTests(unittest.TestCase):
         self.assertEqual(difference["events_with_any_feature_difference"], 1)
         self.assertEqual(difference["property_field_difference_counts"], {"mag": 1, "title": 1})
         self.assertEqual(difference["events_with_untracked_property_differences"], 1)
+        self.assertEqual(difference["top_level_field_difference_counts"], {"bbox": 1})
+        self.assertEqual(difference["top_level_difference_event_count"], 1)
         self.assertEqual(difference["geometry_difference_event_count"], 0)
         self.assertEqual(difference["magnitude"]["changed_event_count"], 1)
         self.assertEqual(difference["magnitude"]["changed_by_at_least_0_5"], 1)
