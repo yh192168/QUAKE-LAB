@@ -709,3 +709,39 @@ Use the actual earthquakes observed after similar historical activity windows as
 - The final CLI and analog report completed successfully. The observed centroid of the 10 current-window USGS M4+ events was 31.775°N, 135.562°E; this is only the centroid of already-observed events.
 - Similarity-weighted M6+ historical follow-up fraction was 0.23678 versus 0.20327 across all historical windows. Only 4 of the 20 selected windows contained an M6+ follow-up, so this small apparent difference is too sample-limited to support an elevated-risk interpretation.
 - Final collection run 52037672588 succeeded and uploaded the analog report; test run 52037691502 succeeded with 69 tests.
+
+
+## 2026-12-27 — Session 018: chronological walk-forward analog evaluation
+
+### Objective
+Test whether similarity-selected historical follow-up patterns improve held-out estimates of event frequency, event count, first-event timing, or broad spatial-cell coverage compared with using all eligible prior historical windows equally.
+
+### Files created
+- `src/quake_lab/research/analog_backtest.py` — sequential origin-time walk-forward construction, strict historical-window cutoff, held-out scoring, and baseline comparisons.
+- `tests/test_analog_backtest.py` — checks outcome isolation, analog and baseline estimates, timing error, non-overlapping target windows, and metadata validation.
+- `docs/ANALOG_BACKTEST.md` — methodology, metrics, and catalog-revision caveats.
+- `.github/workflows/analog-backtest.yml` — daily scheduled report from 2000 onward, with a retained artifact.
+
+### Files changed
+- `src/quake_lab/cli.py` — added `quake-lab backtest-analogs`.
+- `.github/workflows/tests.yml` — added CLI help smoke test.
+- `docs/RESEARCH_PLAN.md`, `README.md`, and `CHANGELOG.md` — explain the chronological evaluation and its limitations.
+- `pyproject.toml` — version bumped to 0.15.0.
+
+### Evaluation design
+- Default issue dates begin 2000-01-01 and advance every 30 days; target horizon is 7 days.
+- For each issue, candidate historical pre-windows and their full follow-up windows must finish before the current seven-day feature window starts.
+- The actual following seven-day outcome is excluded from similarity selection and scored afterward.
+- Compare analog-weighted historical frequencies against the equal-weight all-prior-window baseline at each issue.
+- Metrics: M5+/M6+ Brier score and skill versus baseline; M4+/M5+/M6+ count MAE; conditional first-event timing MAE for analog and baseline; and held-out M4+ event coverage by the five most represented 1-degree cells.
+- Issue spacing must be at least the target horizon to prevent overlapping test targets.
+
+### Limitations
+- This is origin-time-only replay over a current historical catalog snapshot. Since complete first-publication timestamps for old events are not available, it is not a strict reconstruction of which catalog revisions were known at each historical issue time.
+- Catalog completeness, network coverage, and magnitude reporting change over the decades.
+- Similarity weights and softmax temperature are fixed hand-selected values. No model tuning on held-out evaluation outcomes is allowed.
+- A single evaluation sample cannot establish general predictive skill or operational usefulness.
+
+### Verification
+- Initial CI exposed two test expectation errors in the new backtest contract. They were corrected: timing MAE is now separately compared for analog and all-prior estimates, and the missing metadata test now uses a fixture without an end time.
+- Final test run and the first full chronological backtest are pending.
