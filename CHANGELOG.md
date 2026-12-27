@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.17.0] - 2026-12-27
+- Add paired moving-block bootstrap intervals for analog-minus-baseline Brier, count, timing, and spatial-coverage differences.
+- Expose block length, replicate count, and deterministic seed in the walk-forward analog backtest CLI.
+
 ## [0.16.0] - 2026-12-27
 - Add chronological walk-forward performance splits by decade.
 - Add analog top-k sensitivity evaluations for 10, 20, and 50 historical windows where available.
