@@ -425,9 +425,9 @@ def scan_activity_rates(
     if (
         isinstance(bootstrap_replicates, bool)
         or not isinstance(bootstrap_replicates, int)
-        or bootstrap_replicates < 100
+        or not 100 <= bootstrap_replicates <= 10000
     ):
-        raise ValueError("bootstrap_replicates must be an integer >= 100")
+        raise ValueError("bootstrap_replicates must be an integer between 100 and 10000")
     if (
         isinstance(bootstrap_block_days, bool)
         or not isinstance(bootstrap_block_days, int)
@@ -731,6 +731,10 @@ def scan_activity_rates(
             "moving_block_bootstrap": {
                 "replicates": bootstrap_replicates,
                 "block_days": bootstrap_block_days,
+                "effective_block_days": {
+                    "baseline": min(bootstrap_block_days, baseline_days),
+                    "recent": min(bootstrap_block_days, recent_days),
+                },
                 "seed": bootstrap_seed,
                 "interval": "percentile 95% interval for recent-minus-baseline rate difference per day",
                 "scope_seed": "stable SHA-256-derived seed per stratum",
