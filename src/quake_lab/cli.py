@@ -11,6 +11,7 @@ import sys
 
 from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
+from quake_lab.research.analog_backtest import walk_forward_analog_backtest
 from quake_lab.research.catalog_audit import audit_catalog_rows
 from quake_lab.research.crossmatch import generate_crossmatch_candidates
 from quake_lab.research.regional_forecast import regional_magnitude_forecast
@@ -135,6 +136,20 @@ def build_parser() -> argparse.ArgumentParser:
     analogs.add_argument("--outcome-days", type=int, default=7)
     analogs.add_argument("--top-k", type=int, default=20)
     analogs.add_argument("--output", type=Path, default=Path("reports/sequence_analogs.json"))
+
+    analog_backtest = subparsers.add_parser(
+        "backtest-analogs",
+        help="evaluate similarity-weighted follow-up analysis on chronological held-out windows",
+    )
+    analog_backtest.add_argument("--history-path", type=Path, default=Path("data/raw/usgs_historical_japan_m4.geojson"))
+    analog_backtest.add_argument("--start-date", type=date.fromisoformat, default=date(2000, 1, 1))
+    analog_backtest.add_argument("--end-date", type=date.fromisoformat, default=None)
+    analog_backtest.add_argument("--lookback-days", type=int, default=7)
+    analog_backtest.add_argument("--outcome-days", type=int, default=7)
+    analog_backtest.add_argument("--step-days", type=int, default=30)
+    analog_backtest.add_argument("--top-k", type=int, default=20)
+    analog_backtest.add_argument("--minimum-prior-windows", type=int, default=50)
+    analog_backtest.add_argument("--output", type=Path, default=Path("reports/analog_backtest.json"))
 
     audit = subparsers.add_parser(
         "audit",
@@ -498,6 +513,61 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_analog_backtest(args: argparse.Namespace) -> int:
+    if not args.history_path.is_file():
+        raise FileNotFoundError(
+            f"historical USGS catalog does not exist: {args.history_path}; run collect-history first"
+        )
+    start_issue = datetime.combine(args.start_date, time.min, tzinfo=timezone.utc)
+    end_issue = (
+        datetime.combine(args.end_date, time.min, tzinfo=timezone.utc)
+        if args.end_date else None
+    )
+    result = walk_forward_analog_backtest(
+        history_geojson=args.history_path,
+        start_issue=start_issue,
+        end_issue=end_issue,
+        lookback_days=args.lookback_days,
+        outcome_days=args.outcome_days,
+        step_days=args.step_days,
+        top_k=args.top_k,
+        minimum_prior_windows=args.minimum_prior_windows,
+    )
+    result["history_sha256"] = hashlib.sha256(args.history_path.read_bytes()).hexdigest()
+    result["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    result["output_file"] = str(args.output)
+    write_json(args.output, result)
+    summary = result["summary"]
+    print(f"Evaluation windows: {summary['evaluation_window_count']}")
+    print(f"Skipped for insufficient history: {summary['skipped_for_insufficient_prior_windows']}")
+    for threshold, scores in summary["binary_event_scores"].items():
+        print(
+            f"{threshold}: analog Brier={scores['analog_brier_score']}, "
+            f"all-prior Brier={scores['all_prior_windows_brier_score']}, "
+            f"skill={scores['analog_brier_skill_vs_baseline']}"
+        )
+    for threshold, scores in summary["count_error"].items():
+        print(
+            f"{threshold} count MAE: analog={scores['analog_mae']}, "
+            f"all-prior={scores['all_prior_windows_mae']}"
+        )
+    for threshold, scores in summary["timing_error"].items():
+        print(
+            f"{threshold} first-event timing MAE: "
+            f"{scores['mean_absolute_error_hours']} hours "
+            f"(n={scores['evaluated_windows']})"
+        )
+    for model, scores in summary["location_coverage"].items():
+        print(
+            f"{model} top-5 cell coverage: "
+            f"{scores['fraction_of_observed_events_in_top_5_cells']} "
+            f"(events={scores['observed_m4_plus_events_total']})"
+        )
+    print(f"Report: {args.output}")
+    print("Retrospective origin-time evaluation only; not a strict first-publication-time or operational forecast.")
+    return 0
+
+
 def run_audit(args: argparse.Namespace) -> int:
     if not args.csv_path.is_file():
         raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
@@ -543,6 +613,8 @@ def main() -> int:
             return run_regional_forecast(args)
         if args.command == "sequence-analogs":
             return run_sequence_analogs(args)
+        if args.command == "backtest-analogs":
+            return run_analog_backtest(args)
         if args.command == "audit":
             return run_audit(args)
     except (RuntimeError, ValueError, OSError) as exc:
