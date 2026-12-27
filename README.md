@@ -82,7 +82,7 @@ To check whether the historical follow-up patterns add value beyond an ordinary 
 quake-lab backtest-analogs --start-date 2000-01-01 --step-days 30 --outcome-days 7 --top-k 20
 ```
 
-The evaluation advances through historical issue dates. For every issue it only selects analog windows whose full historical follow-up ends before the current seven-day feature window begins, then scores the actual next seven days as held-out data. The report compares Brier scores for M5+/M6+, count MAE, conditional first-event timing error, and top-five spatial-cell coverage against an all-prior-window baseline. See [the walk-forward method and limitations](docs/ANALOG_BACKTEST.md).
+The evaluation advances through historical issue dates. For every issue it only selects analog windows whose full historical follow-up ends before the current seven-day feature window begins, then scores the actual next seven days as held-out data. The report compares Brier scores for M5+/M6+, count MAE, conditional first-event timing error, and top-five spatial-cell coverage against an all-prior-window baseline. It also reports decade splits and top-10/20/50 sensitivity, so a result concentrated in one era or dependent on one neighbour count is visible. See [the walk-forward method, first evaluation and limitations](docs/ANALOG_BACKTEST.md).
 
 This is still an origin-time-only retrospective test: the historical USGS snapshot may include later catalog revisions because complete first-publication timestamps are unavailable for old records. It is not an operational forecast or safety warning.
 
