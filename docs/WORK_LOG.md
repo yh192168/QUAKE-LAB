@@ -568,3 +568,10 @@ Extend the experimental count baseline to coarse geographic regions, magnitude b
 - Collection workflow run 52034276380 completed successfully and uploaded the `quake-lab-data` artifact, including `reports/regional_forecast.json`.
 - The generated report used 10 USGS rows in the trailing seven-day window. The four predefined regional boxes contained 8 rows across the magnitude strata. The model's summed expected count was 2.6486 over the next seven days.
 - This value is highly prior-sensitive: 12 independent strata each receive the explicit Gamma prior, including bins with zero observed events. It is not a calibrated Japan-wide forecast, not a probability of a specific earthquake, and not evidence of forecast skill.
+
+
+### Model correction — shared prior allocation
+- Review found that applying the full Gamma prior shape independently to each of 12 strata would multiply prior mass in the summed forecast.
+- The implementation now divides one total prior-shape budget across the 12 region/magnitude strata. The aggregate expected count therefore uses the observed total plus one shared prior shape, rather than 12 copies of the prior.
+- Added a regression test asserting the summed expected count under this allocation. The previous 2.6486 estimate belongs to the superseded prior allocation and must not be used as the current result.
+- CI and a fresh collection forecast are pending.
