@@ -306,6 +306,30 @@ class ActivityRateScanTests(unittest.TestCase):
             10 / 13,
         )
         self.assertEqual(
+            result["data_quality"]["magnitude_band_counts_by_window"]["baseline"],
+            {
+                "M4.0-4.4": 4,
+                "M4.5-4.9": 0,
+                "M5.0-5.4": 2,
+                "M5.5-5.9": 0,
+                "M6.0+": 0,
+            },
+        )
+        self.assertEqual(
+            result["data_quality"]["magnitude_band_counts_by_window"]["recent"],
+            {
+                "M4.0-4.4": 3,
+                "M4.5-4.9": 1,
+                "M5.0-5.4": 8,
+                "M5.5-5.9": 0,
+                "M6.0+": 1,
+            },
+        )
+        self.assertAlmostEqual(
+            result["data_quality"]["magnitude_band_total_variation_distance"],
+            17 / 39,
+        )
+        self.assertEqual(
             result["data_quality"]["excluded_counts"]["outside_japan_rectangle"],
             1,
         )
