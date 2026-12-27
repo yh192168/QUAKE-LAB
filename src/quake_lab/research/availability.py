@@ -239,7 +239,12 @@ def build_as_of_catalog(
                 "selected_event_versions": len(features),
                 "excluded_future_origin_events": excluded_future_origin,
                 "excluded_missing_origin_time_events": excluded_missing_origin_time,
-                "revision_log_records_considered": len(records),
+                "eligible_known_revision_records": sum(
+                    1 for item in records
+                    if not item["_observation_unknown"]
+                    and item["_observed_at"] is not None
+                    and item["_observed_at"] <= cutoff
+                ),
                 "note": (
                     "This is an as-observed-by-this-project snapshot, not the exact "
                     "USGS publication-time catalog. A feature is treated as available "
@@ -310,10 +315,19 @@ def audit_revision_log(
         "unknown_observation_timestamp_records": len(unknown),
         "known_timestamp_record_fraction": len(known) / len(records) if records else None,
         "events_with_multiple_recorded_versions": sum(count > 1 for count in version_counts),
+        "events_with_unknown_time_versions": sum(
+            any(record["_observation_unknown"] for record in items)
+            for items in by_event.values()
+        ),
+        "events_with_known_and_unknown_versions": sum(
+            any(record["_observation_unknown"] for record in items)
+            and any(not record["_observation_unknown"] for record in items)
+            for items in by_event.values()
+        ),
         "maximum_versions_for_one_event": max(version_counts, default=0),
         "earliest_observed_at_utc": _iso(earliest_observation),
         "latest_observed_at_utc": _iso(latest_observation),
-        "origin_to_first_observed_delay_hours": _distribution(origin_delay_hours),
+        "origin_to_first_timestamped_observation_delay_hours": _distribution(origin_delay_hours),
         "usgs_updated_to_project_capture_delay_hours": _distribution(update_capture_delay_hours),
         "request_start_to_poll_completion_seconds": _distribution(poll_duration_seconds),
         "as_of_snapshot": latest_as_of,
