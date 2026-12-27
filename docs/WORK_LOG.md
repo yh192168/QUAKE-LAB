@@ -1076,3 +1076,19 @@ Expose changes in observed magnitude-band proportions between the recent and bas
 - Total-variation distance between magnitude-band proportions: 0.11548. This is a descriptive catalog-composition difference, not an estimate of completeness or a magnitude-scale correction.
 - Magnitude-type total-variation distance remained 0.03666.
 - The BY summary remained four significant decreases and no significant increases. The same four moving-block 95% intervals as in the 0.19.3 verification were present, since the magnitude-band diagnostic does not alter the inference calculations.
+
+## 2026-12-27 — Session 027: overlapping catalog snapshot difference audit
+
+### Objective
+Quantify how much the rolling recent USGS response differs from the historical catalog file for event IDs present in both inputs, without pretending that file-to-file differences form a dated revision history.
+
+### Implementation
+- `src/quake_lab/research/activity_scan.py` — compare magnitude, magnitude type, depth, epicenter, origin time, and status for every overlapping event ID; summarize magnitude deltas, depth deltas, and epicenter displacement.
+- `src/quake_lab/cli.py` — print the overlapping-ID comparison summary.
+- `tests/test_activity_scan.py` — cover magnitude/type/depth/location/status changes and identical-feature behavior.
+- `docs/ACTIVITY_RATE_SCAN.md`, `README.md` — explicitly distinguish snapshot disagreement from a confirmed, timestamped source revision.
+- `CHANGELOG.md`, `pyproject.toml` — prepare version 0.19.5.
+
+### Safeguards
+- Recent features remain preferred for the merged analytic catalog; the difference audit does not modify source features or forecast calculations.
+- No exact publication time or revision sequence is inferred. Differences may reflect different retrieval times, query windows, source changes, or representation precision.
