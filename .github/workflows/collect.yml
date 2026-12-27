@@ -57,6 +57,10 @@ jobs:
       - name: Generate experimental regional and magnitude forecast
         run: quake-lab regional-forecast --lookback-days 7 --horizon-days 7
 
+      - name: Compare recent activity with historical analogs
+        if: hashFiles('data/raw/usgs_historical_japan_m4.geojson') != ''
+        run: quake-lab sequence-analogs --lookback-days 7 --outcome-days 7 --top-k 20
+
       - name: Persist source data and normalized catalog
         run: |
           git config user.name "github-actions[bot]"
@@ -70,6 +74,15 @@ jobs:
             git pull --rebase origin main
             git push origin HEAD:main
           fi
+
+      - name: Upload historical analog report
+        if: hashFiles('reports/sequence_analogs.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: quake-lab-sequence-analogs
+          path: reports/sequence_analogs.json
+          if-no-files-found: error
+          retention-days: 90
 
       - name: Upload collection outputs
         uses: actions/upload-artifact@v4
