@@ -530,3 +530,33 @@ Investigate potential JMA/USGS correspondences without treating nearby events as
 - Candidate examples included close time/space pairs such as JMA 20261225080035 vs USGS us7000u8dl (23.005 seconds, 6.857 km), and less spatially close pairs such as JMA 20261221155403 vs USGS us7000u7k7 (6.166 seconds, 50.193 km). This illustrates why the report is for manual review only.
 - All candidate pairs retain original source identifiers and URLs. No source records were merged. The normalized catalog audit remained at 45 unique source/event keys, with zero duplicates, invalid identities, invalid origin times, or invalid magnitudes.
 - Artifact inspected: reports/crossmatch_candidates.json from the successful collection run. The report includes thresholds, all pairwise candidate metrics, mutual-best ranking flags, and ambiguity flags.
+
+
+## 2026-12-27 — Session 014: regional and magnitude-stratified aggregate forecast
+
+### Objective
+Extend the experimental count baseline to coarse geographic regions, magnitude bands, and daily forecast horizons without claiming individual-event prediction.
+
+### Files created
+- `src/quake_lab/research/regional_forecast.py` — independent stationary Gamma-Poisson count distributions for four coarse Japan-area boxes and three USGS magnitude bins; includes daily expected-count buckets.
+- `tests/test_regional_forecast.py` — verifies source/time/region/magnitude filtering, daily bucket count, and invalid inputs.
+
+### Files changed
+- `src/quake_lab/cli.py` — added `quake-lab regional-forecast`.
+- `.github/workflows/tests.yml` — added CLI help smoke test.
+- `README.md` and `CHANGELOG.md` — documented scope and limitations.
+
+### Design decisions
+1. Use USGS-only records so unreviewed JMA/USGS candidate pairs are not double-counted and magnitude scales are not mixed.
+2. Use broad fixed rectangles and M4.0–4.9, M5.0–5.9, M6.0+ bins; do not report predicted epicenter coordinates.
+3. Daily buckets distribute the stationary expected count evenly; they do not estimate a specific event hour or day-specific seismic trigger.
+4. Each stratum is modeled independently with the existing explicit Gamma prior. Sparse strata are prior-sensitive and must be interpreted cautiously.
+5. This remains an unvalidated research baseline, not an alert or safety tool.
+
+### Verification
+- Offline unit tests and GitHub Actions are pending for this session.
+- No new forecast skill or individual earthquake prediction capability is claimed.
+
+### Next work
+- Inspect the first generated regional report and quantify how much each sparse bin is driven by the prior.
+- Add a rolling-origin evaluation for the same region/magnitude strata only after sufficient time-stamped historical coverage exists.
