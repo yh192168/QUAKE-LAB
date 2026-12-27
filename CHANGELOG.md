@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.13.0] - 2026-12-27
+- Add similarity-weighted historical follow-up outcome distributions as a separate analog evidence stream.
+- Report weighted M4+/M5+/M6+ counts, time-to-first-event ranges, daily/JST-hour timing profiles, and historical 1-degree follow-up cells.
+- Compare the analog-weighted outcomes with an equal-weight all-history baseline and report effective sample size.
+
 ## [0.12.0] - 2026-12-27
 - Add 24-bin Japan Standard Time hour-of-day signature to retrospective sequence analog scoring.
 - Report the median delay to the first follow-up event and each analog's first observed follow-up time.
