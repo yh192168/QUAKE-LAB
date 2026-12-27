@@ -395,10 +395,23 @@ def walk_forward_analog_backtest(
         candidates.sort(
             key=lambda item: (-item["similarity_score"], item["window_start_utc"])
         )
-        selected = candidates[:top_k]
-        analog_forecast = _build_analog_prediction_view(
-            selected, similarity_weighted=True
-        )
+        effective_top_k = min(top_k, len(candidates))
+        k_values = sorted({
+            min(requested_k, len(candidates))
+            for requested_k in (10, 20, 50, top_k)
+        })
+        forecasts_by_k = {
+            k: _build_analog_prediction_view(
+                candidates[:k], similarity_weighted=True
+            )
+            for k in k_values
+        }
+        analog_forecast = forecasts_by_k[effective_top_k]
+        analog_forecasts_by_top_k = {
+            str(k): _compact_forecast(view)
+            for k, view in forecasts_by_k.items()
+            if k != effective_top_k
+        }
         historical_baseline = _build_analog_prediction_view(
             candidates, similarity_weighted=False
         )
@@ -411,6 +424,7 @@ def walk_forward_analog_backtest(
             "latest_eligible_prior_outcome_end_utc": current_start.isoformat().replace("+00:00", "Z"),
             "current_m4_plus_count": len(current_events),
             "eligible_prior_windows": len(candidates),
+            "evaluated_top_k": effective_top_k,
             "selected_analogs": [
                 {
                     "window_start_utc": item["window_start_utc"],
@@ -418,9 +432,10 @@ def walk_forward_analog_backtest(
                     "outcome_end_utc": item["outcome_end_utc"],
                     "similarity_score": item["similarity_score"],
                 }
-                for item in selected[:5]
+                for item in candidates[:effective_top_k][:5]
             ],
             "analog_forecast": analog_forecast,
+            "analog_forecasts_by_top_k": analog_forecasts_by_top_k,
             "all_prior_windows_baseline": historical_baseline,
             "actual_outcome": actual,
         })
@@ -432,73 +447,41 @@ def walk_forward_analog_backtest(
             "move start_issue later or lower minimum_prior_windows"
         )
 
-    observed_m5 = [int(row["actual_outcome"]["count_m5_plus"] > 0) for row in rows]
-    observed_m6 = [int(row["actual_outcome"]["count_m6_plus"] > 0) for row in rows]
-    analog_m5 = [float(row["analog_forecast"]["weighted_fraction_of_windows_with_m5_plus"]) for row in rows]
-    baseline_m5 = [float(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m5_plus"]) for row in rows]
-    analog_m6 = [float(row["analog_forecast"]["weighted_fraction_of_windows_with_m6_plus"]) for row in rows]
-    baseline_m6 = [float(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m6_plus"]) for row in rows]
-    actual_m4_counts = [float(row["actual_outcome"]["count_m4_plus"]) for row in rows]
-    actual_m5_counts = [float(row["actual_outcome"]["count_m5_plus"]) for row in rows]
-    actual_m6_counts = [float(row["actual_outcome"]["count_m6_plus"]) for row in rows]
-    analog_m4_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M4_plus"]) for row in rows]
-    baseline_m4_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M4_plus"]) for row in rows]
-    analog_m5_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M5_plus"]) for row in rows]
-    baseline_m5_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M5_plus"]) for row in rows]
-    analog_m6_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M6_plus"]) for row in rows]
-    baseline_m6_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M6_plus"]) for row in rows]
-
-    score_m5_analog = _brier(analog_m5, observed_m5)
-    score_m5_baseline = _brier(baseline_m5, observed_m5)
-    score_m6_analog = _brier(analog_m6, observed_m6)
-    score_m6_baseline = _brier(baseline_m6, observed_m6)
-
-    summary = {
-        "evaluation_window_count": len(rows),
+    effective_top_k = min(top_k, min(row["eligible_prior_windows"] for row in rows))
+    summary = _evaluate_rows(rows, analog_top_k=effective_top_k)
+    summary.update({
         "skipped_for_insufficient_prior_windows": skipped,
         "issue_step_days": step_days,
         "lookback_days": lookback_days,
         "outcome_days": outcome_days,
         "candidate_stride_days": stride,
-        "analog_top_k": top_k,
+        "analog_top_k": effective_top_k,
         "minimum_prior_windows": minimum_prior_windows,
-        "binary_event_scores": {
-            "M5_plus": {
-                "analog_brier_score": score_m5_analog,
-                "all_prior_windows_brier_score": score_m5_baseline,
-                "analog_brier_skill_vs_baseline": _skill(score_m5_analog, score_m5_baseline),
-            },
-            "M6_plus": {
-                "analog_brier_score": score_m6_analog,
-                "all_prior_windows_brier_score": score_m6_baseline,
-                "analog_brier_skill_vs_baseline": _skill(score_m6_analog, score_m6_baseline),
-            },
-        },
-        "count_error": {
-            "M4_plus": {
-                "analog_mae": _mae(analog_m4_expected, actual_m4_counts),
-                "all_prior_windows_mae": _mae(baseline_m4_expected, actual_m4_counts),
-            },
-            "M5_plus": {
-                "analog_mae": _mae(analog_m5_expected, actual_m5_counts),
-                "all_prior_windows_mae": _mae(baseline_m5_expected, actual_m5_counts),
-            },
-            "M6_plus": {
-                "analog_mae": _mae(analog_m6_expected, actual_m6_counts),
-                "all_prior_windows_mae": _mae(baseline_m6_expected, actual_m6_counts),
-            },
-        },
-        "timing_error": {
-            threshold: {
-                "analog": _timing_errors(rows, threshold, "analog_forecast"),
-                "all_prior_windows": _timing_errors(rows, threshold, "all_prior_windows_baseline"),
-            }
-            for threshold in ("M4_plus", "M5_plus", "M6_plus")
-        },
-        "location_coverage": {
-            "analog_top_5_cells": _spatial_coverage(rows, "analog_forecast"),
-            "all_prior_top_5_cells": _spatial_coverage(rows, "all_prior_windows_baseline"),
-        },
+    })
+
+    top_k_values = sorted({
+        int(key)
+        for row in rows
+        for key in row["analog_forecasts_by_top_k"]
+    } | {effective_top_k})
+    top_k_sensitivity = {
+        str(k): _evaluate_rows(rows, analog_top_k=k)
+        for k in top_k_values
+    }
+
+    period_groups: dict[str, list[dict[str, Any]]] = {}
+    all_years = [
+        datetime.fromisoformat(row["issue_time_utc"].replace("Z", "+00:00")).year
+        for row in rows
+    ]
+    last_year = max(all_years)
+    for row, year in zip(rows, all_years):
+        decade_start = (year // 10) * 10
+        label = f"{decade_start}-{min(decade_start + 9, last_year)}"
+        period_groups.setdefault(label, []).append(row)
+    period_splits = {
+        label: _evaluate_rows(group, analog_top_k=effective_top_k)
+        for label, group in period_groups.items()
     }
 
     return {
@@ -513,6 +496,8 @@ def walk_forward_analog_backtest(
         "evaluation_end_issue_utc": rows[-1]["issue_time_utc"],
         "historical_windows_precomputed": len(historical_windows),
         "summary": summary,
+        "period_splits": period_splits,
+        "top_k_sensitivity": top_k_sensitivity,
         "evaluation_rows": rows,
         "warnings": [
             "Candidate analog windows and their follow-up both end before each held-out issue time; the evaluated outcome window is not used for analog selection.",
