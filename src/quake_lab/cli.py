@@ -567,6 +567,31 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
             f"{scores['fraction_of_observed_events_in_top_5_cells']} "
             f"(events={scores['observed_m4_plus_events_total']})"
         )
+        print(
+            f"{model} top-5 cell precision: {scores['cell_precision']} "
+            f"(cell slots={scores['predicted_cell_slots']})"
+        )
+    print("Period split results:")
+    for period, metrics in result["period_splits"].items():
+        m5 = metrics["binary_event_scores"]["M5_plus"]
+        m4_count = metrics["count_error"]["M4_plus"]
+        print(
+            f"  {period} (n={metrics['evaluation_window_count']}): "
+            f"M5+ Brier analog={m5['analog_brier_score']}, "
+            f"baseline={m5['all_prior_windows_brier_score']}; "
+            f"M4+ count MAE analog={m4_count['analog_mae']}, "
+            f"baseline={m4_count['all_prior_windows_mae']}"
+        )
+    print("Top-k sensitivity:")
+    for k, metrics in result["top_k_sensitivity"].items():
+        m5 = metrics["binary_event_scores"]["M5_plus"]
+        m4_count = metrics["count_error"]["M4_plus"]
+        print(
+            f"  top-{k}: M5+ Brier analog={m5['analog_brier_score']}, "
+            f"baseline={m5['all_prior_windows_brier_score']}; "
+            f"M4+ count MAE analog={m4_count['analog_mae']}, "
+            f"baseline={m4_count['all_prior_windows_mae']}"
+        )
     print(f"Report: {args.output}")
     print("Retrospective origin-time evaluation only; not a strict first-publication-time or operational forecast.")
     return 0
