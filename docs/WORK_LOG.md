@@ -768,3 +768,38 @@ Test whether similarity-selected historical follow-up patterns improve held-out 
 - The cached-signature/counter implementation passed 71 tests (test run 52038523013) and completed the full 329-window evaluation successfully (run 52038523010).
 - Its metrics are identical to the earlier correct implementation at the displayed precision: M5+ Brier 0.101662 vs 0.097859 baseline; M6+ Brier 0.164494 vs 0.164941; count MAE M4+ 9.173 vs 11.454, M5+ 2.075 vs 2.211, M6+ 0.4362 vs 0.4474; top-five location-cell hit coverage 10.54% vs 7.28%.
 - Final artifact ID: 17947042384, retained through 2027-03-27. The workflow is linked from the repository Actions tab and is scheduled daily.
+
+
+## 2026-12-27 — Session 019: decade splits and top-k sensitivity
+
+### Objective
+Check whether walk-forward analog performance is stable across historical eras and whether conclusions depend on the number of analog windows selected.
+
+### Files changed
+- `src/quake_lab/research/analog_backtest.py` — added decade-based evaluation groups, top-10/20/50 sensitivity metrics, and spatial-cell precision/window-hit metrics alongside event coverage.
+- `tests/test_analog_backtest.py` — verifies period split labels, top-k sensitivity result creation, and spatial-cell precision output.
+- `src/quake_lab/cli.py` — prints decade-level Brier/count metrics, top-k sensitivity, and spatial cell precision.
+- `docs/ANALOG_BACKTEST.md`, `README.md`, `CHANGELOG.md`, `pyproject.toml` — document and version release 0.16.0.
+
+### Verification
+- GitHub Actions test run 52039047936 completed successfully: package 0.16.0 installed, 71 unit tests passed, and the `backtest-analogs --help` smoke test passed.
+- Walk-forward run 52039033162 completed successfully on the updated period/top-k evaluation code, with 329 held-out issues and 0 skipped for insufficient history. Artifact ID 17947427584 (`quake-lab-analog-backtest`) was uploaded and inspected.
+
+### Decade results (top-20 analogs)
+- 2000–2009 (n=122): M5+ Brier skill +1.03%; M6+ +0.83%; M4+ count MAE 9.13 vs baseline 11.22.
+- 2010–2019 (n=122): M5+ Brier skill -10.65%; M6+ +6.24%; M4+ count MAE 8.48 vs baseline 11.53.
+- 2020–2026 (n=85): M5+ Brier skill -3.24%; M6+ -7.58%; M4+ count MAE 10.23 vs baseline 11.69.
+- M5+ timing MAE was worse than baseline in all three periods. M6+ timing MAE was also worse in every period.
+
+### Top-k sensitivity (all 329 issues)
+- Top-10: M5+ Brier skill -8.34%; M6+ -6.09%; M4+ count MAE 9.49; event coverage 10.62%.
+- Top-20: M5+ Brier skill -3.89%; M6+ +0.27%; M4+ count MAE 9.17; event coverage 10.54%.
+- Top-50: M5+ Brier skill +1.21%; M6+ +1.52%; M4+ count MAE 9.13; event coverage 10.14%.
+- The Brier result changes with the cohort size: top-50 was slightly better than the all-prior baseline on M5+/M6+, while top-10 was worse. The default remains top-20; we do not select top-50 as a new default based on this same held-out sample.
+
+### Spatial interpretation
+- At top-20, analog top-five cells covered 996/9,452 observed M4+ events (10.54%), compared with 688/9,452 (7.28%) for the all-prior baseline.
+- However, analog top-five cell precision was 24.01% vs baseline 24.56%, and window hit rate was 69.60% vs 76.29%. The analog view covers more events overall but has lower precision and hits fewer issue windows. It does not provide a more accurate epicenter location.
+
+### Conclusion
+The analog method improves event-count MAE across the full sample and all decade groups, and its top-five cells cover a larger fraction of observed events. But M5+ occurrence Brier skill is negative in the 2010s and 2020s; M5+/M6+ timing errors are worse; and spatial precision/window hit rate are not better. Performance varies with the number of analogs selected. This is mixed retrospective evidence, not a validated method for predicting individual earthquake time, magnitude, or epicenter.
