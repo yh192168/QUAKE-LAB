@@ -942,3 +942,7 @@ Make the timestamped USGS revision archive auditable for append-only integrity a
 - Added a consistency check that compares every recorded first-known timestamp with the earliest timestamped observation for that event. This catches a consistently wrong value as well as conflicts between revisions.
 - Added an explicit integrity status and issue-category list, including negative USGS-update-to-capture delays.
 - Added synthetic coverage for an event whose first revision predates the first record carrying a first-known field.
+
+### Session 022 extension — CLI audit summary
+- `revision-audit` now prints the integrity status, detected issue categories, duplicate/order/first-known mismatch counts, and request-start/first-known timestamp coverage to the terminal as well as saving them in JSON.
+- Integrity anomalies remain visible diagnostics and do not change the command's exit status or modify the append-only log.
