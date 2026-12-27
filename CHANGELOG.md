@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.19.3] - 2026-12-27
+- Add deterministic moving-block bootstrap 95% intervals for recent-minus-baseline daily event-rate differences.
+- Expose bootstrap replicate count, block length, and seed; keep these intervals separate from exact-test p-values and FDR-adjusted q-values.
+
 ## [0.19.2] - 2026-12-27
 - Add per-stratum 24-hour event-count dispersion diagnostics (active bins, maximum bin count, and Fano factor) for recent and baseline windows.
 - Show the descriptive Fano comparison in flagged CLI rows without changing statistical p-values or q-values.
