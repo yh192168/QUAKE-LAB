@@ -655,3 +655,32 @@ Improve the descriptive comparison of current and historical activity patterns w
 - The 0.11.0 implementation passed 68 unit tests and collection workflow run 52035359788 generated the spatial-grid analog report successfully.
 - The 0.12.0 hourly-component test and collection runs are pending at the time of this entry; their exact results must be recorded after Actions completes.
 - No exact future location, time, or magnitude prediction is claimed.
+
+
+## 2026-12-27 — Session 017: similarity-weighted follow-up as a forecast perspective
+
+### Objective
+Use the actual earthquakes observed after similar historical activity windows as one separate input to the research forecast, including historical magnitude, time, and spatial distributions. Do not equate similarity with a probability.
+
+### Files changed
+- `src/quake_lab/research/sequence_analogs.py` — expanded each follow-up window with full-window histograms for M4/M5/M6 magnitude bins, 1-degree location cells, elapsed-day bins, and JST hour bins; added first-event delays by magnitude threshold.
+- The same module now derives a similarity-softmax-weighted analog outcome view, an equal-weight all-historical-window comparison, effective sample size, expected follow-up event counts, event-occurrence fractions, weighted timing quantiles, and top historical follow-up cells.
+- `src/quake_lab/cli.py` — prints the analog evidence view separately from the all-history baseline.
+- `tests/test_sequence_analogs.py` — checks weighted follow-up counts, delay-to-first-event, location cells, and baseline behavior.
+- `docs/SEQUENCE_ANALOGS.md`, `README.md`, `CHANGELOG.md`, `pyproject.toml` — document and version the work as 0.13.0.
+
+### Method
+- Selected windows are weighted with a softmax over similarity scores, using a 10-point temperature; their normalized weights are not probabilities that a new event will occur.
+- Outcome summaries use the complete event set in each follow-up window, not just the top-25 display list.
+- Location is represented as the frequency of observed 1-degree cells in historical follow-up events. Timing is represented by elapsed-day, JST-hour, and delay-to-first-event distributions.
+- The same quantities are also calculated over all eligible historical windows with equal weights. Differences are descriptive deltas, not calibrated risk multipliers.
+- The analog evidence remains separate from the stationary-rate regional baseline. It is not yet blended into one headline probability.
+
+### Rationale from the first analog experiment
+- The previous top-20 unweighted sample had at least one M5+ in 17/20 (85.0%) follow-up windows, while the equal-weight all-window baseline was approximately 89.91%.
+- The corresponding M6+ fractions were 20.0% versus approximately 20.33%.
+- Those comparisons did not show an increase for the current analog cohort. The new weighted view preserves that negative/neutral evidence rather than assuming a high similarity score implies heightened activity.
+
+### Verification status
+- CI and a new live report for version 0.13.0 are pending.
+- The view is an additional exploratory perspective only. No calibrated individual-event location, time, or magnitude prediction is claimed.
