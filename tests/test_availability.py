@@ -1,11 +1,15 @@
 from __future__ import annotations
 
+import argparse
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime, timezone
+from io import StringIO
 from pathlib import Path
 
+from quake_lab.cli import run_revision_audit
 from quake_lab.research.availability import audit_revision_log, build_as_of_catalog, read_revision_log
 from quake_lab.storage import _feature_hash
 
@@ -188,6 +192,47 @@ class AvailabilityAuditTests(unittest.TestCase):
         )
         self.assertEqual(result["provenance_field_coverage"]["known_records_with_request_start_timestamp"], 9)
         self.assertEqual(result["provenance_field_coverage"]["known_records_missing_first_known_timestamp"], 1)
+
+    def test_revision_audit_cli_prints_integrity_and_writes_outputs(self) -> None:
+        event = make_feature("cli-event", "2026-01-10T11:00:00Z", 4.4)
+        record = revision(
+            "cli-event",
+            event,
+            "2026-01-10T12:00:00Z",
+            request_started="2026-01-10T11:59:00Z",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            revision_path = root / "revisions.jsonl"
+            report_path = root / "audit.json"
+            snapshot_path = root / "snapshot.geojson"
+            revision_path.write_text(
+                json.dumps(record, sort_keys=True) + "\\n",
+                encoding="utf-8",
+            )
+            args = argparse.Namespace(
+                revision_path=revision_path,
+                as_of=datetime(2026, 1, 10, 13, 0, tzinfo=timezone.utc),
+                snapshot_output=snapshot_path,
+                output=report_path,
+            )
+            output = StringIO()
+            with redirect_stdout(output):
+                exit_code = run_revision_audit(args)
+
+            self.assertEqual(exit_code, 0)
+            self.assertTrue(report_path.is_file())
+            self.assertTrue(snapshot_path.is_file())
+            report = json.loads(report_path.read_text(encoding="utf-8"))
+            snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(report["integrity"]["status"], "clean")
+        self.assertEqual(report["integrity"]["issue_category_count"], 0)
+        self.assertEqual(report["provenance_field_coverage"]["known_records_with_request_start_timestamp"], 1)
+        self.assertEqual(snapshot["metadata"]["quake_lab_as_of"]["selected_event_versions"], 1)
+        self.assertIn("Revision-log integrity: clean", output.getvalue())
+        self.assertIn("Request-start timestamp coverage: 1 / 1", output.getvalue())
+        self.assertIn("First-known timestamp coverage: 1 / 1", output.getvalue())
 
     def test_read_revision_log_rejects_malformed_properties_and_unknown_flag(self) -> None:
         feature = make_feature("event-a", "2026-01-10T11:00:00Z", 4.1)
