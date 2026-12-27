@@ -337,6 +337,36 @@ def _outcome(
     }
 
 
+def _summarize_outcomes(outcomes: list[dict[str, Any]]) -> dict[str, Any]:
+    total = len(outcomes)
+    m5_successes = sum(item["count_m5_plus"] > 0 for item in outcomes)
+    m6_successes = sum(item["count_m6_plus"] > 0 for item in outcomes)
+    m4_counts = [float(item["count_m4_plus"]) for item in outcomes]
+    m5_counts = [float(item["count_m5_plus"]) for item in outcomes]
+    m6_counts = [float(item["count_m6_plus"]) for item in outcomes]
+    first_times = [
+        float(item["hours_to_first_m4_plus"])
+        for item in outcomes if item["hours_to_first_m4_plus"] is not None
+    ]
+    m5_interval = _wilson_interval(m5_successes, total)
+    m6_interval = _wilson_interval(m6_successes, total)
+    return {
+        "sample_status": "exploratory_only" if total >= 10 else "insufficient_analogs",
+        "sample_count": total,
+        "windows_with_m5_plus": m5_successes,
+        "fraction_with_m5_plus": m5_successes / total if total else None,
+        "fraction_with_m5_plus_wilson_95": list(m5_interval) if total else None,
+        "windows_with_m6_plus": m6_successes,
+        "fraction_with_m6_plus": m6_successes / total if total else None,
+        "fraction_with_m6_plus_wilson_95": list(m6_interval) if total else None,
+        "median_followup_m4_plus_count": _quantile(m4_counts, 0.5),
+        "p10_p90_followup_m4_plus_count": [_quantile(m4_counts, 0.1), _quantile(m4_counts, 0.9)],
+        "median_followup_m5_plus_count": _quantile(m5_counts, 0.5),
+        "median_followup_m6_plus_count": _quantile(m6_counts, 0.5),
+        "median_hours_to_first_followup_m4_plus": _quantile(first_times, 0.5),
+    }
+
+
 def sequence_analog_search(
     *,
     history_geojson: Path,
@@ -405,18 +435,9 @@ def sequence_analog_search(
     )
     selected = candidates[:top_k]
     sample_count = len(selected)
-    outcomes = [item["afterward"] for item in selected]
-    m5_successes = sum(item["count_m5_plus"] > 0 for item in outcomes)
-    m6_successes = sum(item["count_m6_plus"] > 0 for item in outcomes)
-    m4_counts = [float(item["count_m4_plus"]) for item in outcomes]
-    m5_counts = [float(item["count_m5_plus"]) for item in outcomes]
-    m6_counts = [float(item["count_m6_plus"]) for item in outcomes]
-    first_times = [
-        float(item["hours_to_first_m4_plus"])
-        for item in outcomes if item["hours_to_first_m4_plus"] is not None
-    ]
-    m5_interval = _wilson_interval(m5_successes, sample_count)
-    m6_interval = _wilson_interval(m6_successes, sample_count)
+    top_summary = _summarize_outcomes([item["afterward"] for item in selected])
+    baseline_summary = _summarize_outcomes([item["afterward"] for item in candidates])
+    score_values = [item["similarity_score"] for item in selected]
 
     return {
         "model": "retrospective_sequence_analog_search",
@@ -448,19 +469,12 @@ def sequence_analog_search(
         },
         "weights": WEIGHTS,
         "selected_analog_count": sample_count,
-        "summary_of_afterward": {
-            "sample_status": "exploratory_only" if sample_count >= 10 else "insufficient_analogs",
-            "sample_count": sample_count,
-            "fraction_with_m5_plus": m5_successes / sample_count if sample_count else None,
-            "fraction_with_m5_plus_wilson_95": list(m5_interval) if sample_count else None,
-            "fraction_with_m6_plus": m6_successes / sample_count if sample_count else None,
-            "fraction_with_m6_plus_wilson_95": list(m6_interval) if sample_count else None,
-            "median_followup_m4_plus_count": _quantile(m4_counts, 0.5),
-            "p10_p90_followup_m4_plus_count": [_quantile(m4_counts, 0.1), _quantile(m4_counts, 0.9)],
-            "median_followup_m5_plus_count": _quantile(m5_counts, 0.5),
-            "median_followup_m6_plus_count": _quantile(m6_counts, 0.5),
-            "median_hours_to_first_followup_m4_plus": _quantile(first_times, 0.5),
-        },
+        "selected_similarity_score_range": [
+            min(score_values) if score_values else None,
+            max(score_values) if score_values else None,
+        ],
+        "summary_of_afterward": top_summary,
+        "all_historical_windows_baseline": baseline_summary,
         "top_analogs": selected,
         "warnings": [
             "Similarity is a hand-weighted description of past event-window features, not a probability or validated predictive score.",
