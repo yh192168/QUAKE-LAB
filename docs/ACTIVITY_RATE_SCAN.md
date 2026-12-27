@@ -81,7 +81,10 @@ quake-lab activity-scan \\
   --min-magnitude 4.0 \\
   --grid-degrees 2.0 \\
   --minimum-baseline-events 5 \\
-  --fdr-level 0.05 \\\n  --bootstrap-replicates 500 \\\n  --bootstrap-block-days 7 \\\n  --bootstrap-seed 192
+  --fdr-level 0.05 \
+  --bootstrap-replicates 500 \
+  --bootstrap-block-days 7 \
+  --bootstrap-seed 192
 \`\`\`
 
 Use a fixed cutoff for a reproducible rerun:
