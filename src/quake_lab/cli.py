@@ -433,7 +433,7 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     analog_view = result["analog_prediction_view"]
     analog_baseline = result["all_historical_windows_prediction_baseline"]
     print(f"Analog evidence status: {analog_view['status']}")
-    print(f"Similarity-weighted historical M5+ follow-up fraction in next {result['outcome_days']}d): {analog_view['weighted_fraction_of_windows_with_m5_plus']}")
+    print(f"Similarity-weighted historical M5+ follow-up fraction in next {result['outcome_days']}d: {analog_view['weighted_fraction_of_windows_with_m5_plus']}")
     print(f"All-window historical M5+ follow-up fraction: {analog_baseline['weighted_fraction_of_windows_with_m5_plus']}")
     print(f"Analog effective sample size: {analog_view['effective_sample_size']}")
     expected = analog_view["expected_counts_per_outcome_window"]
