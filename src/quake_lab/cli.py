@@ -13,6 +13,7 @@ from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.research.catalog_audit import audit_catalog_rows
 from quake_lab.research.crossmatch import generate_crossmatch_candidates
+from quake_lab.research.regional_forecast import regional_magnitude_forecast
 from quake_lab.research.jma_catalog import normalize_jma_observations
 from quake_lab.collectors.jma import collect_feed
 from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
@@ -93,6 +94,15 @@ def build_parser() -> argparse.ArgumentParser:
     backtest.add_argument("--prior-shape", type=float, default=0.5)
     backtest.add_argument("--prior-rate-days", type=float, default=30.0)
     backtest.add_argument("--output", type=Path, default=Path("reports/backtest.json"))
+
+    regional = subparsers.add_parser(
+        "regional-forecast",
+        help="estimate aggregate USGS event counts by coarse region and magnitude bin",
+    )
+    regional.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
+    regional.add_argument("--lookback-days", type=int, default=7)
+    regional.add_argument("--horizon-days", type=int, default=7)
+    regional.add_argument("--output", type=Path, default=Path("reports/regional_forecast.json"))
 
     audit = subparsers.add_parser(
         "audit",
@@ -293,6 +303,35 @@ def run_backtest(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_regional_forecast(args: argparse.Namespace) -> int:
+    if not args.csv_path.is_file():
+        raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
+    now = datetime.now(timezone.utc)
+    result = regional_magnitude_forecast(
+        csv_path=args.csv_path,
+        issue_time=now,
+        lookback_days=args.lookback_days,
+        horizon_days=args.horizon_days,
+    )
+    result["input_file"] = str(args.csv_path)
+    result["output_file"] = str(args.output)
+    result["generated_at_utc"] = now.isoformat().replace("+00:00", "Z")
+    write_json(args.output, result)
+    print(f"USGS rows in lookback: {result['catalog_rows_in_lookback']}")
+    print(f"Expected aggregate count: {result['expected_total_count']:.4f}")
+    for item in result["strata"]:
+        if item["observed_count"] or item["expected_event_count"] >= 0.05:
+            print(
+                f"{item['region']} / {item['magnitude_bin']}: "
+                f"observed={item['observed_count']}, "
+                f"expected={item['expected_event_count']:.4f}, "
+                f"P(1+)={item['probability_one_or_more_events']:.3f}"
+            )
+    print(f"Report: {args.output}")
+    print("Experimental aggregate statistics only; not an exact prediction or warning.")
+    return 0
+
+
 def run_audit(args: argparse.Namespace) -> int:
     if not args.csv_path.is_file():
         raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
@@ -332,6 +371,8 @@ def main() -> int:
             return run_crossmatch_candidates(args)
         if args.command == "backtest":
             return run_backtest(args)
+        if args.command == "regional-forecast":
+            return run_regional_forecast(args)
         if args.command == "audit":
             return run_audit(args)
     except (RuntimeError, ValueError, OSError) as exc:
