@@ -848,3 +848,10 @@ The 329-issue historical evaluation produced:
 
 ### Interpretation
 The bootstrap intervals reinforce the mixed result: M4+ count error is the clearest reduction; M5+ count MAE is only narrowly below zero; M5+/M6+ occurrence-score differences are uncertain; M5+/M6+ timing errors are higher for analogs; and spatial event-coverage gain is not clearly separated from zero. This remains origin-time retrospective research over a revised USGS snapshot, not a calibrated earthquake prediction system.
+
+
+### Final verification — Session 020 / release 0.17.0
+- GitHub Actions test run 52039751804 completed successfully: package 0.17.0 installed, all 73 unit tests passed, and the `backtest-analogs --help` smoke test passed.
+- Walk-forward run 52039510983 completed successfully on the bootstrap-enabled implementation and uploaded artifact 17947472167. It evaluated 329 chronological issue windows and produced all nine paired moving-block bootstrap comparisons.
+- The final CLI cleanup removed a duplicate bootstrap-summary print block without changing calculations. A subsequent walk-forward run 52039663895 also completed successfully with the same numerical results and artifact 17948175641.
+- The final 0.17.0 artifact is `quake-lab-analog-backtest-0.17-final.zip`, containing the 329-window JSON report and the full bootstrap intervals.
