@@ -56,10 +56,11 @@ def _skill(model_score: float | None, baseline_score: float | None) -> float | N
 def _timing_errors(
     rows: list[dict[str, Any]],
     threshold: str,
+    forecast_key: str,
 ) -> dict[str, Any]:
     errors = []
     for row in rows:
-        predicted = row["analog_forecast"]["time_to_first_event_hours"][threshold]["weighted_median"]
+        predicted = row[forecast_key]["time_to_first_event_hours"][threshold]["weighted_median"]
         actual = row["actual_outcome"]["hours_to_first_by_magnitude"][threshold.removesuffix("_plus").lower()]
         if predicted is not None and actual is not None:
             errors.append(abs(float(predicted) - float(actual)))
@@ -287,9 +288,11 @@ def walk_forward_analog_backtest(
             },
         },
         "timing_error": {
-            "M4_plus": _timing_errors(rows, "M4_plus"),
-            "M5_plus": _timing_errors(rows, "M5_plus"),
-            "M6_plus": _timing_errors(rows, "M6_plus"),
+            threshold: {
+                "analog": _timing_errors(rows, threshold, "analog_forecast"),
+                "all_prior_windows": _timing_errors(rows, threshold, "all_prior_windows_baseline"),
+            }
+            for threshold in ("M4_plus", "M5_plus", "M6_plus")
         },
         "location_coverage": {
             "analog_top_5_cells": _spatial_coverage(rows, "analog_forecast"),
