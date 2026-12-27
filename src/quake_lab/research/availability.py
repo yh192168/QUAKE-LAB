@@ -125,7 +125,12 @@ def read_revision_log(path: Path) -> list[dict[str, Any]]:
                 field="first_known_observed_at_utc",
                 line_number=line_number,
             )
-            observation_unknown = bool(item.get("observation_time_unknown", observed_at is None))
+            raw_observation_unknown = item.get("observation_time_unknown", observed_at is None)
+            if not isinstance(raw_observation_unknown, bool):
+                raise ValueError(
+                    f"revision log line {line_number}: observation_time_unknown must be a boolean"
+                )
+            observation_unknown = raw_observation_unknown
             if observation_unknown and observed_at is not None:
                 raise ValueError(
                     f"revision log line {line_number}: timestamp exists but is marked unknown"
@@ -147,7 +152,13 @@ def read_revision_log(path: Path) -> list[dict[str, Any]]:
                     f"revision log line {line_number}: first-known time is after this revision"
                 )
 
-            properties = feature.get("properties") or {}
+            properties = feature.get("properties")
+            if properties is None:
+                properties = {}
+            if not isinstance(properties, dict):
+                raise ValueError(
+                    f"revision log line {line_number}: feature properties must be an object or null"
+                )
             origin_ms = properties.get("time")
             updated_ms = properties.get("updated")
             try:
@@ -300,6 +311,54 @@ def audit_revision_log(
 
     observed_times = [record["_observed_at"] for record in known if record["_observed_at"]]
     version_counts = [len(items) for items in by_event.values()]
+
+    # An event version is uniquely identified by its event ID and canonical
+    # feature hash. Repeated keys indicate an append-only archive violation.
+    version_occurrences = Counter(
+        (record["event_id"], record["feature_sha256"]) for record in records
+    )
+    duplicate_version_keys = {
+        key: count for key, count in version_occurrences.items() if count > 1
+    }
+    duplicate_version_records = sum(
+        count - 1 for count in duplicate_version_keys.values()
+    )
+    duplicate_version_events = {event_id for event_id, _ in duplicate_version_keys}
+
+    # Observation time should not move backwards for successive versions of an
+    # event. A regression is reported rather than silently reordering the log.
+    last_observed_by_event: dict[str, datetime] = {}
+    observation_order_regressions = 0
+    first_known_values_by_event: dict[str, set[datetime]] = {}
+    for record in records:
+        observed_at = record["_observed_at"]
+        if record["_observation_unknown"] or observed_at is None:
+            continue
+        previous = last_observed_by_event.get(record["event_id"])
+        if previous is not None and observed_at < previous:
+            observation_order_regressions += 1
+        last_observed_by_event[record["event_id"]] = observed_at
+        first_known_at = record["_first_known_at"]
+        if first_known_at is not None:
+            first_known_values_by_event.setdefault(record["event_id"], set()).add(
+                first_known_at
+            )
+
+    events_with_conflicting_first_known_times = sum(
+        len(values) > 1 for values in first_known_values_by_event.values()
+    )
+    known_records_missing_request_start = sum(
+        record["_request_started_at"] is None for record in known
+    )
+    known_records_with_request_start = len(known) - known_records_missing_request_start
+    known_records_missing_first_known = sum(
+        record["_first_known_at"] is None for record in known
+    )
+    known_records_with_first_known = len(known) - known_records_missing_first_known
+    negative_update_capture_delays = sum(
+        delay < 0 for delay in update_capture_delay_hours
+    )
+
     latest_as_of = None
     if as_of is not None:
         latest_as_of = build_as_of_catalog(records, as_of=as_of)["metadata"]["quake_lab_as_of"]
@@ -330,6 +389,23 @@ def audit_revision_log(
         "origin_to_first_timestamped_observation_delay_hours": _distribution(origin_delay_hours),
         "usgs_updated_to_project_capture_delay_hours": _distribution(update_capture_delay_hours),
         "request_start_to_poll_completion_seconds": _distribution(poll_duration_seconds),
+        "integrity": {
+            "distinct_event_versions": len(version_occurrences),
+            "duplicate_event_version_groups": len(duplicate_version_keys),
+            "duplicate_event_version_records": duplicate_version_records,
+            "events_with_duplicate_version_records": len(duplicate_version_events),
+            "observation_time_order_regressions": observation_order_regressions,
+            "events_with_conflicting_first_known_timestamps": (
+                events_with_conflicting_first_known_times
+            ),
+        },
+        "provenance_field_coverage": {
+            "known_records_with_request_start_timestamp": known_records_with_request_start,
+            "known_records_missing_request_start_timestamp": known_records_missing_request_start,
+            "known_records_with_first_known_timestamp": known_records_with_first_known,
+            "known_records_missing_first_known_timestamp": known_records_missing_first_known,
+        },
+        "negative_usgs_updated_to_capture_delay_records": negative_update_capture_delays,
         "as_of_snapshot": latest_as_of,
         "limitations": [
             "observed_at_utc is the time QUAKE-LAB completed a poll and received the feature, not the exact time USGS first published it.",
