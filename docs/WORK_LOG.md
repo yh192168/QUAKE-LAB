@@ -803,3 +803,9 @@ Check whether walk-forward analog performance is stable across historical eras a
 
 ### Conclusion
 The analog method improves event-count MAE across the full sample and all decade groups, and its top-five cells cover a larger fraction of observed events. But M5+ occurrence Brier skill is negative in the 2010s and 2020s; M5+/M6+ timing errors are worse; and spatial precision/window hit rate are not better. Performance varies with the number of analogs selected. This is mixed retrospective evidence, not a validated method for predicting individual earthquake time, magnitude, or epicenter.
+
+
+### Verification addendum — Session 019 / release 0.16.0
+- GitHub Actions test run 52039247558 completed successfully: package 0.16.0 installed, all 71 tests passed, and the `backtest-analogs --help` smoke test passed.
+- Backtest run 52039214410 completed successfully using the period/top-k reporting code. It evaluated the same 329 chronological issue windows, emitted all three decade groups and top-10/20/50 sensitivity results, and uploaded artifact 17947536575.
+- The robustness report ZIP is `quake-lab-analog-backtest-0.16.zip`; the workflow report remains available as artifact 17947536575 through 2027-03-27.
