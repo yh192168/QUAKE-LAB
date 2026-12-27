@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798333120000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=1973-01-01T00%3A00%3A00Z&endtime=2026-12-27T00%3A58%3A34.408955Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155&minmagnitude=4.0",
+    "generated": 1798333238000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=1973-01-01T00%3A00%3A00Z&endtime=2026-12-27T01%3A00%3A32.812421Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155&minmagnitude=4.0",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -18,10 +18,10 @@
     },
     "quake_lab_history": {
       "start_time": "1973-01-01T00:00:00Z",
-      "end_time": "2026-12-27T00:58:34.408955Z",
+      "end_time": "2026-12-27T01:00:32.812421Z",
       "region": "japan",
       "min_magnitude": 4.0,
-      "retrieved_at_utc": "2026-12-27T00:59:00.854868Z",
+      "retrieved_at_utc": "2026-12-27T01:00:57.957851Z",
       "record_count": 65038,
       "note": "Historical catalog retrieval time is not the original publication/availability time."
     }
