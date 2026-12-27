@@ -18,7 +18,7 @@ The default inputs are:
 
 The two files are merged by USGS event ID. If an ID occurs in both files, the recent catalog version is preferred. This avoids counting an overlapping event twice and uses the latest recent feature value where available. The JSON report records SHA-256 for both input files and the merge counts.
 
-For overlapping IDs, the report also compares historical-file and rolling-recent feature values: magnitude, magnitude type, depth, epicenter, origin time, and status. Magnitude deltas, depth deltas, and epicenter displacement are summarized. These are **snapshot differences**, not a dated revision timeline: the files may have been retrieved at different times and with different query parameters, so the comparison cannot establish when or why a source value changed.
+For overlapping IDs, the report compares historical-file and rolling-recent feature values: magnitude, magnitude type, depth, epicenter, origin time, and status. It also lists property names with differing values and counts geometry/top-level changes, so an unclassified JSON change is not hidden behind a single aggregate count. Magnitude deltas, depth deltas, and epicenter displacement are summarized. These are **snapshot differences**, not a dated revision timeline: the files may have been retrieved at different times and with different query parameters, so the comparison cannot establish when or why a source value changed.
 
 The scan enforces a minimum magnitude of M4.0. It does not attempt to compare recent M3 events with a historical catalog whose lower-magnitude events were never collected. JMA observations are excluded; their detection thresholds and magnitude scales are not mixed into the USGS analysis.
 
