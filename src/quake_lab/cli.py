@@ -427,6 +427,10 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     print(f"After-window empirical fraction with M5+: {summary['fraction_with_m5_plus']}")
     baseline = result["all_historical_windows_baseline"]
     print(f"All-window baseline fraction with M5+: {baseline['fraction_with_m5_plus']}")
+    delta = result["baseline_comparison"]["top_analogs_minus_all_windows_m5_plus_fraction"]
+    print(f"Top analog minus all-window M5+ difference: {delta}")
+    print(f"Top analog M6+ fraction: {summary['fraction_with_m6_plus']}")
+    print(f"All-window M6+ fraction: {baseline['fraction_with_m6_plus']}")
     for analog in result["top_analogs"][:5]:
         largest = analog["afterward"]["largest_event"]
         largest_text = (
