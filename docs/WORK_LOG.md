@@ -623,3 +623,35 @@ The 0–100 score is a hand-weighted descriptive similarity index, not a probabi
 ### Verification
 - CI and the first historical backfill run are pending.
 - No individual event time/location/magnitude prediction or forecast-skill claim is made.
+
+
+## 2026-12-27 — Session 016: finer spatial and local-time analog signatures
+
+### Objective
+Improve the descriptive comparison of current and historical activity patterns while keeping the output explicitly retrospective and non-predictive for individual earthquakes.
+
+### Files changed
+- `src/quake_lab/research/sequence_analogs.py` — added a 1-degree epicenter-cell distribution component and a 24-bin Japan Standard Time (UTC+9) hour-of-day component. The final weights are: event count 15%, day-by-day timing 15%, JST hour profile 5%, centroid distance 15%, 1-degree spatial cells 15%, spatial spread 10%, magnitude bins 15%, depth bins 5%, and magnitude-type distribution 5%.
+- `src/quake_lab/cli.py` — prints the current observed centroid, the median historical delay to the first M4+ follow-up event, and each top analog's JST-hour similarity, pre-window centroid, first observed follow-up time, and largest follow-up event.
+- `tests/test_sequence_analogs.py` — checks the JST UTC+9 hour conversion, the hour-profile score, and total similarity weights.
+- `docs/SEQUENCE_ANALOGS.md`, `README.md`, `CHANGELOG.md`, `pyproject.toml` — document and version the expanded analysis as 0.12.0.
+
+### First spatial-grid experiment (before adding the hourly component)
+- Historical snapshot: 65,038 USGS Japan-rectangle M4.0+ events from the query interval beginning 1973-01-01; retrieved in four pages.
+- Current recent window: 10 USGS M4+ events; reported epicenter centroid 31.775°N, 135.562°E.
+- Candidate set: 1,407 non-overlapping 7-day pre-windows, each with a separate 7-day historical outcome window; 20 highest-similarity windows selected.
+- Among the top 20 analog windows, 17/20 (85.0%) had at least one M5+ event in the following week. The all-window baseline was 1,265/1,407 (89.91%). The top-analog difference was -4.91 percentage points, not an increase.
+- M6+ occurred in 4/20 top analog outcomes (20.0%) versus 286/1,407 (20.33%) across all candidate windows. No elevation was observed.
+- Wilson 95% intervals: top-20 M5+ fraction 64.0–94.8%; all-window M5+ fraction 88.2–91.4%. These intervals are descriptive only; the top-20 sample is selected by similarity and is not a calibrated forecast cohort.
+- Example analogs included windows beginning 1976-06-14 (similarity 75.5/100; later largest event M5.5 at 29.913°N, 138.582°E on 1976-06-25), 1987-01-26 (73.4/100; later M6.8 at 36.988°N, 141.689°E on 1987-02-06), and 1999-05-03 (72.6/100; later M6.2 at 43.032°N, 143.835°E on 1999-05-12). These are historical follow-up observations, not estimates for the present period.
+
+### Interpretation
+- The first similarity experiment did not show that the current pattern is followed by more M5+ or M6+ events than ordinary historical windows.
+- Matching centroids describe where the earlier sequence's earthquakes were observed; the subsequent larger earthquakes in the examples occurred at different coordinates. The analog method therefore does not establish a reliable future epicenter or event time.
+- The new 24-bin JST feature is a descriptive signature only. It is low-weight because the current seven-day sample has only 10 M4+ events and hourly distributions are sparse.
+- The 1973-onward source is not literally every earthquake ever recorded: it is USGS-only, within a broad Japan rectangle, and filtered at reported M4.0+. JMA and smaller events are excluded pending separate source reconciliation and magnitude-scale handling.
+
+### Verification status
+- The 0.11.0 implementation passed 68 unit tests and collection workflow run 52035359788 generated the spatial-grid analog report successfully.
+- The 0.12.0 hourly-component test and collection runs are pending at the time of this entry; their exact results must be recorded after Actions completes.
+- No exact future location, time, or magnitude prediction is claimed.
