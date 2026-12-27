@@ -67,3 +67,9 @@ Use --help to see all options. The audit command reads the normalized CSV and re
 ## Status
 
 Early development. The current release collects USGS event records, archives JMA XML bulletins, extracts selected JMA event observations, audits normalized catalog quality, and includes leakage-aware statistical baseline comparisons. Forecast skill has not yet been demonstrated; continuous historical snapshots must accumulate before meaningful evaluation.
+
+## Experimental regional and magnitude forecast
+
+Run `quake-lab regional-forecast` to produce `reports/regional_forecast.json`. The report estimates aggregate counts over a configurable horizon, stratified by four coarse Japan-area boxes and USGS magnitude bins (M4.0–4.9, M5.0–5.9, M6.0+). It also provides a stationary expected count for each day in the horizon. The default lookback and horizon are both seven days.
+
+This experimental mode deliberately uses USGS rows only: JMA rows are excluded to avoid unreviewed cross-agency double counting and mixing magnitude scales. Sparse region/magnitude bins are strongly prior-sensitive. The boxes are not epicenter predictions, daily buckets are not event-time predictions, and the report is not validated for safety decisions.
