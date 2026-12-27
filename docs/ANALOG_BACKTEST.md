@@ -1,0 +1,55 @@
+# Chronological analog backtest
+
+## Goal
+
+Evaluate whether matching a current seven-day Japan-area USGS M4+ activity window to historical analogs adds measurable information about the following seven days, compared with a simple baseline built from all eligible prior windows.
+
+This is an origin-time-only retrospective walk-forward evaluation. It is not a strict reconstruction of what the catalog contained at the original issue time because historical first-publication timestamps and full revision histories are unavailable for the backfilled decades.
+
+## Run
+
+```sh
+quake-lab backtest-analogs --start-date 2000-01-01 --step-days 30 --outcome-days 7 --top-k 20
+```
+
+The default report is `reports/analog_backtest.json`. The default issue spacing is 30 days so the seven-day target windows do not overlap. An explicit end date can be passed with `--end-date YYYY-MM-DD`; by default, the command evaluates all fully elapsed windows available in the historical snapshot.
+
+## Chronological information boundary
+
+For each issue time (t):
+
+1. The current feature window is ([t-L,t)), where (L) is the configured lookback (default 7 days).
+2. A historical candidate consists of a pre-window of length (L) plus a follow-up/outcome window of length (H) (default 7 days).
+3. A historical candidate is eligible only when its follow-up window ends no later than the start of the current feature window, (t-L).
+4. Similarity scoring uses only the historical pre-window and current feature window. The candidate's later follow-up is used only to form the analog evidence distribution.
+5. The actual held-out outcome is ([t,t+H)). It is accessed only after the analog and all-prior baselines have been constructed.
+6. The next issue time is advanced by `step_days`, which must be at least (H) to avoid overlapping evaluation targets.
+
+This ensures that future origin-time events are not used to select analogs for a given issue. The eligible analog history grows chronologically as each evaluation issue advances.
+
+## Compared estimates
+
+The analog estimate uses the top-(k) prior windows ranked by the same fixed feature similarity and softmax weights as `sequence-analogs`. The reference estimate gives every eligible prior window equal weight. Both are recomputed separately at each issue using only candidate windows that passed the chronological cutoff.
+
+## Evaluation metrics
+
+| Target | Metric | Interpretation |
+|---|---|---|
+| At least one M5+ / M6+ | Brier score | Lower is better for binary event-frequency estimates |
+| M4+ / M5+ / M6+ counts | Mean absolute error | Average absolute error in event count per seven-day target |
+| First event delay by magnitude threshold | Conditional timing MAE | Absolute hour error, evaluated only when the actual event and a historical timing estimate both exist |
+| Observed M4+ locations | Top-five 1-degree cell coverage | Fraction of held-out M4+ events that fall in the five most represented historical cells |
+
+Brier skill is computed relative to the all-prior-window baseline as (1 - BS_{analog}/BS_{baseline}). Positive values mean the analog estimate scored better on the evaluated sample; negative values mean worse. A zero baseline Brier score makes skill undefined.
+
+Top-five cell coverage is a coarse retrospective overlap measure, not geographic precision. It does not imply a predicted epicenter. Timing errors are conditional and must be interpreted together with the number of evaluated windows.
+
+## Data limitations
+
+- The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
+- The backfilled catalog is a current retrospective snapshot. It may contain magnitude, location, or other revisions published after a historical issue time. The original first-publication availability time for every old event is not known.
+- Earthquake detection thresholds, network coverage, magnitude types, and catalog completeness change substantially over decades.
+- The hand-selected similarity weights and softmax temperature are fixed for this experiment. They are not tuned on the held-out evaluation outcomes.
+- Results describe this particular retrospective sample and must not be treated as an operational probability, warning, or safety decision.
+
+A positive score on this one snapshot would be preliminary evidence only. Stronger validation requires genuinely archived catalog versions with first-seen timestamps, frozen model parameters, additional time periods, and independent source comparisons.
