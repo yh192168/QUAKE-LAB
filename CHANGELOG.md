@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.19.5] - 2026-12-27
+- Audit field-level differences between overlapping historical and rolling-recent USGS catalog features.
+- Summarize magnitude, magnitude type, depth, epicenter, origin-time, and status differences without inferring a dated revision timeline.
+
 ## [0.19.4] - 2026-12-27
 - Add recent/baseline magnitude-band counts, proportions, and total-variation distance to expose distribution shifts near the M4+ catalog floor.
 - Add CLI output and synthetic tests; make no completeness correction or magnitude-scale conversion.

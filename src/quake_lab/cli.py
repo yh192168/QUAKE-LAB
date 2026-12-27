@@ -749,6 +749,27 @@ def run_activity_scan(args: argparse.Namespace) -> int:
         f"Recent / baseline events (M{args.min_magnitude:.1f}+): "
         f"{quality['recent_event_count']} / {quality['baseline_event_count']}"
     )
+    snapshot_audit = merge_stats["snapshot_difference_audit"]
+    magnitude_audit = snapshot_audit["magnitude"]
+    print(
+        "Historical/recent snapshot differences: "
+        f"{snapshot_audit['events_with_any_feature_difference']} / "
+        f"{snapshot_audit['overlapping_event_ids_compared']} overlapping IDs"
+    )
+    print(
+        "  Magnitude values changed: "
+        f"{magnitude_audit['changed_event_count']} "
+        f"(>=0.1: {magnitude_audit['changed_by_at_least_0_1']}, "
+        f">=0.5: {magnitude_audit['changed_by_at_least_0_5']}, "
+        f">=1.0: {magnitude_audit['changed_by_at_least_1_0']})"
+    )
+    print(
+        "  Magnitude type / depth / epicenter / status changes: "
+        f"{snapshot_audit['magnitude_type_changed_event_count']} / "
+        f"{snapshot_audit['depth']['changed_event_count']} / "
+        f"{snapshot_audit['epicenter']['changed_event_count']} / "
+        f"{snapshot_audit['status_changed_event_count']}"
+    )
     print(
         f"Strata tested: {quality['strata_tested']}; "
         f"skipped for sparse baseline: {quality['strata_skipped_for_low_baseline_count']}"
@@ -806,6 +827,9 @@ def run_activity_scan(args: argparse.Namespace) -> int:
     print(
         "The moving-block 95% interval is a separate uncertainty diagnostic; it "
         "does not replace the exact test or FDR-adjusted q-value."
+    )
+    print(
+        "Snapshot differences are comparisons between two input files, not a dated revision history."
     )
     print(
         "Retrospective statistical screening only. Seismic clustering and catalog "

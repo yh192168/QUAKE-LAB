@@ -45,16 +45,217 @@ def load_geojson_feature_collection(path: Path) -> dict[str, Any]:
     return payload
 
 
+def _haversine_km(
+    latitude_a: float,
+    longitude_a: float,
+    latitude_b: float,
+    longitude_b: float,
+) -> float:
+    """Calculate great-circle distance between two coordinates in kilometres."""
+    earth_radius_km = 6371.0088
+    lat_a = math.radians(latitude_a)
+    lat_b = math.radians(latitude_b)
+    delta_lat = math.radians(latitude_b - latitude_a)
+    delta_lon = math.radians(longitude_b - longitude_a)
+    hav = (
+        math.sin(delta_lat / 2.0) ** 2
+        + math.cos(lat_a) * math.cos(lat_b) * math.sin(delta_lon / 2.0) ** 2
+    )
+    return 2.0 * earth_radius_km * math.asin(math.sqrt(min(1.0, hav)))
+
+
+def _numeric_summary(values: list[float]) -> dict[str, float | int | None]:
+    if not values:
+        return {"count": 0, "mean": None, "median": None, "maximum": None}
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    median = (
+        ordered[middle]
+        if len(ordered) % 2
+        else (ordered[middle - 1] + ordered[middle]) / 2.0
+    )
+    return {
+        "count": len(ordered),
+        "mean": sum(ordered) / len(ordered),
+        "median": median,
+        "maximum": ordered[-1],
+    }
+
+
+def audit_overlapping_snapshot_features(
+    historical_features: dict[str, dict[str, Any]],
+    recent_features: dict[str, dict[str, Any]],
+) -> dict[str, Any]:
+    """Describe field differences between overlapping catalog snapshots.
+
+    These are snapshot disagreements only. Without source-side publication
+    timestamps, they cannot be labelled or dated as confirmed revisions.
+    """
+    overlap = sorted(historical_features.keys() & recent_features.keys())
+    magnitude_deltas: list[float] = []
+    depth_deltas: list[float] = []
+    epicenter_shifts_km: list[float] = []
+    magnitude_changed = 0
+    magnitude_ge_0_1 = 0
+    magnitude_ge_0_5 = 0
+    magnitude_ge_1_0 = 0
+    magnitude_type_changed = 0
+    depth_changed = 0
+    epicenter_changed = 0
+    status_changed = 0
+    origin_time_changed = 0
+    any_feature_changed = 0
+    uncomparable_magnitude = 0
+    uncomparable_depth = 0
+    uncomparable_epicenter = 0
+    magnitude_band_changed = 0
+
+    for event_id in overlap:
+        historical = historical_features[event_id]
+        recent = recent_features[event_id]
+        if historical != recent:
+            any_feature_changed += 1
+
+        historical_properties = historical.get("properties")
+        recent_properties = recent.get("properties")
+        historical_properties = historical_properties if isinstance(historical_properties, dict) else {}
+        recent_properties = recent_properties if isinstance(recent_properties, dict) else {}
+
+        historical_magnitude = _finite_number(historical_properties.get("mag"))
+        recent_magnitude = _finite_number(recent_properties.get("mag"))
+        if historical_magnitude is None or recent_magnitude is None:
+            uncomparable_magnitude += 1
+        else:
+            delta = recent_magnitude - historical_magnitude
+            magnitude_deltas.append(delta)
+            if abs(delta) > 1e-9:
+                magnitude_changed += 1
+                if _magnitude_band(historical_magnitude) != _magnitude_band(recent_magnitude):
+                    magnitude_band_changed += 1
+            magnitude_ge_0_1 += abs(delta) >= 0.1
+            magnitude_ge_0_5 += abs(delta) >= 0.5
+            magnitude_ge_1_0 += abs(delta) >= 1.0
+
+        historical_mag_type = str(historical_properties.get("magType") or "").strip().lower()
+        recent_mag_type = str(recent_properties.get("magType") or "").strip().lower()
+        if historical_mag_type != recent_mag_type:
+            magnitude_type_changed += 1
+
+        historical_status = str(historical_properties.get("status") or "").strip().lower()
+        recent_status = str(recent_properties.get("status") or "").strip().lower()
+        if historical_status != recent_status:
+            status_changed += 1
+
+        historical_time = _finite_number(historical_properties.get("time"))
+        recent_time = _finite_number(recent_properties.get("time"))
+        if (
+            historical_time is not None
+            and recent_time is not None
+            and abs(recent_time - historical_time) > 1e-6
+        ):
+            origin_time_changed += 1
+
+        historical_geometry = historical.get("geometry")
+        recent_geometry = recent.get("geometry")
+        historical_coordinates = (
+            historical_geometry.get("coordinates")
+            if isinstance(historical_geometry, dict)
+            else None
+        )
+        recent_coordinates = (
+            recent_geometry.get("coordinates")
+            if isinstance(recent_geometry, dict)
+            else None
+        )
+
+        if (
+            not isinstance(historical_coordinates, list)
+            or not isinstance(recent_coordinates, list)
+            or len(historical_coordinates) < 2
+            or len(recent_coordinates) < 2
+        ):
+            uncomparable_epicenter += 1
+        else:
+            hist_lon = _finite_number(historical_coordinates[0])
+            hist_lat = _finite_number(historical_coordinates[1])
+            recent_lon = _finite_number(recent_coordinates[0])
+            recent_lat = _finite_number(recent_coordinates[1])
+            if None in (hist_lon, hist_lat, recent_lon, recent_lat):
+                uncomparable_epicenter += 1
+            else:
+                shift = _haversine_km(hist_lat, hist_lon, recent_lat, recent_lon)
+                epicenter_shifts_km.append(shift)
+                epicenter_changed += shift > 0.001
+
+        hist_depth = (
+            _finite_number(historical_coordinates[2])
+            if isinstance(historical_coordinates, list) and len(historical_coordinates) >= 3
+            else None
+        )
+        recent_depth = (
+            _finite_number(recent_coordinates[2])
+            if isinstance(recent_coordinates, list) and len(recent_coordinates) >= 3
+            else None
+        )
+        if hist_depth is None or recent_depth is None:
+            uncomparable_depth += 1
+        else:
+            depth_delta = recent_depth - hist_depth
+            depth_deltas.append(depth_delta)
+            depth_changed += abs(depth_delta) > 0.001
+
+    return {
+        "comparison_basis": "historical-file feature versus rolling-recent-response feature for the same USGS event ID",
+        "not_a_revision_timeline": True,
+        "overlapping_event_ids_compared": len(overlap),
+        "events_with_any_feature_difference": any_feature_changed,
+        "magnitude": {
+            "comparable_event_count": len(magnitude_deltas),
+            "changed_event_count": magnitude_changed,
+            "changed_by_at_least_0_1": magnitude_ge_0_1,
+            "changed_by_at_least_0_5": magnitude_ge_0_5,
+            "changed_by_at_least_1_0": magnitude_ge_1_0,
+            "crossed_magnitude_band_boundary": magnitude_band_changed,
+            "uncomparable_event_count": uncomparable_magnitude,
+            "signed_delta_recent_minus_historical": _numeric_summary(magnitude_deltas),
+            "absolute_delta": _numeric_summary([abs(value) for value in magnitude_deltas]),
+        },
+        "magnitude_type_changed_event_count": magnitude_type_changed,
+        "depth": {
+            "changed_event_count": depth_changed,
+            "uncomparable_event_count": uncomparable_depth,
+            "signed_delta_recent_minus_historical_km": _numeric_summary(depth_deltas),
+            "absolute_delta_km": _numeric_summary([abs(value) for value in depth_deltas]),
+        },
+        "epicenter": {
+            "changed_event_count": epicenter_changed,
+            "uncomparable_event_count": uncomparable_epicenter,
+            "shift_distance_km": _numeric_summary(epicenter_shifts_km),
+        },
+        "status_changed_event_count": status_changed,
+        "origin_time_changed_event_count": origin_time_changed,
+        "limitations": [
+            "The two files may have been retrieved at different times and with different query parameters; a difference is not proof of a source revision after the historical file was retrieved.",
+            "No exact source publication or feature-version publication time is inferred from these comparisons.",
+            "Small numerical changes may reflect source precision or representation changes rather than a materially different event solution.",
+        ],
+    }
+
+
 def merge_usgs_catalogs(
     historical: dict[str, Any],
     recent: dict[str, Any],
-) -> tuple[list[dict[str, Any]], dict[str, int]]:
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Merge historical and recent USGS catalogs; recent versions take precedence."""
     sources = (
         ("historical", historical.get("features", [])),
         ("recent", recent.get("features", [])),
     )
     by_id: dict[str, dict[str, Any]] = {}
+    source_by_id: dict[str, dict[str, dict[str, Any]]] = {
+        "historical": {},
+        "recent": {},
+    }
     seen_history: set[str] = set()
     seen_recent: set[str] = set()
     duplicate_ids = 0
@@ -75,10 +276,15 @@ def merge_usgs_catalogs(
             if event_id in seen:
                 duplicate_ids += 1
             seen.add(event_id)
+            source_by_id[source_name][event_id] = feature
             if source_name == "recent" and event_id in seen_history:
                 recent_overrides.add(event_id)
             by_id[event_id] = feature
 
+    snapshot_difference_audit = audit_overlapping_snapshot_features(
+        source_by_id["historical"],
+        source_by_id["recent"],
+    )
     merged = [by_id[event_id] for event_id in sorted(by_id)]
     return merged, {
         "historical_feature_count": len(sources[0][1]),
@@ -90,6 +296,7 @@ def merge_usgs_catalogs(
         "duplicate_ids_within_source": duplicate_ids,
         "features_missing_event_id": missing_ids,
         "merged_unique_event_count": len(merged),
+        "snapshot_difference_audit": snapshot_difference_audit,
     }
 
 
