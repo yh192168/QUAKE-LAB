@@ -439,7 +439,23 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     expected = analog_view["expected_counts_per_outcome_window"]
     print(f"Analog expected counts: M4+={expected['M4_plus']}, M5+={expected['M5_plus']}, M6+={expected['M6_plus']}")
     first = analog_view["time_to_first_event_hours"]
-    print(f"Analog weighted median hours to first M4+: {first['M4_plus']['weighted_median']}")
+    print("Historical analog weighted delay to first event (hours):")
+    for threshold in ("M4_plus", "M5_plus", "M6_plus"):
+        timing = first[threshold]
+        print(
+            f"  {threshold}: median={timing['weighted_median']}, "
+            f"p10-p90={timing['weighted_p10_p90']}, "
+            f"windows_with_event={timing['windows_with_event']}"
+        )
+    print("Historical analog expected M4+ counts by follow-up day:")
+    print("  " + ", ".join(
+        f"day {index + 1}: {value}"
+        for index, value in enumerate(analog_view["expected_count_by_day_after_window"])
+    ))
+    hour_profile = analog_view["expected_count_by_jst_hour"]
+    top_hours = sorted(enumerate(hour_profile), key=lambda item: (-item[1], item[0]))[:3]
+    print("Most represented follow-up hours (JST; historical only):")
+    print("  " + ", ".join(f"{hour:02d}:00={value}" for hour, value in top_hours))
     print("Most common historical follow-up 1-degree cells:")
     for cell in analog_view["most_common_followup_1deg_cells"][:5]:
         print(
