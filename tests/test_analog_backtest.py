@@ -64,6 +64,17 @@ class AnalogBacktestTests(unittest.TestCase):
         self.assertEqual(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m5_plus"], 0.5)
         self.assertEqual(row["analog_forecast"]["time_to_first_event_hours"]["M5_plus"]["weighted_median"], 36.0)
         self.assertEqual(result["summary"]["timing_error"]["M5_plus"]["analog"]["mean_absolute_error_hours"], 24.0)
+        self.assertEqual(result["period_splits"]["2020-2026"]["evaluation_window_count"], 1)
+        self.assertIn("2", result["top_k_sensitivity"])
+        self.assertEqual(result["top_k_sensitivity"]["2"]["evaluation_window_count"], 1)
+        self.assertEqual(
+            result["top_k_sensitivity"]["2"]["binary_event_scores"]["M5_plus"]["analog_brier_score"],
+            result["summary"]["binary_event_scores"]["M5_plus"]["analog_brier_score"],
+        )
+        self.assertEqual(
+            result["summary"]["location_coverage"]["analog_top_5_cells"]["predicted_cells_containing_at_least_one_event"],
+            1,
+        )
         for analog in row["selected_analogs"]:
             self.assertLessEqual(
                 datetime.fromisoformat(analog["outcome_end_utc"].replace("Z", "+00:00")),
