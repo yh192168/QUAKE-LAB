@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from quake_lab.research.analog_backtest import walk_forward_analog_backtest
+from quake_lab.research.analog_backtest import _block_bootstrap_mean_difference, walk_forward_analog_backtest
 
 
 def feature(event_id: str, when: str, magnitude: float, *, lat: float = 35.0, lon: float = 140.0) -> dict:
@@ -57,6 +57,9 @@ class AnalogBacktestTests(unittest.TestCase):
             )
 
         self.assertEqual(result["summary"]["evaluation_window_count"], 1)
+        self.assertIn("M5_plus_brier", result["summary"]["block_bootstrap_uncertainty"])
+        self.assertEqual(result["summary"]["block_bootstrap_uncertainty"]["M5_plus_brier"]["block_length"], 1)
+        self.assertIn("block_bootstrap_uncertainty", result["period_splits"]["2020-2026"])
         row = result["evaluation_rows"][0]
         self.assertEqual(row["eligible_prior_windows"], 2)
         self.assertEqual(row["actual_outcome"]["count_m5_plus"], 1)
@@ -80,6 +83,38 @@ class AnalogBacktestTests(unittest.TestCase):
                 datetime.fromisoformat(analog["outcome_end_utc"].replace("Z", "+00:00")),
                 datetime.fromisoformat(row["latest_eligible_prior_outcome_end_utc"].replace("Z", "+00:00")),
             )
+
+    def test_moving_block_bootstrap_is_deterministic_and_paired(self) -> None:
+        differences = [1.0] * 6 + [-1.0] * 6
+        first = _block_bootstrap_mean_difference(
+            differences,
+            block_length=3,
+            replicates=200,
+            seed=1234,
+        )
+        second = _block_bootstrap_mean_difference(
+            differences,
+            block_length=3,
+            replicates=200,
+            seed=1234,
+        )
+        self.assertEqual(first, second)
+        self.assertEqual(first["mean_difference"], 0.0)
+        self.assertEqual(first["block_length"], 3)
+        self.assertEqual(first["bootstrap_replicates"], 200)
+        self.assertLessEqual(first["ci_95"][0], first["ci_95"][1])
+
+    def test_moving_block_bootstrap_handles_missing_paired_values(self) -> None:
+        result = _block_bootstrap_mean_difference(
+            [1.0, None, -1.0, None],
+            block_length=2,
+            replicates=200,
+            seed=9,
+        )
+        self.assertEqual(result["windows"], 4)
+        self.assertEqual(result["windows_with_paired_value"], 2)
+        self.assertEqual(result["mean_difference"], 0.0)
+        self.assertEqual(result["bootstrap_replicates"], 200)
 
     def test_rejects_overlapping_test_windows_and_missing_history_end(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
