@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.12.0] - 2026-12-27
+- Add 24-bin Japan Standard Time hour-of-day signature to retrospective sequence analog scoring.
+- Report the median delay to the first follow-up event and each analog's first observed follow-up time.
+
 ## [0.11.0] - 2026-12-27
 - Improve historical analog similarity with a 1-degree epicenter grid distribution.
 - Include current and matched-window epicenter centroids and observed event coordinates.
