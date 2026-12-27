@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798336507000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-27T01%3A55%3A06.964966Z&endtime=2026-12-27T01%3A55%3A06.964966Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798361509000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-27T08%3A51%3A49.223552Z&endtime=2026-12-27T08%3A51%3A49.223552Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -12,7 +12,7 @@
       "pages_fetched": 1,
       "page_size": 20000,
       "reported_total": null,
-      "unique_event_ids": 64,
+      "unique_event_ids": 63,
       "events_without_id": 0,
       "completed_with_short_page": true
     }
@@ -2577,6 +2577,46 @@
         ]
       },
       "id": "us7000u8le"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.6,
+        "place": "250 km E of Kuril’sk, Russia",
+        "time": 1798324290477,
+        "updated": 1798343117040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u8qf",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u8qf&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 326,
+        "net": "us",
+        "code": "7000u8qf",
+        "ids": ",us7000u8qf,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 41,
+        "dmin": 6.054,
+        "rms": 0.59,
+        "gap": 154,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.6 - 250 km E of Kuril’sk, Russia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          151.0622,
+          45.1512,
+          10
+        ]
+      },
+      "id": "us7000u8qf"
     }
   ]
 }
