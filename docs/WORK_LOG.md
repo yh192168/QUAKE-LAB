@@ -1029,3 +1029,18 @@ Add an uncertainty interval for the difference between recent and baseline daily
 - Default: 500 replicates, 7-day blocks, deterministic seed 192.
 - The interval is an additional descriptive uncertainty result and does not replace raw p-values, Benjamini–Yekutieli q-values, or their decisions.
 - Block bootstrap only partially captures short-range dependence; it does not correct catalog incompleteness, nonstationarity, long sequences, or model misspecification.
+
+### Verification addendum — moving-block bootstrap release 0.19.3
+
+- PR #5 was merged into `main` as `a1de42f51b07a5bcbdd9052bbff9eb235721845b`.
+- PR CI run #293 (52047637343) passed all unit tests and CLI help smoke tests. Main CI run #294 (52047754911), collection run #86 (52047754927), and analog backtest run #31 (52047755063) all completed successfully.
+- Main collection run #86 uploaded `quake-lab-activity-rate-scan` artifact ID 17951540999. The artifact was inspected from the actual ZIP output.
+- The analysis cutoff and time windows are unchanged from the 0.19.1/0.19.2 run: cutoff 2026-12-27T01:55:07Z, recent 30 days, preceding baseline 365 days.
+- Bootstrap configuration: 500 replicates, 7-day moving blocks, seed 192; effective block lengths are seven days in both windows. The report includes a deterministic SHA-256-derived seed per stratum.
+- The four Benjamini–Yekutieli-significant decreases had these 95% moving-block intervals for recent-minus-baseline rate difference per day:
+  - Japan rectangle, all depths, M4+: [-3.4551, -2.0484].
+  - Japan rectangle, shallow 0–70 km, M4+: [-2.9741, -1.6395].
+  - Cell 40–42°N, 142–144°E, all depths, M4+: [-0.8260, -0.2517].
+  - Same cell, shallow 0–70 km, M4+: [-0.8546, -0.2245].
+- Each interval is below zero for these four selected strata. This is supplementary uncertainty evidence on the same retrospective catalog comparison, not an independent validation period. The overlapping regional/cell/depth strata are correlated, and the bootstrap does not repair catalog incompleteness, later source revisions, or long-duration dependence.
+- The exact-test/BY summary remains four decreases and zero increases. The bootstrap interval does not modify p-values, q-values, or significance decisions.
