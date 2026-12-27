@@ -137,6 +137,8 @@ class AvailabilityAuditTests(unittest.TestCase):
         b2 = make_feature("event-b", "2026-01-10T10:00:00Z", 4.4)
         c1 = make_feature("event-c", "2026-01-10T10:00:00Z", 4.5)
         c2 = make_feature("event-c", "2026-01-10T10:00:00Z", 4.6)
+        d1 = make_feature("event-d", "2026-01-10T10:00:00Z", 4.7)
+        d2 = make_feature("event-d", "2026-01-10T10:00:00Z", 4.8)
 
         rows = [
             revision("event-a", a1, "2026-01-10T12:00:00Z", request_started="2026-01-10T11:59:00Z"),
@@ -146,6 +148,8 @@ class AvailabilityAuditTests(unittest.TestCase):
             revision("event-b", b2, "2026-01-10T12:20:00Z", request_started="2026-01-10T12:19:00Z"),
             revision("event-c", c1, "2026-01-10T12:10:00Z", request_started="2026-01-10T12:09:00Z"),
             revision("event-c", c2, "2026-01-10T12:15:00Z", request_started="2026-01-10T12:14:00Z"),
+            revision("event-d", d1, "2026-01-10T12:40:00Z", request_started="2026-01-10T12:39:00Z"),
+            revision("event-d", d2, "2026-01-10T12:50:00Z", request_started="2026-01-10T12:49:00Z"),
         ]
         # first_known is an event-level property and should stay stable across versions.
         rows[1]["first_known_observed_at_utc"] = "2026-01-10T12:00:00Z"
@@ -154,6 +158,10 @@ class AvailabilityAuditTests(unittest.TestCase):
         rows[4]["first_known_observed_at_utc"] = "2026-01-10T12:20:00Z"
         rows[5]["first_known_observed_at_utc"] = "2026-01-10T12:00:00Z"
         rows[6]["first_known_observed_at_utc"] = "2026-01-10T12:05:00Z"
+        # Event D has a consistent but inaccurate first-known value: the first
+        # observed version predates the first record that carries that field.
+        rows[7]["first_known_observed_at_utc"] = None
+        rows[8]["first_known_observed_at_utc"] = "2026-01-10T12:50:00Z"
 
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "revisions.jsonl"
@@ -172,6 +180,12 @@ class AvailabilityAuditTests(unittest.TestCase):
         self.assertEqual(result["integrity"]["events_with_duplicate_version_records"], 1)
         self.assertEqual(result["integrity"]["observation_time_order_regressions"], 1)
         self.assertEqual(result["integrity"]["events_with_conflicting_first_known_timestamps"], 1)
+        self.assertEqual(result["integrity"]["events_with_first_known_not_matching_earliest_observation"], 1)
+        self.assertEqual(result["integrity"]["status"], "issues_detected")
+        self.assertIn(
+            "first_known_timestamp_not_equal_to_earliest_observation",
+            result["integrity"]["issue_categories"],
+        )
         self.assertEqual(result["provenance_field_coverage"]["known_records_with_request_start_timestamp"], 7)
         self.assertEqual(result["provenance_field_coverage"]["known_records_missing_first_known_timestamp"], 0)
 
