@@ -936,7 +936,7 @@ Make the timestamped USGS revision archive auditable for append-only integrity a
 ### Verification addendum — Session 022
 - GitHub Actions test run 52045426008 completed successfully: package installation, all unit tests, and CLI help smoke tests passed on the implementation commit.
 - After the work-log update, test run 52045456565 also completed successfully on the latest branch head.
-- The pull request remains open as a draft for review; no changes have been merged into `main`.
+- Pull request #1 was marked ready after CI succeeded and squash-merged into `main` as commit `5845cf6331bf647123c20271e8b193fdf0dbe6db`.
 
 ### Session 022 extension — first-known semantic validation
 - Added a consistency check that compares every recorded first-known timestamp with the earliest timestamped observation for that event. This catches a consistently wrong value as well as conflicts between revisions.
@@ -946,3 +946,26 @@ Make the timestamped USGS revision archive auditable for append-only integrity a
 ### Session 022 extension — CLI audit summary
 - `revision-audit` now prints the integrity status, detected issue categories, duplicate/order/first-known mismatch counts, and request-start/first-known timestamp coverage to the terminal as well as saving them in JSON.
 - Integrity anomalies remain visible diagnostics and do not change the command's exit status or modify the append-only log.
+
+## 2026-12-27 — Session 023: retrospective activity-rate scan
+
+### Objective
+Add a reproducible, non-operational statistical screen for differences between recent and baseline USGS Japan-area M4+ event rates, stratified by region, depth, and magnitude.
+
+### Implementation
+- `src/quake_lab/research/activity_scan.py` — merges historical and recent USGS features by event ID, preferring recent versions; filters to the common M4+ magnitude floor; constructs exact non-overlapping recent/baseline windows; stratifies by the Japan rectangle, 2-degree cells, all-depth totals and three depth bands; tests equal Poisson rates with an exact conditional two-sided binomial test; applies Benjamini–Yekutieli adjustment across all tested strata.
+- `src/quake_lab/cli.py` — adds `quake-lab activity-scan` with reproducible cutoff selection, input hashes, merge counts, output report, and terminal summary.
+- `tests/test_activity_scan.py` — covers exact p-values, multiple-testing adjustment, source-version precedence, half-open windows, spatial/depth/magnitude strata, sparse-baseline skipping, validation, and CLI output generation.
+- `docs/ACTIVITY_RATE_SCAN.md`, `docs/RESEARCH_PLAN.md`, `docs/DATA_SOURCES.md`, `README.md` — document the research method and limitations.
+- `.github/workflows/tests.yml`, `.github/workflows/collect.yml` — add CLI smoke coverage and scheduled report artifact generation.
+- `CHANGELOG.md`, `pyproject.toml` — prepare version 0.19.0.
+
+### Method and safeguards
+- Historical catalog floor is M4.0, so the scan rejects lower thresholds rather than comparing an incomplete historical lower-magnitude catalog with recent lower-magnitude events.
+- The recent cutoff defaults to the source response `metadata.generated` time, not command runtime, and both input-file SHA-256 hashes are retained.
+- The exact conditional binomial test conditions on the combined count, with the recent-window exposure fraction handling unequal durations.
+- Benjamini–Yekutieli q-values are used across tested strata. A minimum baseline count prevents sparse strata from receiving unstable tests.
+- This is a current-vintage retrospective catalog screen, not a strict as-of replay. Earthquake clustering/aftershocks, catalog completeness changes, and source revisions can invalidate the simple Poisson assumptions. It is not a warning or an impending-event predictor.
+
+### Verification status
+- Synthetic statistical and CLI integration tests have been added. GitHub Actions verification is pending on this branch; record the exact run and result after completion.
