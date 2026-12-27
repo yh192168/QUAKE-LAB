@@ -1,0 +1,67 @@
+name: Backfill historical earthquake catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/quake_lab/collectors/usgs.py"
+      - "src/quake_lab/cli.py"
+      - ".github/workflows/history-backfill.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: quake-lab-history-backfill
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install package
+        run: python -m pip install .
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Download historical Japan M4+ USGS catalog
+        run: quake-lab collect-history --start-time 1973-01-01T00:00:00Z --min-magnitude 4.0
+
+      - name: Compare recent activity with historical analogs
+        run: quake-lab sequence-analogs --lookback-days 7 --outcome-days 7 --top-k 20
+
+      - name: Persist historical source snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data/raw/usgs_historical_japan_m4.geojson
+          if git diff --cached --quiet; then
+            echo "Historical catalog snapshot is unchanged."
+          else
+            git commit -m "data: backfill historical Japan earthquake catalog"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - name: Upload historical catalog and analog report
+        uses: actions/upload-artifact@v4
+        with:
+          name: quake-lab-historical-analogs
+          path: |
+            data/raw/usgs_historical_japan_m4.geojson
+            reports/sequence_analogs.json
+          if-no-files-found: error
+          retention-days: 90
