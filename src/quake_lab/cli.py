@@ -446,10 +446,14 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
             f"  {cell['cell']} (center {cell['center_latitude']:.1f}, {cell['center_longitude']:.1f}): "
             f"expected={cell['expected_events_per_horizon']}, share={cell['share_of_weighted_followup_events']}"
         )
-    delta = result["baseline_comparison"]["top_analogs_minus_all_windows_m5_plus_fraction"]
-    print(f"Analog-minus-all-history M5+ fraction difference: {delta}")
-    print(f"Top analog M6+ fraction: {summary['fraction_with_m6_plus']}")
-    print(f"All-window M6+ fraction: {baseline['fraction_with_m6_plus']}")
+    unweighted_delta = result["baseline_comparison"]["top_analogs_minus_all_windows_m5_plus_fraction"]
+    print(f"Unweighted top-k minus all-history M5+ fraction: {unweighted_delta}")
+    weighted_delta = analog_view["difference_vs_all_historical_windows"]["weighted_fraction_of_windows_with_m5_plus"]
+    print(f"Similarity-weighted minus all-history M5+ fraction: {weighted_delta}")
+    print(f"Similarity-weighted M6+ historical fraction: {analog_view['weighted_fraction_of_windows_with_m6_plus']}")
+    print(f"All-history M6+ fraction: {analog_baseline['weighted_fraction_of_windows_with_m6_plus']}")
+    weighted_first = analog_view["time_to_first_event_hours"]
+    print(f"Weighted median hours to first M5+: {weighted_first['M5_plus']['weighted_median']}")
     for analog in result["top_analogs"][:5]:
         largest = analog["afterward"]["largest_event"]
         largest_text = (
