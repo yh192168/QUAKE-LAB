@@ -127,6 +127,9 @@ For the top-20 analog configuration, paired moving-block bootstrap used 1,000 re
 
 The bootstrap interval supports a more cautious conclusion than the raw point estimates: count-error reductions, especially for M4+, are the clearest positive result. M5+/M6+ occurrence Brier differences and the spatial coverage increase are uncertain under this block-resampling scheme; M5+/M6+ timing errors are worse. These intervals are conditional on this fixed historical snapshot, model weights, and issue schedule. They are not probabilities of future earthquakes.
 
+Top-k bootstrap intervals show the same sensitivity. At top-10, the M5+ Brier difference was +0.00817 (95% interval +0.00261 to +0.01429), favouring the all-prior baseline. At top-20 it was +0.00380 (−0.00110 to +0.00872), while at top-50 it was −0.00119 (−0.00474 to +0.00199); the top-20 and top-50 intervals both span zero. Thus the apparent M5+ Brier advantage at top-50 is not cleanly separated from no difference by this bootstrap. For M4+ count MAE, the analog-minus-baseline differences were −1.96 (top-10), −2.28 (top-20), and −2.32 (top-50); all three corresponding 95% intervals were below zero. This supports a more stable count-error reduction than event-occurrence or timing improvement.
+
+
 ## Data limitations
 
 - The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
