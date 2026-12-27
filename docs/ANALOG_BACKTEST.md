@@ -63,6 +63,14 @@ For held-out M4+ event locations, the five highest-ranked 1-degree cells covered
 
 The results are mixed. Analog matching improved average event-count errors and top-five cell coverage, but it did not improve the M5+ occurrence Brier score and did not improve M5+/M6+ timing errors. The M6+ Brier difference is very small. This single retrospective experiment is not evidence of operational earthquake prediction skill; catalog-revision and completeness limitations below still apply.
 
+## Stability checks: decade splits and top-k sensitivity
+
+The walk-forward report also divides the evaluated issue dates into calendar-decade groups (for example, 2000–2009, 2010–2019, and 2020–2026). Each period is scored independently with the same chronological cutoff and the same all-prior-window baseline. This helps reveal whether an overall result is concentrated in one era. Periods with few evaluation windows must be interpreted cautiously.
+
+The report also repeats the analog evaluation with different numbers of selected historical windows: top 10, top 20, top 50, and the configured `--top-k` value, where supported by the available prior history. The all-prior baseline remains unchanged for each issue. This is a sensitivity check, not permission to choose whichever top-k value looks best after seeing the held-out results. The default top-k remains fixed at 20.
+
+Spatial evaluation reports three distinct quantities: event coverage (fraction of observed events that fall in the selected five cells), cell precision (fraction of predicted cell slots that contained at least one event), and window hit rate (fraction of evaluation windows with at least one event in the selected cells). These are coarse one-degree-grid retrospective metrics; none measures a precise epicenter error.
+
 ## Data limitations
 
 - The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
