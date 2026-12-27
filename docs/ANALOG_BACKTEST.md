@@ -109,6 +109,24 @@ Each interval is a percentile 95% interval over the moving-block bootstrap repli
 
 The controls are configurable with `--bootstrap-block-length`, `--bootstrap-replicates`, and `--bootstrap-seed`. The default CLI output and JSON include these settings and the paired mean differences/intervals for the full sample, decade splits, and top-k sensitivity cohorts.
 
+## Moving-block bootstrap results
+
+For the top-20 analog configuration, paired moving-block bootstrap used 1,000 replicates, 12 consecutive issue windows per block (approximately one year), and seed 192. The reported differences are analog minus all-prior baseline. Negative values favour analogs for Brier/count/timing errors; positive values favour analogs for spatial event coverage.
+
+| Metric difference | Mean difference | 95% block-bootstrap interval | Interpretation |
+|---|---:|---:|---|
+| M5+ Brier | +0.00380 | −0.00110 to +0.00872 | Interval spans zero; no clear difference |
+| M6+ Brier | −0.00045 | −0.01348 to +0.00899 | Interval spans zero; no clear difference |
+| M4+ count MAE | −2.281 | −4.360 to −0.932 | Lower analog error in this sample |
+| M5+ count MAE | −0.136 | −0.287 to −0.002 | Small lower analog error in this sample |
+| M6+ count MAE | −0.011 | −0.038 to +0.013 | Interval spans zero |
+| M4+ timing MAE | −0.286 h | −0.719 to +0.169 h | Interval spans zero |
+| M5+ timing MAE | +1.962 h | +0.597 to +3.162 h | Analog timing error higher |
+| M6+ timing MAE | +11.000 h | +4.126 to +17.099 h | Analog timing error higher |
+| Top-five cell event coverage | +0.00709 | −0.00900 to +0.02355 | Interval spans zero |
+
+The bootstrap interval supports a more cautious conclusion than the raw point estimates: count-error reductions, especially for M4+, are the clearest positive result. M5+/M6+ occurrence Brier differences and the spatial coverage increase are uncertain under this block-resampling scheme; M5+/M6+ timing errors are worse. These intervals are conditional on this fixed historical snapshot, model weights, and issue schedule. They are not probabilities of future earthquakes.
+
 ## Data limitations
 
 - The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
