@@ -1,11 +1,16 @@
 from __future__ import annotations
 
+import argparse
+import json
 import math
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime, timedelta, timezone
+from io import StringIO
 from pathlib import Path
 
+from quake_lab.cli import run_activity_scan
 from quake_lab.research.activity_scan import (
     benjamini_yekutieli_adjust,
     binomial_two_sided_pvalue,
@@ -350,6 +355,70 @@ class ActivityRateScanTests(unittest.TestCase):
         )
         self.assertEqual(result["strata"], [])
         self.assertGreater(result["data_quality"]["strata_skipped_for_low_baseline_count"], 0)
+
+    def test_cli_reads_catalogs_writes_report_and_uses_usgs_generated_cutoff(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            history_path = root / "history.geojson"
+            recent_path = root / "recent.geojson"
+            output_path = root / "activity.json"
+            history_events = [
+                feature(
+                    f"baseline-{index}",
+                    self.baseline_start + timedelta(days=index + 1),
+                    4.5,
+                )
+                for index in range(5)
+            ]
+            recent_events = [
+                feature(
+                    f"recent-{index}",
+                    self.recent_start + timedelta(days=index + 1),
+                    4.5,
+                )
+                for index in range(4)
+            ]
+            history_path.write_text(
+                json.dumps({"type": "FeatureCollection", "features": history_events}),
+                encoding="utf-8",
+            )
+            recent_path.write_text(
+                json.dumps({
+                    "type": "FeatureCollection",
+                    "metadata": {"generated": self.as_of.timestamp() * 1000},
+                    "features": recent_events,
+                }),
+                encoding="utf-8",
+            )
+            args = argparse.Namespace(
+                history_path=history_path,
+                recent_path=recent_path,
+                as_of=None,
+                recent_days=30,
+                baseline_days=365,
+                min_magnitude=4.0,
+                grid_degrees=2.0,
+                minimum_baseline_events=1,
+                fdr_level=0.05,
+                output=output_path,
+            )
+            console = StringIO()
+            with redirect_stdout(console):
+                exit_code = run_activity_scan(args)
+
+            self.assertEqual(exit_code, 0)
+            report = json.loads(output_path.read_text(encoding="utf-8"))
+
+        self.assertEqual(report["as_of_utc"], "2026-12-27T00:00:00Z")
+        self.assertEqual(
+            report["inputs"]["as_of_basis"],
+            "USGS recent-response metadata.generated",
+        )
+        self.assertEqual(report["inputs"]["merge"]["merged_unique_event_count"], 9)
+        self.assertEqual(report["data_quality"]["baseline_event_count"], 5)
+        self.assertEqual(report["data_quality"]["recent_event_count"], 4)
+        self.assertIn("Activity scan status:", console.getvalue())
+        self.assertIn("Retrospective statistical screening only", console.getvalue())
 
     def test_rejects_naive_time_invalid_windows_and_incompatible_magnitude_floor(self) -> None:
         with self.assertRaises(ValueError):
