@@ -577,13 +577,6 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
             f"{model} top-5 cell precision: {scores['cell_precision']} "
             f"(cell slots={scores['predicted_cell_slots']})"
         )
-    print("Paired moving-block bootstrap: analog minus all-prior (negative is better for Brier/errors)")
-    for metric, interval in summary["block_bootstrap_uncertainty"].items():
-        print(
-            f"  {metric}: mean={interval['mean_difference']}, "
-            f"95%CI={interval['ci_95']}, paired={interval['windows_with_paired_value']}, "
-            f"block={interval['block_length']}"
-        )
     print("Period split results:")
     for period, metrics in result["period_splits"].items():
         m5 = metrics["binary_event_scores"]["M5_plus"]
