@@ -430,6 +430,22 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     print(f"Median hours to first follow-up M4+: {summary['median_hours_to_first_followup_m4_plus']}")
     baseline = result["all_historical_windows_baseline"]
     print(f"All-window baseline fraction with M5+: {baseline['fraction_with_m5_plus']}")
+    analog_view = result["analog_prediction_view"]
+    analog_baseline = result["all_historical_windows_prediction_baseline"]
+    print(f"Analog evidence status: {analog_view['status']}")
+    print(f"Analog-weighted P(M5+ in next {result['outcome_days']}d): {analog_view['probability_at_least_one_m5_plus']}")
+    print(f"All-window P(M5+): {analog_baseline['probability_at_least_one_m5_plus']}")
+    print(f"Analog effective sample size: {analog_view['effective_sample_size']}")
+    expected = analog_view["expected_counts_per_outcome_window"]
+    print(f"Analog expected counts: M4+={expected['M4_plus']}, M5+={expected['M5_plus']}, M6+={expected['M6_plus']}")
+    first = analog_view["time_to_first_event_hours"]
+    print(f"Analog weighted median hours to first M4+: {first['M4_plus']['weighted_median']}")
+    print("Most common historical follow-up 1-degree cells:")
+    for cell in analog_view["most_common_followup_1deg_cells"][:5]:
+        print(
+            f"  {cell['cell']} (center {cell['center_latitude']:.1f}, {cell['center_longitude']:.1f}): "
+            f"expected={cell['expected_events_per_horizon']}, share={cell['share_of_weighted_followup_events']}"
+        )
     delta = result["baseline_comparison"]["top_analogs_minus_all_windows_m5_plus_fraction"]
     print(f"Top analog minus all-window M5+ difference: {delta}")
     print(f"Top analog M6+ fraction: {summary['fraction_with_m6_plus']}")
