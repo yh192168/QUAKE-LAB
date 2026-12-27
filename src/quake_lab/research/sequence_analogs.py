@@ -148,6 +148,7 @@ def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
 
 
 def _distribution_similarity(left: list[Any], right: list[Any]) -> float:
+    """Compare unordered category distributions using total variation distance."""
     if not left and not right:
         return 1.0
     if not left or not right:
@@ -159,6 +160,21 @@ def _distribution_similarity(left: list[Any], right: list[Any]) -> float:
         for key in keys
     )
     return max(0.0, min(1.0, 1.0 - total_variation))
+
+
+def _aligned_pattern_similarity(left: list[int], right: list[int]) -> float:
+    """Compare daily positions, preserving the order of days within each window."""
+    if len(left) != len(right):
+        raise ValueError("daily patterns must have the same number of bins")
+    left_total, right_total = sum(left), sum(right)
+    if left_total == 0 and right_total == 0:
+        return 1.0
+    if left_total == 0 or right_total == 0:
+        return 0.0
+    distance = 0.5 * sum(
+        abs(a / left_total - b / right_total) for a, b in zip(left, right)
+    )
+    return max(0.0, min(1.0, 1.0 - distance))
 
 
 def _magnitude_bin(magnitude: float) -> str:
@@ -239,7 +255,7 @@ def _compare_windows(
 
     component = {
         "event_count": _count_similarity(len(current), len(analog)),
-        "daily_pattern": _distribution_similarity(
+        "daily_pattern": _aligned_pattern_similarity(
             _daily_pattern(current, current_start, days),
             _daily_pattern(analog, analog_start, days),
         ),
