@@ -937,3 +937,8 @@ Make the timestamped USGS revision archive auditable for append-only integrity a
 - GitHub Actions test run 52045426008 completed successfully: package installation, all unit tests, and CLI help smoke tests passed on the implementation commit.
 - After the work-log update, test run 52045456565 also completed successfully on the latest branch head.
 - The pull request remains open as a draft for review; no changes have been merged into `main`.
+
+### Session 022 extension — first-known semantic validation
+- Added a consistency check that compares every recorded first-known timestamp with the earliest timestamped observation for that event. This catches a consistently wrong value as well as conflicts between revisions.
+- Added an explicit integrity status and issue-category list, including negative USGS-update-to-capture delays.
+- Added synthetic coverage for an event whose first revision predates the first record carrying a first-known field.
