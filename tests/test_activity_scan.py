@@ -354,6 +354,7 @@ class ActivityRateScanTests(unittest.TestCase):
         self.assertEqual(regional["baseline_count"], 5)
         self.assertEqual(regional["recent_count"], 5)
         self.assertEqual(result["configuration"]["dispersion_bin_hours"], 24)
+        self.assertEqual(result["configuration"]["moving_block_bootstrap"]["effective_block_days"]["recent"], 7)
         self.assertIn("sample variance divided by mean", result["configuration"]["dispersion_definition"])
         self.assertEqual(
             regional["raw_p_value"],
@@ -526,6 +527,8 @@ class ActivityRateScanTests(unittest.TestCase):
             scan_activity_rates([], as_of=self.as_of, fdr_level=1.0)
         with self.assertRaises(ValueError):
             scan_activity_rates([], as_of=self.as_of, bootstrap_replicates=99)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_replicates=10001)
         with self.assertRaises(ValueError):
             scan_activity_rates([], as_of=self.as_of, bootstrap_block_days=0)
         with self.assertRaises(ValueError):
