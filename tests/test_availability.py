@@ -55,7 +55,7 @@ class AvailabilityAuditTests(unittest.TestCase):
         )
         legacy = make_feature("legacy", "2026-01-10T10:00:00Z", 4.2)
         future = make_feature("future-origin", "2026-01-10T13:00:00Z", 4.3)
-        records = [
+        raw_records = [
             revision(
                 "event-a", first, "2026-01-10T12:00:00Z",
                 request_started="2026-01-10T11:59:00Z",
@@ -70,6 +70,13 @@ class AvailabilityAuditTests(unittest.TestCase):
                 request_started="2026-01-10T12:09:00Z",
             ),
         ]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revisions.jsonl"
+            path.write_text(
+                "".join(json.dumps(item, sort_keys=True) + "\\n" for item in raw_records),
+                encoding="utf-8",
+            )
+            records = read_revision_log(path)
 
         early = build_as_of_catalog(
             records,
