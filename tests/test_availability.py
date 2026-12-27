@@ -207,7 +207,7 @@ class AvailabilityAuditTests(unittest.TestCase):
             report_path = root / "audit.json"
             snapshot_path = root / "snapshot.geojson"
             revision_path.write_text(
-                json.dumps(record, sort_keys=True) + "\\n",
+                json.dumps(record, sort_keys=True) + "\n",
                 encoding="utf-8",
             )
             args = argparse.Namespace(
