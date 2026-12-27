@@ -221,6 +221,79 @@ class StorageTests(unittest.TestCase):
             self.assertEqual(row["magnitude"], "3.2")
             self.assertEqual(row["retrieved_at_utc"], "2026-01-02T01:00:00Z")
 
+    def test_revision_log_records_first_known_time_and_poll_bounds(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            raw_path = Path(directory) / "events.geojson"
+            revision_path = Path(directory) / "revisions.jsonl"
+            first = make_feature("event-a", 1798243200000)
+            second = make_feature("event-a", 1798243200000)
+            second["properties"]["mag"] = 3.2
+
+            merge_geojson(
+                raw_path,
+                {"type": "FeatureCollection", "features": [first]},
+                observed_at_utc="2026-12-26T01:05:00Z",
+                request_started_at_utc="2026-12-26T01:00:00Z",
+                revision_path=revision_path,
+            )
+            merge_geojson(
+                raw_path,
+                {"type": "FeatureCollection", "features": [second]},
+                observed_at_utc="2026-12-26T02:05:00Z",
+                request_started_at_utc="2026-12-26T02:00:00Z",
+                revision_path=revision_path,
+            )
+
+            revisions = [
+                json.loads(line)
+                for line in revision_path.read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(len(revisions), 2)
+            self.assertEqual(revisions[0]["observed_at_utc"], "2026-12-26T01:05:00Z")
+            self.assertEqual(revisions[0]["request_started_at_utc"], "2026-12-26T01:00:00Z")
+            self.assertEqual(
+                revisions[1]["first_known_observed_at_utc"],
+                "2026-12-26T01:05:00Z",
+            )
+            self.assertEqual(revisions[1]["observed_at_utc"], "2026-12-26T02:05:00Z")
+            self.assertEqual(
+                revisions[1]["observation_time_basis"],
+                "quake_lab_poll_completed",
+            )
+
+    def test_existing_snapshot_version_seen_in_live_response_gets_known_time(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            raw_path = Path(directory) / "events.geojson"
+            revision_path = Path(directory) / "revisions.jsonl"
+            feature = make_feature("event-a", 1798243200000)
+            raw_path.write_text(
+                json.dumps({
+                    "type": "FeatureCollection",
+                    "metadata": {},
+                    "features": [feature],
+                }),
+                encoding="utf-8",
+            )
+            revision_path.write_text("", encoding="utf-8")
+
+            merge_geojson(
+                raw_path,
+                {"type": "FeatureCollection", "features": [feature]},
+                observed_at_utc="2026-12-26T01:05:00Z",
+                request_started_at_utc="2026-12-26T01:00:00Z",
+                revision_path=revision_path,
+            )
+            revisions = [
+                json.loads(line)
+                for line in revision_path.read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(len(revisions), 1)
+            self.assertFalse(revisions[0]["observation_time_unknown"])
+            self.assertEqual(
+                revisions[0]["observed_at_utc"],
+                "2026-12-26T01:05:00Z",
+            )
+
     def test_geojson_metadata_does_not_change_on_noop_poll(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "events.geojson"
