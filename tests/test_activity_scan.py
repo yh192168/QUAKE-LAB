@@ -492,6 +492,9 @@ class ActivityRateScanTests(unittest.TestCase):
                 grid_degrees=2.0,
                 minimum_baseline_events=1,
                 fdr_level=0.05,
+                bootstrap_replicates=500,
+                bootstrap_block_days=7,
+                bootstrap_seed=192,
                 output=output_path,
             )
             console = StringIO()
