@@ -30,7 +30,15 @@ JMA warns that feed delivery may be delayed or interrupted and asks users to avo
 
 ## Provenance requirements
 
-Each normalized record stores the source name, source event identifier, origin time in UTC, first retrieval timestamp in UTC, and source event URL. Repeated identical polls preserve the first retrieval timestamp; a changed source record refreshes it. The raw GeoJSON archive preserves the latest known feature for each source event ID. The append-only data/raw/usgs_event_revisions.jsonl stores each distinct feature version, its SHA-256, and when QUAKE-LAB first observed it. Pre-existing catalog records are marked with unknown observation time rather than assigned a fabricated historical timestamp. The collection workflow persists this revision log on each successful data update, which is required for historical as-of snapshots and leakage-aware backtesting.
+Each normalized record stores the source name, source event identifier, origin time in UTC, the retrieval time associated with the current normalized version, and the source event URL. Repeated identical polls preserve that retrieval time; a changed source record refreshes it.
+
+The append-only `data/raw/usgs_event_revisions.jsonl` stores each distinct USGS feature version, its SHA-256, the request-start time, the poll-completion time, and the earliest known timestamped observation for that event ID. `observed_at_utc` is the conservative time when QUAKE-LAB completed a poll and received that exact feature version. The true catalog publication time is unknown but occurred no later than this completed poll if the source returned the feature. `request_started_at_utc` records the left edge of the poll interval; it does not reveal when the source first published the feature.
+
+Pre-existing catalog features without a logged poll are retained as `observation_time_unknown=true`; no historical availability date is fabricated. If a legacy event later receives a newly observed revision, the new version gets a known observation time, but that does not retroactively timestamp the legacy version. The collection workflow polls a 30-day rolling window hourly to improve capture of later source revisions while keeping request sizes bounded.
+
+Run `quake-lab revision-audit` to validate hashes, timestamp coverage, version counts, and retrieval-lag distributions. It also writes `reports/usgs_asof_latest.geojson`, a catalog reconstructed from revisions known by the cutoff time. Pass `--as-of YYYY-MM-DDTHH:MM:SSZ` to produce a historical point-in-time snapshot. Unknown-time versions, records observed after the cutoff, and events with missing or future origin times are excluded. This is an as-observed-by-QUAKE-LAB snapshot, not an exact USGS publication-time reconstruction.
+
+The availability audit and snapshot are required groundwork for leakage-resistant backtesting. The multi-decade historical backfill still has unknown event-level availability times and cannot be converted into a strict as-of archive after the fact.
 
 Do not silently merge events from different agencies based only on nearby coordinates and timestamps. Cross-catalog matching requires a separately documented methodology.
 
