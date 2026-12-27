@@ -44,6 +44,25 @@ Brier skill is computed relative to the all-prior-window baseline as (1 - BS_{an
 
 Top-five cell coverage is a coarse retrospective overlap measure, not geographic precision. It does not imply a predicted epicenter. Timing errors are conditional and must be interpreted together with the number of evaluated windows.
 
+## First evaluation results
+
+The first full run used the USGS Japan M4+ snapshot ending 2026-12-27T01:02:43Z. It evaluated 329 non-overlapping target windows at 30-day issue spacing, from 2000-01-01 through 2026-12-10, with a seven-day lookback and seven-day target. No issue was skipped for insufficient prior history.
+
+| Metric | Similarity analogs | All-prior baseline | Result |
+|---|---:|---:|---|
+| M5+ Brier score | 0.10166 | 0.09786 | Analog worse (skill −3.89%) |
+| M6+ Brier score | 0.16449 | 0.16494 | Nearly identical (+0.27% skill) |
+| M4+ count MAE | 9.173 | 11.454 | Analog lower by 19.91% |
+| M5+ count MAE | 2.075 | 2.211 | Analog lower by 6.15% |
+| M6+ count MAE | 0.436 | 0.447 | Analog lower by 2.50% |
+| M4+ first-event timing MAE | 6.15 h | 6.44 h | Slightly better |
+| M5+ first-event timing MAE | 34.25 h | 32.29 h | Worse |
+| M6+ first-event timing MAE | 56.85 h | 45.85 h | Worse |
+
+For held-out M4+ event locations, the five highest-ranked 1-degree cells covered 996 of 9,452 observed events (10.54%) under the analog view, compared with 688 of 9,452 (7.28%) under the all-prior baseline. This is a coarse hit-coverage measure only; it does not measure how close the cells are to the actual epicenter or how often high-ranked cells contain no event.
+
+The results are mixed. Analog matching improved average event-count errors and top-five cell coverage, but it did not improve the M5+ occurrence Brier score and did not improve M5+/M6+ timing errors. The M6+ Brier difference is very small. This single retrospective experiment is not evidence of operational earthquake prediction skill; catalog-revision and completeness limitations below still apply.
+
 ## Data limitations
 
 - The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
