@@ -5,8 +5,6 @@ on:
     branches: [main]
     paths:
       - "src/quake_lab/collectors/usgs.py"
-      - "src/quake_lab/cli.py"
-      - ".github/workflows/history-backfill.yml"
   workflow_dispatch:
 
 concurrency:
