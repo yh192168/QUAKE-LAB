@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.14.0] - 2026-12-27
+- Add similarity-weighted historical follow-up summaries with expected magnitude counts, time-to-first-event distributions, daily/JST-hour profiles, and 1-degree spatial cells.
+- Compare the analog cohort with an equal-weight all-history reference and report effective sample size.
+- Label weighted historical frequencies explicitly as descriptive fractions, not calibrated future-event probabilities.
+
+
 ## [0.13.0] - 2026-12-27
 - Add similarity-weighted historical follow-up outcome distributions as a separate analog evidence stream.
 - Report weighted M4+/M5+/M6+ counts, time-to-first-event ranges, daily/JST-hour timing profiles, and historical 1-degree follow-up cells.
