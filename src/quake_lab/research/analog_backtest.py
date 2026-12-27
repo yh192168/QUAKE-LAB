@@ -20,6 +20,7 @@ from quake_lab.research.sequence_analogs import (
     _compare_windows,
     _load_geojson,
     _outcome,
+    WEIGHTS,
 )
 
 
@@ -115,6 +116,8 @@ def walk_forward_analog_backtest(
         raise ValueError("end_issue must be timezone-aware")
     if min(lookback_days, outcome_days, step_days, top_k, minimum_prior_windows) < 1:
         raise ValueError("all day, top-k, and minimum-window arguments must be at least 1")
+    if step_days < outcome_days:
+        raise ValueError("step_days must be at least outcome_days so evaluation windows do not overlap")
     stride = stride_days if stride_days is not None else lookback_days + outcome_days
     if stride < lookback_days + outcome_days:
         raise ValueError("stride_days must be at least lookback_days + outcome_days")
@@ -170,8 +173,6 @@ def walk_forward_analog_backtest(
             components = _compare_windows(
                 current, pre_events, current_start, candidate_start, lookback_days
             )
-            score = sum(components.values())  # values are percent points, weights are applied below
-            from quake_lab.research.sequence_analogs import WEIGHTS
             score = sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
             candidates.append({
                 "window_start_utc": candidate_start.isoformat().replace("+00:00", "Z"),
@@ -201,11 +202,20 @@ def walk_forward_analog_backtest(
         rows.append({
             "issue_time_utc": issue.isoformat().replace("+00:00", "Z"),
             "current_window_start_utc": current_start.isoformat().replace("+00:00", "Z"),
+            "latest_eligible_prior_outcome_end_utc": current_start.isoformat().replace("+00:00", "Z"),
             "current_m4_plus_count": len(current),
             "eligible_prior_windows": len(candidates),
             "selected_analogs": [
                 {
                     "window_start_utc": item["window_start_utc"],
+                    "window_end_utc": (
+                        datetime.fromisoformat(item["window_start_utc"].replace("Z", "+00:00"))
+                        + lookback
+                    ).isoformat().replace("+00:00", "Z"),
+                    "outcome_end_utc": (
+                        datetime.fromisoformat(item["window_start_utc"].replace("Z", "+00:00"))
+                        + lookback + horizon
+                    ).isoformat().replace("+00:00", "Z"),
                     "similarity_score": item["similarity_score"],
                 }
                 for item in selected[:5]
