@@ -40,7 +40,9 @@ A stratum is tested only when its baseline window contains at least the configur
 
 The report also includes the magnitude-type mix (`magType`) in each time window and the total-variation distance between the two distributions. This is a catalog-composition diagnostic only: it does not convert magnitude scales or correct magnitudes across types. A large composition change is a reason to interpret the threshold-count comparison more cautiously.
 
-For every tested stratum, the report computes descriptive event-count dispersion over equal 24-hour elapsed-time bins in both windows: active-bin count/fraction, maximum events in one bin, and the Fano factor (sample variance divided by mean daily count). A Fano factor substantially above one is consistent with clustering or rate heterogeneity; it is not a formal test and does not correct the exact binomial p-value. These diagnostics make the independent-Poisson assumption easier to inspect rather than assuming it holds.
+For every tested stratum, the report computes descriptive event-count dispersion over equal 24-hour elapsed-time bins in both windows: active-bin count/fraction, maximum events in one bin, and the Fano factor (sample variance divided by mean daily count). A Fano factor substantially above one is consistent with clustering or rate heterogeneity; it is not a formal test and does not correct the exact binomial p-value.
+
+The scan also reports a 95% percentile interval for the recent-minus-baseline daily-rate difference using a moving-block bootstrap. Contiguous blocks of seven 24-hour bins are resampled independently within each window, preserving short runs of active and quiet days better than an independent-day bootstrap. The default uses 500 replicates and a deterministic seed; the accepted replicate range is 100–10,000. The report records the requested and effective block lengths (the latter is capped by the shorter window). The interval is an additional uncertainty summary, not a replacement p-value, not an FDR-adjusted result, and not proof that the underlying event process is stationary. Block length is a modeling choice; longer-lasting sequences may not be captured by seven-day blocks.
 
 ## Statistical method
 
@@ -79,7 +81,10 @@ quake-lab activity-scan \\
   --min-magnitude 4.0 \\
   --grid-degrees 2.0 \\
   --minimum-baseline-events 5 \\
-  --fdr-level 0.05
+  --fdr-level 0.05 \
+  --bootstrap-replicates 500 \
+  --bootstrap-block-days 7 \
+  --bootstrap-seed 192
 \`\`\`
 
 Use a fixed cutoff for a reproducible rerun:
@@ -94,7 +99,7 @@ The scheduled collector generates this report when the historical catalog is pre
 
 ## Assumptions and limitations
 
-1. The conditional test assumes independent Poisson counts and a constant rate within each compared window. Earthquakes are temporally clustered; aftershock sequences violate simple independence and can make unadjusted p-values optimistic. The per-stratum Fano factor is descriptive context only; it is not a clustering correction.
+1. The conditional test assumes independent Poisson counts and a constant rate within each compared window. Earthquakes are temporally clustered; aftershock sequences violate simple independence and can make unadjusted p-values optimistic. The per-stratum Fano factor is descriptive context only; it is not a clustering correction. The moving-block interval reflects short-range temporal dependence within each window but cannot repair catalog incompleteness, magnitude revisions, long-memory sequences, or nonstationarity.
 2. Benjamini–Yekutieli addresses multiplicity across tested strata. It cannot fix event clustering, catalog incompleteness, network changes, magnitude-scale changes, or model misspecification.
 3. A fixed 2-degree grid is a descriptive partition, not a tectonic boundary. Results depend on window lengths, grid size, magnitude thresholds, and the minimum baseline count. These settings should be predeclared for comparisons and should not be tuned to produce a desired signal.
 4. USGS reporting and historical coverage vary over time. A clean statistical comparison cannot prove that a source detected every earthquake or that all periods are equally complete.

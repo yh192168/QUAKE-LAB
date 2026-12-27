@@ -7,8 +7,10 @@ earthquake forecast or an operational anomaly-warning system.
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import random
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -303,6 +305,75 @@ def _daily_count_dispersion(
     }
 
 
+def _percentile(sorted_values: list[float], probability: float) -> float:
+    if not sorted_values:
+        raise ValueError("cannot calculate a percentile of an empty sample")
+    position = (len(sorted_values) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return sorted_values[lower]
+    fraction = position - lower
+    return (
+        sorted_values[lower] * (1.0 - fraction)
+        + sorted_values[upper] * fraction
+    )
+
+
+def _moving_block_resampled_total(
+    daily_counts: list[int],
+    *,
+    block_days: int,
+    generator: random.Random,
+) -> int:
+    """Resample contiguous day-count blocks to the original window length."""
+    if not daily_counts:
+        return 0
+    block_length = min(block_days, len(daily_counts))
+    total = 0
+    produced = 0
+    while produced < len(daily_counts):
+        start = generator.randrange(0, len(daily_counts) - block_length + 1)
+        take = min(block_length, len(daily_counts) - produced)
+        total += sum(daily_counts[start : start + take])
+        produced += take
+    return total
+
+
+def _moving_block_rate_difference_interval(
+    baseline_daily_counts: list[int],
+    recent_daily_counts: list[int],
+    *,
+    baseline_days: int,
+    recent_days: int,
+    replicates: int,
+    block_days: int,
+    seed: int,
+) -> list[float]:
+    """Percentile interval for recent-minus-baseline rate using moving blocks."""
+    generator = random.Random(seed)
+    differences: list[float] = []
+    for _ in range(replicates):
+        baseline_total = _moving_block_resampled_total(
+            baseline_daily_counts,
+            block_days=block_days,
+            generator=generator,
+        )
+        recent_total = _moving_block_resampled_total(
+            recent_daily_counts,
+            block_days=block_days,
+            generator=generator,
+        )
+        differences.append(
+            recent_total / recent_days - baseline_total / baseline_days
+        )
+    differences.sort()
+    return [
+        _percentile(differences, 0.025),
+        _percentile(differences, 0.975),
+    ]
+
+
 def scan_activity_rates(
     features: list[dict[str, Any]],
     *,
@@ -313,6 +384,9 @@ def scan_activity_rates(
     grid_degrees: float = 2.0,
     minimum_baseline_events: int = 5,
     fdr_level: float = 0.05,
+    bootstrap_replicates: int = 500,
+    bootstrap_block_days: int = 7,
+    bootstrap_seed: int = 192,
 ) -> dict[str, Any]:
     """Compare recent and baseline event rates in regional/depth/magnitude strata."""
     if as_of.tzinfo is None:
@@ -348,6 +422,24 @@ def scan_activity_rates(
         or not 0.0 < fdr_level < 1.0
     ):
         raise ValueError("fdr_level must be strictly between 0 and 1")
+    if (
+        isinstance(bootstrap_replicates, bool)
+        or not isinstance(bootstrap_replicates, int)
+        or not 100 <= bootstrap_replicates <= 10000
+    ):
+        raise ValueError("bootstrap_replicates must be an integer between 100 and 10000")
+    if (
+        isinstance(bootstrap_block_days, bool)
+        or not isinstance(bootstrap_block_days, int)
+        or bootstrap_block_days < 1
+    ):
+        raise ValueError("bootstrap_block_days must be an integer >= 1")
+    if (
+        isinstance(bootstrap_seed, bool)
+        or not isinstance(bootstrap_seed, int)
+        or bootstrap_seed < 0
+    ):
+        raise ValueError("bootstrap_seed must be a non-negative integer")
 
     cutoff = as_of.astimezone(timezone.utc)
     recent_start = cutoff - timedelta(days=recent_days)
@@ -502,6 +594,30 @@ def scan_activity_rates(
                 window="recent",
                 window_days=recent_days,
             )
+            baseline_daily_values = [
+                daily_counts[(scope_id, depth_label, threshold, "baseline", day_index)]
+                for day_index in range(baseline_days)
+            ]
+            recent_daily_values = [
+                daily_counts[(scope_id, depth_label, threshold, "recent", day_index)]
+                for day_index in range(recent_days)
+            ]
+            stratum_seed_text = (
+                f"{bootstrap_seed}:{scope_id}:{depth_label}:{threshold:.1f}"
+            ).encode("utf-8")
+            stratum_seed = int.from_bytes(
+                hashlib.sha256(stratum_seed_text).digest()[:8],
+                "big",
+            )
+            rate_difference_ci = _moving_block_rate_difference_interval(
+                baseline_daily_values,
+                recent_daily_values,
+                baseline_days=baseline_days,
+                recent_days=recent_days,
+                replicates=bootstrap_replicates,
+                block_days=bootstrap_block_days,
+                seed=stratum_seed,
+            )
             candidates.append({
                 **metadata,
                 "magnitude_threshold": threshold,
@@ -511,6 +627,12 @@ def scan_activity_rates(
                 "baseline_rate_per_day": baseline_rate,
                 "recent_rate_per_day": recent_rate,
                 "rate_ratio_recent_vs_baseline": rate_ratio,
+                "rate_difference_recent_minus_baseline_per_day": (
+                    recent_rate - baseline_rate
+                ),
+                "moving_block_bootstrap_rate_difference_ci_95_per_day": (
+                    rate_difference_ci
+                ),
                 "direction": direction,
                 "baseline_24h_dispersion": baseline_dispersion,
                 "recent_24h_dispersion": recent_dispersion,
@@ -606,6 +728,17 @@ def scan_activity_rates(
             "dispersion_definition": (
                 "sample variance divided by mean of equal 24-hour elapsed-time bin counts; descriptive only"
             ),
+            "moving_block_bootstrap": {
+                "replicates": bootstrap_replicates,
+                "block_days": bootstrap_block_days,
+                "effective_block_days": {
+                    "baseline": min(bootstrap_block_days, baseline_days),
+                    "recent": min(bootstrap_block_days, recent_days),
+                },
+                "seed": bootstrap_seed,
+                "interval": "percentile 95% interval for recent-minus-baseline rate difference per day",
+                "scope_seed": "stable SHA-256-derived seed per stratum",
+            },
             "fdr_level": fdr_level,
         },
         "data_quality": {

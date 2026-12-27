@@ -354,6 +354,7 @@ class ActivityRateScanTests(unittest.TestCase):
         self.assertEqual(regional["baseline_count"], 5)
         self.assertEqual(regional["recent_count"], 5)
         self.assertEqual(result["configuration"]["dispersion_bin_hours"], 24)
+        self.assertEqual(result["configuration"]["moving_block_bootstrap"]["effective_block_days"]["recent"], 7)
         self.assertIn("sample variance divided by mean", result["configuration"]["dispersion_definition"])
         self.assertEqual(
             regional["raw_p_value"],
@@ -366,6 +367,30 @@ class ActivityRateScanTests(unittest.TestCase):
         self.assertGreater(
             regional["recent_24h_dispersion"]["fano_factor"],
             regional["baseline_24h_dispersion"]["fano_factor"],
+        )
+        self.assertEqual(
+            len(regional["moving_block_bootstrap_rate_difference_ci_95_per_day"]),
+            2,
+        )
+        self.assertLessEqual(
+            regional["moving_block_bootstrap_rate_difference_ci_95_per_day"][0],
+            regional["moving_block_bootstrap_rate_difference_ci_95_per_day"][1],
+        )
+
+        repeated = scan_activity_rates(
+            baseline + recent,
+            as_of=self.as_of,
+            minimum_baseline_events=1,
+        )
+        repeated_regional = next(
+            item for item in repeated["strata"]
+            if item["scope_type"] == "region"
+            and item["depth_band"] == "all_depths"
+            and item["magnitude_threshold"] == 4.0
+        )
+        self.assertEqual(
+            regional["moving_block_bootstrap_rate_difference_ci_95_per_day"],
+            repeated_regional["moving_block_bootstrap_rate_difference_ci_95_per_day"],
         )
 
     def test_unknown_depth_only_contributes_to_all_depth_strata(self) -> None:
@@ -468,6 +493,9 @@ class ActivityRateScanTests(unittest.TestCase):
                 grid_degrees=2.0,
                 minimum_baseline_events=1,
                 fdr_level=0.05,
+                bootstrap_replicates=500,
+                bootstrap_block_days=7,
+                bootstrap_seed=192,
                 output=output_path,
             )
             console = StringIO()
@@ -497,6 +525,14 @@ class ActivityRateScanTests(unittest.TestCase):
             scan_activity_rates([], as_of=self.as_of, minimum_magnitude=3.9)
         with self.assertRaises(ValueError):
             scan_activity_rates([], as_of=self.as_of, fdr_level=1.0)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_replicates=99)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_replicates=10001)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_block_days=0)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_seed=-1)
 
 
 if __name__ == "__main__":

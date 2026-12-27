@@ -214,6 +214,9 @@ def build_parser() -> argparse.ArgumentParser:
     activity_scan.add_argument("--grid-degrees", type=float, default=2.0)
     activity_scan.add_argument("--minimum-baseline-events", type=int, default=5)
     activity_scan.add_argument("--fdr-level", type=float, default=0.05)
+    activity_scan.add_argument("--bootstrap-replicates", type=int, default=500)
+    activity_scan.add_argument("--bootstrap-block-days", type=int, default=7)
+    activity_scan.add_argument("--bootstrap-seed", type=int, default=192)
     activity_scan.add_argument(
         "--output",
         type=Path,
@@ -714,6 +717,9 @@ def run_activity_scan(args: argparse.Namespace) -> int:
         grid_degrees=args.grid_degrees,
         minimum_baseline_events=args.minimum_baseline_events,
         fdr_level=args.fdr_level,
+        bootstrap_replicates=args.bootstrap_replicates,
+        bootstrap_block_days=args.bootstrap_block_days,
+        bootstrap_seed=args.bootstrap_seed,
     )
     result["inputs"] = {
         "historical_catalog": {
@@ -775,16 +781,22 @@ def run_activity_scan(args: argparse.Namespace) -> int:
             if baseline_fano is not None and recent_fano is not None
             else "Fano24h=n/a"
         )
+        interval = item["moving_block_bootstrap_rate_difference_ci_95_per_day"]
         print(
             f"- {item['scope_label']} / {item['depth_band']} / {item['magnitude_label']}: "
             f"{item['direction']}, rate ratio={ratio_text}, "
             f"counts={item['recent_count']}/{item['baseline_count']}, "
-            f"q={item['fdr_q_value']:.4g}, {dispersion_text}"
+            f"q={item['fdr_q_value']:.4g}, {dispersion_text}, "
+            f"rate-difference 95% block CI=[{interval[0]:.3f}, {interval[1]:.3f}]/day"
         )
     print(f"Report: {args.output}")
     print(
         "Fano24h is a descriptive sample-variance/mean ratio over 24-hour bins; "
         "it is not a significance test or a correction."
+    )
+    print(
+        "The moving-block 95% interval is a separate uncertainty diagnostic; it "
+        "does not replace the exact test or FDR-adjusted q-value."
     )
     print(
         "Retrospective statistical screening only. Seismic clustering and catalog "
