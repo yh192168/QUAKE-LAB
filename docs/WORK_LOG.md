@@ -862,3 +862,9 @@ The bootstrap intervals reinforce the mixed result: M4+ count error is the clear
 - Top-20 M5+ Brier difference was +0.00380 with interval -0.00110 to +0.00872; top-50 was -0.00119 with interval -0.00474 to +0.00199. The top-50 point estimate was better, but its interval spans zero.
 - Top-10/20/50 M4+ count-MAE differences were -1.96, -2.28, and -2.32 respectively; all three block-bootstrap intervals were below zero.
 - This supports count estimation as the clearest benefit; it does not support better M5+/M6+ timing or precise location prediction. The default remains top-20.
+
+
+### Final 0.17.0 rerun with corrected CLI sign label
+- Walk-forward run 52039895286 completed successfully using package 0.17.0, ran 73 tests, evaluated 329 issues, and uploaded artifact 17947303103.
+- The CLI now explicitly states the sign convention: negative analog-minus-baseline favours analogs for Brier/count/timing error, while positive favours analogs for spatial event coverage.
+- The final verified JSON artifact was downloaded as `quake-lab-analog-backtest-0.17-verified.zip`; its content includes 329 evaluation rows and the 1,000-replicate, 12-issue-block bootstrap intervals.
