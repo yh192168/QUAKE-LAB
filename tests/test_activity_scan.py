@@ -122,6 +122,85 @@ class CatalogMergeTests(unittest.TestCase):
         self.assertEqual(stats["overlapping_event_ids"], 1)
         self.assertEqual(stats["recent_versions_preferred"], 1)
         self.assertEqual(stats["merged_unique_event_count"], 3)
+        difference = stats["snapshot_difference_audit"]
+        self.assertEqual(difference["overlapping_event_ids_compared"], 1)
+        self.assertEqual(difference["events_with_any_feature_difference"], 1)
+        self.assertEqual(difference["magnitude"]["changed_event_count"], 1)
+        self.assertEqual(difference["magnitude"]["changed_by_at_least_0_5"], 1)
+        self.assertEqual(difference["magnitude"]["crossed_magnitude_band_boundary"], 1)
+        self.assertEqual(difference["magnitude_type_changed_event_count"], 0)
+        self.assertEqual(difference["depth"]["changed_event_count"], 0)
+        self.assertEqual(difference["epicenter"]["changed_event_count"], 0)
+        self.assertTrue(difference["not_a_revision_timeline"])
+
+    def test_snapshot_difference_audit_reports_magnitude_depth_and_location_changes(self) -> None:
+        historical = feature(
+            "event-a",
+            datetime(2026, 12, 1, tzinfo=timezone.utc),
+            4.4,
+            latitude=35.0,
+            longitude=139.0,
+            depth=10.0,
+            magnitude_type="mb",
+        )
+        recent = feature(
+            "event-a",
+            datetime(2026, 12, 1, tzinfo=timezone.utc),
+            5.0,
+            latitude=35.1,
+            longitude=139.2,
+            depth=15.0,
+            magnitude_type="mww",
+        )
+        historical["properties"]["status"] = "automatic"
+        recent["properties"]["status"] = "reviewed"
+
+        _, stats = merge_usgs_catalogs(
+            {"type": "FeatureCollection", "features": [historical]},
+            {"type": "FeatureCollection", "features": [recent]},
+        )
+        audit = stats["snapshot_difference_audit"]
+
+        self.assertEqual(audit["overlapping_event_ids_compared"], 1)
+        self.assertEqual(audit["magnitude"]["changed_event_count"], 1)
+        self.assertEqual(audit["magnitude"]["changed_by_at_least_0_5"], 1)
+        self.assertEqual(audit["magnitude"]["crossed_magnitude_band_boundary"], 1)
+        self.assertAlmostEqual(
+            audit["magnitude"]["signed_delta_recent_minus_historical"]["mean"],
+            0.6,
+        )
+        self.assertEqual(audit["magnitude_type_changed_event_count"], 1)
+        self.assertEqual(audit["depth"]["changed_event_count"], 1)
+        self.assertAlmostEqual(
+            audit["depth"]["signed_delta_recent_minus_historical_km"]["mean"],
+            5.0,
+        )
+        self.assertEqual(audit["epicenter"]["changed_event_count"], 1)
+        self.assertGreater(
+            audit["epicenter"]["shift_distance_km"]["maximum"],
+            10.0,
+        )
+        self.assertEqual(audit["status_changed_event_count"], 1)
+        self.assertEqual(audit["origin_time_changed_event_count"], 0)
+
+    def test_snapshot_difference_audit_does_not_flag_identical_features(self) -> None:
+        event = feature(
+            "identical",
+            datetime(2026, 12, 1, tzinfo=timezone.utc),
+            4.5,
+            magnitude_type="mb",
+        )
+        _, stats = merge_usgs_catalogs(
+            {"type": "FeatureCollection", "features": [event]},
+            {"type": "FeatureCollection", "features": [event]},
+        )
+        audit = stats["snapshot_difference_audit"]
+        self.assertEqual(audit["events_with_any_feature_difference"], 0)
+        self.assertEqual(audit["magnitude"]["changed_event_count"], 0)
+        self.assertEqual(audit["magnitude_type_changed_event_count"], 0)
+        self.assertEqual(audit["depth"]["changed_event_count"], 0)
+        self.assertEqual(audit["epicenter"]["changed_event_count"], 0)
+        self.assertEqual(audit["status_changed_event_count"], 0)
 
     def test_geojson_loader_rejects_wrong_structure(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
