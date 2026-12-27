@@ -749,3 +749,16 @@ Test whether similarity-selected historical follow-up patterns improve held-out 
 ### Verification addendum — Session 018
 - GitHub Actions test run 52038198327 completed successfully on package 0.15.0: all 71 unit tests passed, including the synthetic walk-forward test and the `backtest-analogs --help` smoke test.
 - The first full historical walk-forward evaluation (run 52038159111) is still executing; no performance metric is reported until the report artifact is generated and inspected.
+
+
+### Final verification and first full evaluation — Session 018
+- GitHub Actions unit test run 52038523013 passed all 71 tests on the optimized 0.15.0 implementation.
+- The optimized historical walk-forward run 52038523010 completed successfully, and its report artifact `quake-lab-analog-backtest` (artifact ID 17947042384) was uploaded.
+- Data snapshot end time: 2026-12-27T01:02:43Z. Evaluation issues: 329, from 2000-01-01 through 2026-12-10, every 30 days; 7-day lookback and 7-day target; 1,407 historical candidate windows precomputed; no issue skipped for insufficient history.
+- M5+ Brier score: analog 0.101662 vs all-prior baseline 0.097859; Brier skill -3.89% (analog worse).
+- M6+ Brier score: analog 0.164494 vs all-prior baseline 0.164941; Brier skill +0.27% (effectively no improvement).
+- Count MAE per seven-day target: M4+ analog 9.173 vs baseline 11.454 (19.91% lower); M5+ 2.075 vs 2.211 (6.15% lower); M6+ 0.4362 vs 0.4474 (2.50% lower).
+- First-event timing MAE: M4+ analog 6.15h vs baseline 6.44h; M5+ 34.25h vs 32.29h; M6+ 56.85h vs 45.85h. Analog timing is not consistently better, with M5/M6 timing worse.
+- Top-five 1-degree cell hit coverage: analog 996/9,452 observed M4+ events (10.54%) vs all-prior baseline 688/9,452 (7.28%), a +3.26 percentage-point descriptive gain. This is a recall-like coverage measure, not location precision.
+- The optimized implementation precomputes each historical window's signature and outcome once. Its metrics matched the earlier correct but slower implementation to reported precision, confirming the optimization did not change results.
+- Interpretation: historical analog matching appears to improve count estimates and broad-cell coverage on this origin-time replay sample, but it does not improve M5+ occurrence Brier score or M5+/M6+ timing error. It is not yet a validated earthquake prediction method.
