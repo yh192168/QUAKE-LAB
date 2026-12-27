@@ -762,6 +762,15 @@ def run_activity_scan(args: argparse.Namespace) -> int:
                 f"  {window} magnitude types: "
                 + ", ".join(f"{kind}={fraction:.1%}" for kind, fraction in sorted(mix.items()))
             )
+    magnitude_shift = quality["magnitude_band_total_variation_distance"]
+    if magnitude_shift is not None:
+        print(f"Magnitude-bin mix difference (total variation, 0-1): {magnitude_shift:.3f}")
+        for window in ("baseline", "recent"):
+            distribution = quality["magnitude_band_fractions_by_window"][window]
+            print(
+                f"  {window} magnitude bins: "
+                + ", ".join(f"{band}={fraction:.1%}" for band, fraction in distribution.items())
+            )
     print(
         f"Significant after Benjamini-Yekutieli FDR {args.fdr_level:.3f}: "
         f"{summary['significant_strata']} "
