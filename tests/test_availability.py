@@ -158,7 +158,7 @@ class AvailabilityAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "revisions.jsonl"
             path.write_text(
-                "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows),
+                "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows),
                 encoding="utf-8",
             )
             result = audit_revision_log(
@@ -187,11 +187,11 @@ class AvailabilityAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "revisions.jsonl"
             path.write_text(
-                json.dumps(malformed_properties) + "\\n", encoding="utf-8"
+                json.dumps(malformed_properties) + "\n", encoding="utf-8"
             )
             with self.assertRaisesRegex(ValueError, "properties must be an object"):
                 read_revision_log(path)
-            path.write_text(json.dumps(malformed_flag) + "\\n", encoding="utf-8")
+            path.write_text(json.dumps(malformed_flag) + "\n", encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "must be a boolean"):
                 read_revision_log(path)
 
