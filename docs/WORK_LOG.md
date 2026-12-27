@@ -911,3 +911,24 @@ Separate earthquake origin time, USGS feature update time, QUAKE-LAB request tim
 - The 30-day rolling query improves the chance of seeing revisions while an event remains in the query window, but cannot guarantee capture of changes published after that event leaves the window.
 - A point-in-time catalog is an as-observed-by-QUAKE-LAB reconstruction, not an exact USGS publication-time archive.
 - Accumulate a sufficiently long timestamped history before starting a strict observed-as-of walk-forward backtest. Do not retrofit timestamps onto the multi-decade backfill.
+
+## 2026-12-27 — Session 022: revision-log integrity diagnostics
+
+### Objective
+Make the timestamped USGS revision archive auditable for append-only integrity and provenance-field completeness before using it in future point-in-time evaluations.
+
+### Files changed
+- `src/quake_lab/research/availability.py` — audit repeated `(event_id, feature_sha256)` keys, per-event observation-time regressions, conflicting first-known timestamps, and negative USGS-update-to-capture delays. Report distinct version counts and request-start/first-known field coverage.
+- `tests/test_availability.py` — add synthetic duplicate-version, out-of-order timestamp, conflicting first-known, metadata-coverage, malformed-properties, and invalid-boolean cases.
+- `docs/AVAILABILITY_PROVENANCE.md`, `README.md` — document the integrity and provenance-coverage report sections.
+- `CHANGELOG.md`, `pyproject.toml` — prepare version 0.18.1.
+
+### Existing archive inspection
+- The committed `data/raw/usgs_event_revisions.jsonl` contains 65 records across 64 distinct event IDs; one event has two recorded versions.
+- No duplicate `(event_id, feature_sha256)` pairs were present in this snapshot.
+- The existing 65 records contain observation timestamps but predate the request-start and first-known fields. The new coverage metrics expose this gap rather than fabricating missing timestamps.
+- The archive is left unchanged; all new integrity findings are diagnostic and never reorder or repair source records.
+
+### Verification
+- Added tests exercise intentionally malformed synthetic histories for each new diagnostic.
+- Pull request #1 opened from `development/revision-log-integrity-audit`; GitHub Actions run 52045426008 was queued at the time of this entry. Record the final result after completion.
