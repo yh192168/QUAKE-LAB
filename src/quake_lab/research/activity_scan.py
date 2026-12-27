@@ -122,6 +122,19 @@ def _depth_band(depth_km: float | None) -> str | None:
     return None
 
 
+def _magnitude_band(magnitude: float) -> str:
+    """Return one fixed-width descriptive magnitude band."""
+    if magnitude < 4.5:
+        return "M4.0-4.4"
+    if magnitude < 5.0:
+        return "M4.5-4.9"
+    if magnitude < 5.5:
+        return "M5.0-5.4"
+    if magnitude < 6.0:
+        return "M5.5-5.9"
+    return "M6.0+"
+
+
 def _cell_id(latitude: float, longitude: float, grid_degrees: float) -> str:
     """Return a stable grid cell ID inside the fixed Japan query rectangle."""
     lat_min = JAPAN_BOUNDS["min_latitude"]
@@ -451,6 +464,7 @@ def scan_activity_rates(
     counts: Counter[tuple[str, str, float, str]] = Counter()
     daily_counts: Counter[tuple[str, str, float, str, int]] = Counter()
     magnitude_type_counts: Counter[tuple[str, str]] = Counter()
+    magnitude_band_counts: Counter[tuple[str, str]] = Counter()
     group_metadata: dict[tuple[str, str], dict[str, str]] = {}
 
     for feature in features:
@@ -519,6 +533,7 @@ def scan_activity_rates(
         if not magnitude_type:
             magnitude_type = "unknown"
         magnitude_type_counts[(window, magnitude_type)] += 1
+        magnitude_band_counts[(window, _magnitude_band(magnitude))] += 1
 
         cell = _cell_id(latitude, longitude, grid_degrees)
         scopes = [
@@ -691,6 +706,38 @@ def scan_activity_rates(
     else:
         magnitude_type_total_variation_distance = None
 
+    magnitude_bands = [
+        "M4.0-4.4",
+        "M4.5-4.9",
+        "M5.0-5.4",
+        "M5.5-5.9",
+        "M6.0+",
+    ]
+    magnitude_band_counts_by_window = {
+        window: {
+            band: magnitude_band_counts[(window, band)]
+            for band in magnitude_bands
+        }
+        for window in ("baseline", "recent")
+    }
+    magnitude_band_fractions_by_window = {}
+    for window in ("baseline", "recent"):
+        window_total = counters[f"{window}_events"]
+        magnitude_band_fractions_by_window[window] = {
+            band: count / window_total
+            for band, count in magnitude_band_counts_by_window[window].items()
+        }
+    if counters["baseline_events"] and counters["recent_events"]:
+        magnitude_band_total_variation_distance: float | None = 0.5 * sum(
+            abs(
+                magnitude_band_fractions_by_window["baseline"][band]
+                - magnitude_band_fractions_by_window["recent"][band]
+            )
+            for band in magnitude_bands
+        )
+    else:
+        magnitude_band_total_variation_distance = None
+
     return {
         "status": "screen_complete" if candidates else "insufficient_baseline_data",
         "model": "usgs_exact_conditional_poisson_rate_scan_with_benjamini_yekutieli",
@@ -753,6 +800,11 @@ def scan_activity_rates(
             "magnitude_type_fractions_by_window": magnitude_type_fractions_by_window,
             "magnitude_type_total_variation_distance": (
                 magnitude_type_total_variation_distance
+            ),
+            "magnitude_band_counts_by_window": magnitude_band_counts_by_window,
+            "magnitude_band_fractions_by_window": magnitude_band_fractions_by_window,
+            "magnitude_band_total_variation_distance": (
+                magnitude_band_total_variation_distance
             ),
             "excluded_counts": {
                 key.removeprefix("excluded_"): value
