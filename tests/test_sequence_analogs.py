@@ -92,12 +92,12 @@ class SequenceAnalogTests(unittest.TestCase):
         self.assertEqual(result["all_historical_windows_baseline"]["fraction_with_m5_plus"], 1.0)
         analog_view = result["analog_prediction_view"]
         self.assertEqual(analog_view["status"], "insufficient_analogs")
-        self.assertEqual(analog_view["probability_at_least_one_m5_plus"], 1.0)
+        self.assertEqual(analog_view["weighted_fraction_of_windows_with_m5_plus"], 1.0)
         self.assertEqual(analog_view["expected_counts_per_outcome_window"]["M5_plus"], 1.0)
         self.assertEqual(analog_view["time_to_first_event_hours"]["M5_plus"]["weighted_median"], 36.0)
         self.assertEqual(analog_view["most_common_followup_1deg_cells"][0]["cell"], "35:140")
         self.assertEqual(
-            result["all_historical_windows_prediction_baseline"]["probability_at_least_one_m5_plus"],
+            result["all_historical_windows_prediction_baseline"]["weighted_fraction_of_windows_with_m5_plus"],
             1.0,
         )
 
