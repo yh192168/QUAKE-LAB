@@ -130,6 +130,71 @@ class AvailabilityAuditTests(unittest.TestCase):
         self.assertEqual(result["request_start_to_poll_completion_seconds"]["median"], 60.0)
         self.assertEqual(result["origin_to_first_timestamped_observation_delay_hours"]["count"], 1)
 
+    def test_audit_reports_append_only_integrity_and_provenance_coverage(self) -> None:
+        a1 = make_feature("event-a", "2026-01-10T10:00:00Z", 4.1)
+        a2 = make_feature("event-a", "2026-01-10T10:00:00Z", 4.2)
+        b1 = make_feature("event-b", "2026-01-10T10:00:00Z", 4.3)
+        b2 = make_feature("event-b", "2026-01-10T10:00:00Z", 4.4)
+        c1 = make_feature("event-c", "2026-01-10T10:00:00Z", 4.5)
+        c2 = make_feature("event-c", "2026-01-10T10:00:00Z", 4.6)
+
+        rows = [
+            revision("event-a", a1, "2026-01-10T12:00:00Z", request_started="2026-01-10T11:59:00Z"),
+            revision("event-a", a2, "2026-01-10T12:05:00Z", request_started="2026-01-10T12:04:00Z"),
+            revision("event-a", a2, "2026-01-10T12:05:00Z", request_started="2026-01-10T12:04:00Z"),
+            revision("event-b", b1, "2026-01-10T12:30:00Z", request_started="2026-01-10T12:29:00Z"),
+            revision("event-b", b2, "2026-01-10T12:20:00Z", request_started="2026-01-10T12:19:00Z"),
+            revision("event-c", c1, "2026-01-10T12:10:00Z", request_started="2026-01-10T12:09:00Z"),
+            revision("event-c", c2, "2026-01-10T12:15:00Z", request_started="2026-01-10T12:14:00Z"),
+        ]
+        # first_known is an event-level property and should stay stable across versions.
+        rows[1]["first_known_observed_at_utc"] = "2026-01-10T12:00:00Z"
+        rows[2]["first_known_observed_at_utc"] = "2026-01-10T12:00:00Z"
+        rows[3]["first_known_observed_at_utc"] = "2026-01-10T12:20:00Z"
+        rows[4]["first_known_observed_at_utc"] = "2026-01-10T12:20:00Z"
+        rows[5]["first_known_observed_at_utc"] = "2026-01-10T12:00:00Z"
+        rows[6]["first_known_observed_at_utc"] = "2026-01-10T12:05:00Z"
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revisions.jsonl"
+            path.write_text(
+                "".join(json.dumps(item, sort_keys=True) + "\\n" for item in rows),
+                encoding="utf-8",
+            )
+            result = audit_revision_log(
+                path,
+                as_of=datetime(2026, 1, 10, 13, 0, tzinfo=timezone.utc),
+            )
+
+        self.assertEqual(result["integrity"]["distinct_event_versions"], 6)
+        self.assertEqual(result["integrity"]["duplicate_event_version_groups"], 1)
+        self.assertEqual(result["integrity"]["duplicate_event_version_records"], 1)
+        self.assertEqual(result["integrity"]["events_with_duplicate_version_records"], 1)
+        self.assertEqual(result["integrity"]["observation_time_order_regressions"], 1)
+        self.assertEqual(result["integrity"]["events_with_conflicting_first_known_timestamps"], 1)
+        self.assertEqual(result["provenance_field_coverage"]["known_records_with_request_start_timestamp"], 7)
+        self.assertEqual(result["provenance_field_coverage"]["known_records_missing_first_known_timestamp"], 0)
+
+    def test_read_revision_log_rejects_malformed_properties_and_unknown_flag(self) -> None:
+        feature = make_feature("event-a", "2026-01-10T11:00:00Z", 4.1)
+        record = revision("event-a", feature, "2026-01-10T12:00:00Z")
+        malformed_feature = dict(feature, properties=["not", "an", "object"])
+        malformed_properties = revision(
+            "event-a", malformed_feature, "2026-01-10T12:00:00Z"
+        )
+        malformed_flag = dict(record, observation_time_unknown="false")
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revisions.jsonl"
+            path.write_text(
+                json.dumps(malformed_properties) + "\\n", encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "properties must be an object"):
+                read_revision_log(path)
+            path.write_text(json.dumps(malformed_flag) + "\\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "must be a boolean"):
+                read_revision_log(path)
+
     def test_read_revision_log_rejects_hash_mismatch_and_partial_line(self) -> None:
         feature = make_feature("event-a", "2026-01-10T11:00:00Z", 4.1)
         record = revision("event-a", feature, "2026-01-10T12:00:00Z")
