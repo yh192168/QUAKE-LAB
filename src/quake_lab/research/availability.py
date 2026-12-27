@@ -347,6 +347,11 @@ def audit_revision_log(
     events_with_conflicting_first_known_times = sum(
         len(values) > 1 for values in first_known_values_by_event.values()
     )
+    events_with_first_known_not_matching_earliest_observation = sum(
+        event_id in first_seen
+        and any(value != first_seen[event_id] for value in reported_values)
+        for event_id, reported_values in first_known_values_by_event.items()
+    )
     known_records_missing_request_start = sum(
         record["_request_started_at"] is None for record in known
     )
@@ -390,6 +395,38 @@ def audit_revision_log(
         "usgs_updated_to_project_capture_delay_hours": _distribution(update_capture_delay_hours),
         "request_start_to_poll_completion_seconds": _distribution(poll_duration_seconds),
         "integrity": {
+            "status": (
+                "issues_detected"
+                if (
+                    duplicate_version_keys
+                    or observation_order_regressions
+                    or events_with_conflicting_first_known_times
+                    or events_with_first_known_not_matching_earliest_observation
+                    or negative_update_capture_delays
+                )
+                else "clean"
+            ),
+            "issue_categories": [
+                category
+                for category, detected in (
+                    ("duplicate_event_versions", bool(duplicate_version_keys)),
+                    ("observation_time_order_regressions", bool(observation_order_regressions)),
+                    ("conflicting_first_known_timestamps", bool(events_with_conflicting_first_known_times)),
+                    (
+                        "first_known_timestamp_not_equal_to_earliest_observation",
+                        bool(events_with_first_known_not_matching_earliest_observation),
+                    ),
+                    ("negative_usgs_updated_to_capture_delay", bool(negative_update_capture_delays)),
+                )
+                if detected
+            ],
+            "issue_category_count": sum((
+                bool(duplicate_version_keys),
+                bool(observation_order_regressions),
+                bool(events_with_conflicting_first_known_times),
+                bool(events_with_first_known_not_matching_earliest_observation),
+                bool(negative_update_capture_delays),
+            )),
             "distinct_event_versions": len(version_occurrences),
             "duplicate_event_version_groups": len(duplicate_version_keys),
             "duplicate_event_version_records": duplicate_version_records,
@@ -397,6 +434,9 @@ def audit_revision_log(
             "observation_time_order_regressions": observation_order_regressions,
             "events_with_conflicting_first_known_timestamps": (
                 events_with_conflicting_first_known_times
+            ),
+            "events_with_first_known_not_matching_earliest_observation": (
+                events_with_first_known_not_matching_earliest_observation
             ),
         },
         "provenance_field_coverage": {
