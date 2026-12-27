@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from quake_lab.research.sequence_analogs import WEIGHTS, _aligned_pattern_similarity, sequence_analog_search
+from quake_lab.research.sequence_analogs import WEIGHTS, _aligned_pattern_similarity, _hourly_pattern_jst, sequence_analog_search
 
 
 def usgs_feature(event_id: str, when: str, magnitude: float, *,
@@ -27,6 +27,16 @@ def usgs_feature(event_id: str, when: str, magnitude: float, *,
 
 
 class SequenceAnalogTests(unittest.TestCase):
+    def test_hourly_pattern_uses_japan_standard_time(self) -> None:
+        events = [
+            {"time": datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc)},
+            {"time": datetime(2026, 1, 1, 15, 0, tzinfo=timezone.utc)},
+        ]
+        counts = _hourly_pattern_jst(events)
+        self.assertEqual(counts[21], 1)
+        self.assertEqual(counts[0], 1)
+        self.assertEqual(sum(counts), 2)
+
     def test_daily_pattern_similarity_preserves_day_order(self) -> None:
         self.assertEqual(_aligned_pattern_similarity([1, 0, 0, 1], [1, 0, 0, 1]), 1.0)
         self.assertEqual(_aligned_pattern_similarity([1, 0, 0, 1], [0, 1, 1, 0]), 0.0)
