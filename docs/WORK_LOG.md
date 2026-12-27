@@ -762,3 +762,9 @@ Test whether similarity-selected historical follow-up patterns improve held-out 
 - Top-five 1-degree cell hit coverage: analog 996/9,452 observed M4+ events (10.54%) vs all-prior baseline 688/9,452 (7.28%), a +3.26 percentage-point descriptive gain. This is a recall-like coverage measure, not location precision.
 - The optimized implementation precomputes each historical window's signature and outcome once. Its metrics matched the earlier correct but slower implementation to reported precision, confirming the optimization did not change results.
 - Interpretation: historical analog matching appears to improve count estimates and broad-cell coverage on this origin-time replay sample, but it does not improve M5+ occurrence Brier score or M5+/M6+ timing error. It is not yet a validated earthquake prediction method.
+
+
+### Final optimized implementation confirmation — run 52038523010
+- The cached-signature/counter implementation passed 71 tests (test run 52038523013) and completed the full 329-window evaluation successfully (run 52038523010).
+- Its metrics are identical to the earlier correct implementation at the displayed precision: M5+ Brier 0.101662 vs 0.097859 baseline; M6+ Brier 0.164494 vs 0.164941; count MAE M4+ 9.173 vs 11.454, M5+ 2.075 vs 2.211, M6+ 0.4362 vs 0.4474; top-five location-cell hit coverage 10.54% vs 7.28%.
+- Final artifact ID: 17947042384, retained through 2027-03-27. The workflow is linked from the repository Actions tab and is scheduled daily.
