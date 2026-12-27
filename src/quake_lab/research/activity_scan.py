@@ -234,7 +234,12 @@ def binomial_two_sided_pvalue(
         raise ValueError("trials must be an integer")
     if trials < 0 or not 0 <= observed <= trials:
         raise ValueError("require trials >= 0 and 0 <= observed <= trials")
-    if not math.isfinite(probability) or not 0.0 < probability < 1.0:
+    if (
+        isinstance(probability, bool)
+        or not isinstance(probability, (int, float))
+        or not math.isfinite(probability)
+        or not 0.0 < probability < 1.0
+    ):
         raise ValueError("probability must be finite and strictly between 0 and 1")
     if trials == 0:
         return 1.0
@@ -282,9 +287,19 @@ def scan_activity_rates(
         raise ValueError("recent_days must be an integer >= 1")
     if isinstance(baseline_days, bool) or not isinstance(baseline_days, int) or baseline_days < 1:
         raise ValueError("baseline_days must be an integer >= 1")
-    if not math.isfinite(minimum_magnitude) or not 4.0 <= minimum_magnitude <= 9.9:
+    if (
+        isinstance(minimum_magnitude, bool)
+        or not isinstance(minimum_magnitude, (int, float))
+        or not math.isfinite(minimum_magnitude)
+        or not 4.0 <= minimum_magnitude <= 9.9
+    ):
         raise ValueError("minimum_magnitude must be between 4.0 and 9.9 to match the historical catalog floor")
-    if not math.isfinite(grid_degrees) or not 0.5 <= grid_degrees <= 10.0:
+    if (
+        isinstance(grid_degrees, bool)
+        or not isinstance(grid_degrees, (int, float))
+        or not math.isfinite(grid_degrees)
+        or not 0.5 <= grid_degrees <= 10.0
+    ):
         raise ValueError("grid_degrees must be between 0.5 and 10.0")
     if (
         isinstance(minimum_baseline_events, bool)
@@ -292,7 +307,12 @@ def scan_activity_rates(
         or minimum_baseline_events < 1
     ):
         raise ValueError("minimum_baseline_events must be an integer >= 1")
-    if not math.isfinite(fdr_level) or not 0.0 < fdr_level < 1.0:
+    if (
+        isinstance(fdr_level, bool)
+        or not isinstance(fdr_level, (int, float))
+        or not math.isfinite(fdr_level)
+        or not 0.0 < fdr_level < 1.0
+    ):
         raise ValueError("fdr_level must be strictly between 0 and 1")
 
     cutoff = as_of.astimezone(timezone.utc)
