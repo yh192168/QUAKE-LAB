@@ -212,9 +212,13 @@ def build_as_of_catalog(
 
     features: list[dict[str, Any]] = []
     excluded_future_origin = 0
+    excluded_missing_origin_time = 0
     for record in latest_by_id.values():
         origin_at = record["_origin_at"]
-        if origin_at is not None and origin_at > cutoff:
+        if origin_at is None:
+            excluded_missing_origin_time += 1
+            continue
+        if origin_at > cutoff:
             excluded_future_origin += 1
             continue
         features.append(record["feature"])
@@ -234,6 +238,7 @@ def build_as_of_catalog(
                 "unknown_time_revisions_excluded": True,
                 "selected_event_versions": len(features),
                 "excluded_future_origin_events": excluded_future_origin,
+                "excluded_missing_origin_time_events": excluded_missing_origin_time,
                 "revision_log_records_considered": len(records),
                 "note": (
                     "This is an as-observed-by-this-project snapshot, not the exact "
@@ -264,6 +269,7 @@ def audit_revision_log(
     origin_delay_hours: list[float] = []
     update_capture_delay_hours: list[float] = []
     poll_duration_seconds: list[float] = []
+    first_known_record_by_event: dict[str, dict[str, Any]] = {}
     for record in known:
         observed_at = record["_observed_at"]
         if observed_at is None:
@@ -271,10 +277,7 @@ def audit_revision_log(
         previous = first_seen.get(record["event_id"])
         if previous is None or observed_at < previous:
             first_seen[record["event_id"]] = observed_at
-        if record["_origin_at"] is not None:
-            origin_delay_hours.append(
-                (observed_at - record["_origin_at"]).total_seconds() / 3600
-            )
+            first_known_record_by_event[record["event_id"]] = record
         if record["_updated_at"] is not None:
             update_capture_delay_hours.append(
                 (observed_at - record["_updated_at"]).total_seconds() / 3600
@@ -282,6 +285,12 @@ def audit_revision_log(
         if record["_request_started_at"] is not None:
             poll_duration_seconds.append(
                 (observed_at - record["_request_started_at"]).total_seconds()
+            )
+
+    for record in first_known_record_by_event.values():
+        if record["_origin_at"] is not None:
+            origin_delay_hours.append(
+                (record["_observed_at"] - record["_origin_at"]).total_seconds() / 3600
             )
 
     observed_times = [record["_observed_at"] for record in known if record["_observed_at"]]
