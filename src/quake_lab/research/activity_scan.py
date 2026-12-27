@@ -57,7 +57,7 @@ def merge_usgs_catalogs(
     seen_recent: set[str] = set()
     duplicate_ids = 0
     missing_ids = 0
-    recent_overrides = 0
+    recent_overrides: set[str] = set()
 
     for source_name, features in sources:
         for feature in features:
@@ -73,8 +73,8 @@ def merge_usgs_catalogs(
             if event_id in seen:
                 duplicate_ids += 1
             seen.add(event_id)
-            if source_name == "recent" and event_id in by_id:
-                recent_overrides += 1
+            if source_name == "recent" and event_id in seen_history:
+                recent_overrides.add(event_id)
             by_id[event_id] = feature
 
     merged = [by_id[event_id] for event_id in sorted(by_id)]
@@ -84,7 +84,7 @@ def merge_usgs_catalogs(
         "historical_unique_event_count": len(seen_history),
         "recent_unique_event_count": len(seen_recent),
         "overlapping_event_ids": len(seen_history & seen_recent),
-        "recent_versions_preferred": recent_overrides,
+        "recent_versions_preferred": len(recent_overrides),
         "duplicate_ids_within_source": duplicate_ids,
         "features_missing_event_id": missing_ids,
         "merged_unique_event_count": len(merged),
@@ -447,6 +447,7 @@ def scan_activity_rates(
     decreased = [item for item in significant if item["direction"] == "decrease"]
 
     return {
+        "status": "screen_complete" if candidates else "insufficient_baseline_data",
         "model": "usgs_exact_conditional_poisson_rate_scan_with_benjamini_yekutieli",
         "analysis_type": "retrospective_catalog_rate_change_screen",
         "is_earthquake_prediction": False,
