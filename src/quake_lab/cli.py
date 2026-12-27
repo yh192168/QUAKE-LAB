@@ -747,6 +747,15 @@ def run_activity_scan(args: argparse.Namespace) -> int:
         f"Strata tested: {quality['strata_tested']}; "
         f"skipped for sparse baseline: {quality['strata_skipped_for_low_baseline_count']}"
     )
+    type_shift = quality["magnitude_type_total_variation_distance"]
+    if type_shift is not None:
+        print(f"Magnitude-type mix difference (total variation, 0-1): {type_shift:.3f}")
+        for window in ("baseline", "recent"):
+            mix = quality["magnitude_type_fractions_by_window"][window]
+            print(
+                f"  {window} magnitude types: "
+                + ", ".join(f"{kind}={fraction:.1%}" for kind, fraction in sorted(mix.items()))
+            )
     print(
         f"Significant after Benjamini-Yekutieli FDR {args.fdr_level:.3f}: "
         f"{summary['significant_strata']} "
