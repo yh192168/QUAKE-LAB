@@ -990,3 +990,17 @@ Add a reproducible, non-operational statistical screen for differences between r
   - Same cell, shallow 0–70 km, M4+: rate ratio 0.2173; q=0.04764.
 - These values are a single retrospective current-vintage USGS catalog comparison. The test assumes independent Poisson counts; earthquake clustering/aftershocks and catalog completeness changes can make p-values optimistic. The result is not a prediction, alert, or evidence about the likelihood of a future large earthquake.
 
+## 2026-12-27 — Session 024: 24-hour event clustering diagnostics
+
+### Objective
+Expose how concentrated event counts are within each tested stratum, so the independent-Poisson assumption behind the exact conditional rate test can be inspected rather than accepted implicitly.
+
+### Files changed
+- `src/quake_lab/research/activity_scan.py` — aggregate each tested stratum into equal 24-hour elapsed-time bins and report active-bin count/fraction, maximum bin count, and Fano factor (sample variance / mean) for both time windows.
+- `tests/test_activity_scan.py` — add a synthetic example with equal total counts but different temporal concentration; verify that the rate test p-value is unchanged while the recent Fano factor reflects clustering.
+- `src/quake_lab/cli.py` — print baseline-to-recent Fano factors on significant strata and explicitly label them descriptive, not a correction.
+- `docs/ACTIVITY_RATE_SCAN.md`, `README.md` — explain interpretation and limitations.
+
+### Safeguards
+- The Fano factor is descriptive only; it does not alter raw p-values, BY q-values, or significance decisions.
+- A high value is consistent with temporal clustering or rate heterogeneity, not proof of aftershock dependence.
