@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.10.0] - 2026-12-27
+- Add historical USGS Japan M4+ catalog backfill from 1973 onward.
+- Add retrospective sequence analog search with explicit feature similarity, top historical matches, and observed post-window event records.
+- Add command-line tools and GitHub Actions workflows for historical data acquisition, recurring analog reports, and tests.
+
+
 ## [0.9.0] - 2026-12-27
 - Add experimental USGS-only regional and magnitude-stratified aggregate count forecasts, including daily horizon buckets.
 - Add regional-forecast CLI and offline tests. Outputs remain explicitly non-operational and non-predictive for individual events.
