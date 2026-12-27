@@ -50,6 +50,18 @@ For each selected analog, the report includes the observed M4+, M5+, and M6+ cou
 
 The summary over the top analogs reports empirical fractions and Wilson intervals for windows containing at least one M5+ or M6+ event, plus quantiles of follow-up event counts. The report also compares these fractions with the same outcome statistics across every eligible historical window. This provides context for whether the selected analogs differ from the catalog-wide baseline; it is still a descriptive, similarity-selected comparison, not a calibrated probability. These are descriptive proportions in a similarity-selected historical sample, not probabilities calibrated for the current sequence. A small selected sample is marked `insufficient_analogs`.
 
+## Analog outcomes as one forecast perspective
+
+The report also exposes `analog_prediction_view` as a separate experimental evidence stream. It uses a softmax weighting of the selected analog windows:
+
+`weight = exp((similarity_score - maximum_score) / 10)`
+
+The normalized weights are used to summarize the historical follow-up windows, not to turn the similarity score into a probability. The output includes similarity-weighted probabilities that a follow-up window contained M5+ or M6+ events, expected M4+/M5+/M6+ counts, weighted time-to-first-event ranges, expected counts by day and JST hour, and the most common 1-degree cells where follow-up events were actually observed. It also reports the effective sample size, because 20 selected examples can carry much less than 20 independent examples when their weights are concentrated.
+
+An equal-weight summary across all eligible historical windows is emitted alongside the analog view. Differences between them are descriptive deltas, not risk multipliers. The analog view should be one component beside the stationary-rate baseline, catalog quality checks, and other independently evaluated evidence. It must not be treated as the sole forecast or blended into a single operational probability until chronological held-out evaluation demonstrates calibration and skill.
+
+The spatial cells show where earthquakes occurred after historical analog windows. They are not predicted epicenters. Likewise, the time-to-first-event and JST-hour profiles describe historical follow-up timing; they do not predict a future event hour.
+
 ## Reproducibility and safeguards
 
 The JSON report stores input-file SHA-256 values, current event coordinates and hourly JST counts, the historical candidate count, component weights, each selected analog's pre-event centroid/hour profile, and its observed follow-up events. Source event identifiers and reported magnitude types are preserved.
