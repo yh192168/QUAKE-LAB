@@ -63,7 +63,7 @@ class AnalogBacktestTests(unittest.TestCase):
         self.assertEqual(row["analog_forecast"]["weighted_fraction_of_windows_with_m5_plus"], 0.5)
         self.assertEqual(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m5_plus"], 0.5)
         self.assertEqual(row["analog_forecast"]["time_to_first_event_hours"]["M5_plus"]["weighted_median"], 36.0)
-        self.assertEqual(result["summary"]["timing_error"]["M5_plus"]["mean_absolute_error_hours"], 24.0)
+        self.assertEqual(result["summary"]["timing_error"]["M5_plus"]["analog"]["mean_absolute_error_hours"], 24.0)
         for analog in row["selected_analogs"]:
             self.assertLessEqual(
                 datetime.fromisoformat(analog["outcome_end_utc"].replace("Z", "+00:00")),
@@ -90,9 +90,17 @@ class AnalogBacktestTests(unittest.TestCase):
                     outcome_days=7,
                     minimum_prior_windows=1,
                 )
+            invalid_history_path = Path(directory) / "missing-end.geojson"
+            invalid_history_path.write_text(json.dumps({
+                "type": "FeatureCollection",
+                "metadata": {"quake_lab_history": {
+                    "start_time": "2026-01-01T00:00:00Z",
+                }},
+                "features": [],
+            }), encoding="utf-8")
             with self.assertRaises(ValueError):
                 walk_forward_analog_backtest(
-                    history_geojson=path,
+                    history_geojson=invalid_history_path,
                     start_issue=datetime(2026, 2, 15, tzinfo=timezone.utc),
                     end_issue=datetime(2026, 2, 15, tzinfo=timezone.utc),
                     minimum_prior_windows=1,
