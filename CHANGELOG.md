@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.19.0] - 2026-12-27
+- Add a retrospective USGS M4+ activity-rate scan across Japan-area grid cells, depth bands, and magnitude thresholds.
+- Compare unequal recent/baseline windows using an exact conditional binomial test and Benjamini–Yekutieli q-value adjustment.
+- Record input hashes, source merge statistics, window definitions, exclusions, and scan artifacts in the hourly collection workflow.
+
 ## [0.18.1] - 2026-12-27
 - Extend revision-audit reports with duplicate-version, observation-order, and first-known timestamp integrity diagnostics.
 - Report request-start and first-known timestamp field coverage to track provenance maturity.
