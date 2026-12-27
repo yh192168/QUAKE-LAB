@@ -433,8 +433,8 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     analog_view = result["analog_prediction_view"]
     analog_baseline = result["all_historical_windows_prediction_baseline"]
     print(f"Analog evidence status: {analog_view['status']}")
-    print(f"Analog-weighted P(M5+ in next {result['outcome_days']}d): {analog_view['probability_at_least_one_m5_plus']}")
-    print(f"All-window P(M5+): {analog_baseline['probability_at_least_one_m5_plus']}")
+    print(f"Similarity-weighted historical M5+ follow-up fraction in next {result['outcome_days']}d): {analog_view['weighted_fraction_of_windows_with_m5_plus']}")
+    print(f"All-window historical M5+ follow-up fraction: {analog_baseline['weighted_fraction_of_windows_with_m5_plus']}")
     print(f"Analog effective sample size: {analog_view['effective_sample_size']}")
     expected = analog_view["expected_counts_per_outcome_window"]
     print(f"Analog expected counts: M4+={expected['M4_plus']}, M5+={expected['M5_plus']}, M6+={expected['M6_plus']}")
@@ -447,7 +447,7 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
             f"expected={cell['expected_events_per_horizon']}, share={cell['share_of_weighted_followup_events']}"
         )
     delta = result["baseline_comparison"]["top_analogs_minus_all_windows_m5_plus_fraction"]
-    print(f"Top analog minus all-window M5+ difference: {delta}")
+    print(f"Analog-minus-all-history M5+ fraction difference: {delta}")
     print(f"Top analog M6+ fraction: {summary['fraction_with_m6_plus']}")
     print(f"All-window M6+ fraction: {baseline['fraction_with_m6_plus']}")
     for analog in result["top_analogs"][:5]:
