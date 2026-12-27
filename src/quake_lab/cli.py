@@ -421,6 +421,8 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     print(f"Current USGS M4+ events: {result['current_window']['usgs_m4_plus_count']}")
     print(f"Historical candidate windows: {result['historical_catalog']['candidate_window_count']}")
     print(f"Selected analogs: {result['selected_analog_count']}")
+    center = result["current_window"]["centroid"]
+    print(f"Current-window observed centroid: {center['latitude']:.3f}, {center['longitude']:.3f}")
     summary = result["summary_of_afterward"]
     print(f"Sample status: {summary['sample_status']}")
     print(f"After-window median M4+ count: {summary['median_followup_m4_plus_count']}")
@@ -438,9 +440,14 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
             f"({largest['latitude']:.3f}, {largest['longitude']:.3f})"
             if largest else "no M4+ event in follow-up"
         )
+        analog_center = analog["pre_event_centroid"]
+        center_text = (
+            f"pre-event centroid=({analog_center['latitude']:.3f}, {analog_center['longitude']:.3f}); "
+            if analog_center else "pre-event centroid=unavailable; "
+        )
         print(
             f"{analog['window_start_utc']} similarity={analog['similarity_score']:.1f}/100; "
-            f"afterward: {largest_text}"
+            f"{center_text}afterward: {largest_text}"
         )
     print(f"Report: {args.output}")
     print("Historical analogs are not predictions; similarity scores are not probabilities.")
