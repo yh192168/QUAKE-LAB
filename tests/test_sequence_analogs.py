@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from quake_lab.research.sequence_analogs import _aligned_pattern_similarity, sequence_analog_search
+from quake_lab.research.sequence_analogs import WEIGHTS, _aligned_pattern_similarity, sequence_analog_search
 
 
 def usgs_feature(event_id: str, when: str, magnitude: float, *,
