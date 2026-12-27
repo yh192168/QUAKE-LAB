@@ -598,7 +598,7 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
             f"M4+ count MAE analog={m4_count['analog_mae']}, "
             f"baseline={m4_count['all_prior_windows_mae']}"
         )
-    print("Paired moving-block bootstrap (analog minus all-prior; negative is better for error/Brier):")
+    print("Paired moving-block bootstrap: analog minus all-prior (negative favors analog for error/Brier; positive for coverage):")
     for metric, interval in summary["block_bootstrap_uncertainty"].items():
         print(
             f"  {metric}: mean={interval['mean_difference']}, "
