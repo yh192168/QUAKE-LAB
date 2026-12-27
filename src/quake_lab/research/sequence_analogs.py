@@ -18,7 +18,8 @@ MAG_BINS = (("M4.0-4.9", 4.0, 5.0), ("M5.0-5.9", 5.0, 6.0), ("M6.0+", 6.0, math.
 DEPTH_BINS = (("0-30km", 0.0, 30.0), ("30-70km", 30.0, 70.0), ("70-300km", 70.0, 300.0), ("300km+", 300.0, math.inf))
 WEIGHTS = {
     "event_count": 0.15,
-    "daily_pattern": 0.20,
+    "daily_pattern": 0.15,
+    "hour_of_day_pattern_jst": 0.05,
     "centroid": 0.15,
     "spatial_grid_distribution": 0.15,
     "spatial_spread": 0.10,
@@ -222,6 +223,15 @@ def _spread(events: list[dict[str, Any]]) -> float | None:
     return math.sqrt(sum(value * value for value in distances) / len(distances))
 
 
+def _hourly_pattern_jst(events: list[dict[str, Any]]) -> list[int]:
+    """Count events by local Japan Standard Time hour (0 through 23)."""
+    counts = [0] * 24
+    japan_time = timezone(timedelta(hours=9))
+    for item in events:
+        counts[item["time"].astimezone(japan_time).hour] += 1
+    return counts
+
+
 def _daily_pattern(events: list[dict[str, Any]], start: datetime, days: int) -> list[int]:
     counts = [0] * days
     for item in events:
@@ -267,6 +277,10 @@ def _compare_windows(
         "daily_pattern": _aligned_pattern_similarity(
             _daily_pattern(current, current_start, days),
             _daily_pattern(analog, analog_start, days),
+        ),
+        "hour_of_day_pattern_jst": _aligned_pattern_similarity(
+            _hourly_pattern_jst(current),
+            _hourly_pattern_jst(analog),
         ),
         "centroid": center_score,
         "spatial_grid_distribution": _distribution_similarity(
@@ -490,6 +504,7 @@ def sequence_analog_search(
             },
             "spatial_spread_km": _spread(current),
             "spatial_cells": _spatial_cells(current),
+            "hourly_jst_counts": _hourly_pattern_jst(current),
             "events": [_public_event(item) for item in current],
         },
         "historical_catalog": {
