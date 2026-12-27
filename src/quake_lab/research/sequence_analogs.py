@@ -519,10 +519,10 @@ def _build_analog_prediction_view(
         "effective_sample_size": round(effective_n, 3),
         "weighting": weighting,
         "similarity_weight_temperature_points": temperature if similarity_weighted else None,
-        "probability_at_least_one_m5_plus": round(
+        "weighted_fraction_of_windows_with_m5_plus": round(
             weighted_probability(lambda outcome: outcome["count_m5_plus"] > 0), 5
         ),
-        "probability_at_least_one_m6_plus": round(
+        "weighted_fraction_of_windows_with_m6_plus": round(
             weighted_probability(lambda outcome: outcome["count_m6_plus"] > 0), 5
         ),
         "expected_counts_per_outcome_window": {
@@ -643,13 +643,13 @@ def sequence_analog_search(
         candidates, similarity_weighted=False
     )
     analog_prediction_view["difference_vs_all_historical_windows"] = {
-        "probability_at_least_one_m5_plus": round(
-            analog_prediction_view["probability_at_least_one_m5_plus"]
-            - historical_prediction_baseline["probability_at_least_one_m5_plus"], 5
+        "weighted_fraction_of_windows_with_m5_plus": round(
+            analog_prediction_view["weighted_fraction_of_windows_with_m5_plus"]
+            - historical_prediction_baseline["weighted_fraction_of_windows_with_m5_plus"], 5
         ),
-        "probability_at_least_one_m6_plus": round(
-            analog_prediction_view["probability_at_least_one_m6_plus"]
-            - historical_prediction_baseline["probability_at_least_one_m6_plus"], 5
+        "weighted_fraction_of_windows_with_m6_plus": round(
+            analog_prediction_view["weighted_fraction_of_windows_with_m6_plus"]
+            - historical_prediction_baseline["weighted_fraction_of_windows_with_m6_plus"], 5
         ),
         "expected_m4_plus_count": round(
             analog_prediction_view["expected_counts_per_outcome_window"]["M4_plus"]
