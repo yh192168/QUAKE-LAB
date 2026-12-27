@@ -90,3 +90,17 @@ Evaluate whether similarity-weighted post-window outcomes add information beyond
 Report Brier scores for binary M5+/M6+ outcomes, mean absolute error for M4+/M5+/M6+ event counts, conditional first-event timing error by magnitude threshold, and top-five 1-degree-cell coverage for held-out M4+ locations. Compare every metric with the all-prior-window baseline computed at the same issue time. Retain per-issue rows and input hashes.
 
 The present multi-decade USGS snapshot supports an origin-time-only retrospective evaluation, not strict first-publication-time replay. Historical magnitude and location revisions may have become available after the issue times being simulated. A positive score is preliminary only until archived first-seen event versions, independent periods, and external source comparisons are available.
+
+
+## Phase 8 — event availability and point-in-time snapshots
+
+- Preserve the beginning and completion time of each USGS polling request.
+- Record each distinct source-feature version once, identified by the event ID and canonical SHA-256.
+- Treat poll completion as the conservative project-observed availability time; do not substitute the USGS `updated` property for first publication.
+- Keep legacy versions without a poll timestamp explicitly unknown.
+- Reconstruct point-in-time catalogs by selecting the latest version observed no later than the issue time; exclude unknown-time versions, missing origin times, and origin times later than the cutoff.
+- Audit the fraction of timestamped revisions, per-event version counts, origin-to-first-timestamped-observation lag, and USGS-updated-to-project-capture lag.
+- Extend the rolling collection window to 30 days to observe more late revisions; track the coverage boundary and do not assume changes after the window are captured.
+- Do not run or interpret a strict as-of backtest until the observed event history spans enough time to construct training and held-out windows. The current multi-decade historical backfill is not suitable for this test because its original observation times are unknown.
+
+A point-in-time QUAKE-LAB catalog is still not a precise replay of the USGS publication stream. The request-start/completion interval bounds when the project retrieved a version; exact publication timestamps require a source-provided creation time or a continuous external archive.
