@@ -427,6 +427,7 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
     print(f"Sample status: {summary['sample_status']}")
     print(f"After-window median M4+ count: {summary['median_followup_m4_plus_count']}")
     print(f"After-window empirical fraction with M5+: {summary['fraction_with_m5_plus']}")
+    print(f"Median hours to first follow-up M4+: {summary['median_hours_to_first_followup_m4_plus']}")
     baseline = result["all_historical_windows_baseline"]
     print(f"All-window baseline fraction with M5+: {baseline['fraction_with_m5_plus']}")
     delta = result["baseline_comparison"]["top_analogs_minus_all_windows_m5_plus_fraction"]
@@ -445,9 +446,16 @@ def run_sequence_analogs(args: argparse.Namespace) -> int:
             f"pre-event centroid=({analog_center['latitude']:.3f}, {analog_center['longitude']:.3f}); "
             if analog_center else "pre-event centroid=unavailable; "
         )
+        hour_score = analog["similarity_components"]["hour_of_day_pattern_jst"]
+        first_followup = analog["afterward"]["events"][0] if analog["afterward"]["events"] else None
+        first_text = (
+            f"first follow-up M4+={first_followup['time_utc']}; "
+            if first_followup else "no follow-up M4+; "
+        )
         print(
             f"{analog['window_start_utc']} similarity={analog['similarity_score']:.1f}/100; "
-            f"{center_text}afterward: {largest_text}"
+            f"JST-hour-similarity={hour_score:.1f}; {center_text}{first_text}"
+            f"largest afterward: {largest_text}"
         )
     print(f"Report: {args.output}")
     print("Historical analogs are not predictions; similarity scores are not probabilities.")
