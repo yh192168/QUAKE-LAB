@@ -14,7 +14,7 @@ import math
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from quake_lab.research.sequence_analogs import (
     MAG_BINS,
@@ -24,7 +24,6 @@ from quake_lab.research.sequence_analogs import (
     _centroid,
     _count_similarity,
     _depth_bin,
-    _distribution_similarity,
     _haversine_km,
     _hourly_pattern_jst,
     _load_geojson,
@@ -69,6 +68,19 @@ def _signature(
     }
 
 
+def _counter_similarity(left: Counter, right: Counter) -> float:
+    left_total, right_total = sum(left.values()), sum(right.values())
+    if left_total == 0 and right_total == 0:
+        return 1.0
+    if left_total == 0 or right_total == 0:
+        return 0.0
+    keys = set(left) | set(right)
+    distance = 0.5 * sum(
+        abs(left.get(key, 0) / left_total - right.get(key, 0) / right_total)
+        for key in keys
+    )
+    return max(0.0, min(1.0, 1.0 - distance))
+
 def _signature_similarity(left: dict[str, Any], right: dict[str, Any]) -> float:
     left_center, right_center = left["centroid"], right["centroid"]
     if left_center is None or right_center is None:
@@ -90,22 +102,18 @@ def _signature_similarity(left: dict[str, Any], right: dict[str, Any]) -> float:
         "daily_pattern": _aligned_pattern_similarity(left["daily"], right["daily"]),
         "hour_of_day_pattern_jst": _aligned_pattern_similarity(left["hourly"], right["hourly"]),
         "centroid": centroid_score,
-        "spatial_grid_distribution": _distribution_similarity(
-            list(left["spatial_cells"].elements()),
-            list(right["spatial_cells"].elements()),
+        "spatial_grid_distribution": _counter_similarity(
+            left["spatial_cells"], right["spatial_cells"]
         ),
         "spatial_spread": spread_score,
-        "magnitude_distribution": _distribution_similarity(
-            list(left["magnitude"].elements()),
-            list(right["magnitude"].elements()),
+        "magnitude_distribution": _counter_similarity(
+            left["magnitude"], right["magnitude"]
         ),
-        "depth_distribution": _distribution_similarity(
-            list(left["depth"].elements()),
-            list(right["depth"].elements()),
+        "depth_distribution": _counter_similarity(
+            left["depth"], right["depth"]
         ),
-        "magnitude_type_distribution": _distribution_similarity(
-            list(left["magnitude_type"].elements()),
-            list(right["magnitude_type"].elements()),
+        "magnitude_type_distribution": _counter_similarity(
+            left["magnitude_type"], right["magnitude_type"]
         ),
     }
     return sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
