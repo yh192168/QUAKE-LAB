@@ -121,7 +121,7 @@ class AvailabilityAuditTests(unittest.TestCase):
         self.assertEqual(result["events_with_multiple_recorded_versions"], 1)
         self.assertEqual(result["as_of_snapshot"]["selected_event_versions"], 1)
         self.assertEqual(result["request_start_to_poll_completion_seconds"]["median"], 60.0)
-        self.assertEqual(result["origin_to_first_observed_delay_hours"]["count"], 1)
+        self.assertEqual(result["origin_to_first_timestamped_observation_delay_hours"]["count"], 1)
 
     def test_read_revision_log_rejects_hash_mismatch_and_partial_line(self) -> None:
         feature = make_feature("event-a", "2026-01-10T11:00:00Z", 4.1)
