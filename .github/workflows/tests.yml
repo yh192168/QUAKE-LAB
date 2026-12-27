@@ -41,4 +41,5 @@ jobs:
           quake-lab sequence-analogs --help
           quake-lab backtest-analogs --help
           quake-lab revision-audit --help
+          quake-lab activity-scan --help
           quake-lab audit --help

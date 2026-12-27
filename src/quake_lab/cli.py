@@ -13,6 +13,11 @@ from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.research.analog_backtest import walk_forward_analog_backtest
 from quake_lab.research.availability import audit_revision_log, build_as_of_catalog, read_revision_log
+from quake_lab.research.activity_scan import (
+    load_geojson_feature_collection,
+    merge_usgs_catalogs,
+    scan_activity_rates,
+)
 from quake_lab.research.catalog_audit import audit_catalog_rows
 from quake_lab.research.crossmatch import generate_crossmatch_candidates
 from quake_lab.research.regional_forecast import regional_magnitude_forecast
@@ -186,6 +191,33 @@ def build_parser() -> argparse.ArgumentParser:
         "--output",
         type=Path,
         default=Path("reports/revision_availability_audit.json"),
+    )
+
+    activity_scan = subparsers.add_parser(
+        "activity-scan",
+        help="screen retrospective USGS earthquake-rate changes by region, depth, and magnitude",
+    )
+    activity_scan.add_argument(
+        "--history-path",
+        type=Path,
+        default=Path("data/raw/usgs_historical_japan_m4.geojson"),
+    )
+    activity_scan.add_argument(
+        "--recent-path",
+        type=Path,
+        default=Path("data/raw/usgs_events.geojson"),
+    )
+    activity_scan.add_argument("--as-of", type=_parse_aware_datetime, default=None)
+    activity_scan.add_argument("--recent-days", type=int, default=30)
+    activity_scan.add_argument("--baseline-days", type=int, default=365)
+    activity_scan.add_argument("--min-magnitude", type=float, default=4.0)
+    activity_scan.add_argument("--grid-degrees", type=float, default=2.0)
+    activity_scan.add_argument("--minimum-baseline-events", type=int, default=5)
+    activity_scan.add_argument("--fdr-level", type=float, default=0.05)
+    activity_scan.add_argument(
+        "--output",
+        type=Path,
+        default=Path("reports/activity_scan.json"),
     )
     return parser
 
@@ -638,6 +670,109 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_activity_scan(args: argparse.Namespace) -> int:
+    if not args.history_path.is_file():
+        raise FileNotFoundError(
+            f"historical USGS catalog does not exist: {args.history_path}; run collect-history first"
+        )
+    if not args.recent_path.is_file():
+        raise FileNotFoundError(
+            f"recent USGS catalog does not exist: {args.recent_path}; run collect first"
+        )
+
+    historical = load_geojson_feature_collection(args.history_path)
+    recent = load_geojson_feature_collection(args.recent_path)
+    features, merge_stats = merge_usgs_catalogs(historical, recent)
+
+    generated_ms = (recent.get("metadata") or {}).get("generated")
+    source_generated_at = None
+    try:
+        if generated_ms is not None and not isinstance(generated_ms, bool):
+            source_generated_at = datetime.fromtimestamp(
+                float(generated_ms) / 1000.0,
+                tz=timezone.utc,
+            )
+    except (TypeError, ValueError, OverflowError, OSError):
+        source_generated_at = None
+
+    if args.as_of is not None:
+        as_of = args.as_of.astimezone(timezone.utc)
+        as_of_basis = "explicit --as-of cutoff"
+    elif source_generated_at is not None:
+        as_of = source_generated_at
+        as_of_basis = "USGS recent-response metadata.generated"
+    else:
+        as_of = datetime.now(timezone.utc)
+        as_of_basis = "local execution time; response metadata.generated unavailable"
+
+    result = scan_activity_rates(
+        features,
+        as_of=as_of,
+        recent_days=args.recent_days,
+        baseline_days=args.baseline_days,
+        minimum_magnitude=args.min_magnitude,
+        grid_degrees=args.grid_degrees,
+        minimum_baseline_events=args.minimum_baseline_events,
+        fdr_level=args.fdr_level,
+    )
+    result["inputs"] = {
+        "historical_catalog": {
+            "path": str(args.history_path),
+            "sha256": hashlib.sha256(args.history_path.read_bytes()).hexdigest(),
+        },
+        "recent_catalog": {
+            "path": str(args.recent_path),
+            "sha256": hashlib.sha256(args.recent_path.read_bytes()).hexdigest(),
+            "usgs_metadata_generated_utc": (
+                source_generated_at.isoformat().replace("+00:00", "Z")
+                if source_generated_at else None
+            ),
+        },
+        "merge": merge_stats,
+        "as_of_basis": as_of_basis,
+    }
+    result["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    result["output_file"] = str(args.output)
+    write_json(args.output, result)
+
+    summary = result["summary"]
+    quality = result["data_quality"]
+    print(f"Activity scan status: {result['status']}")
+    print(f"Analysis cutoff: {result['as_of_utc']} ({as_of_basis})")
+    print(
+        f"Recent / baseline events (M{args.min_magnitude:.1f}+): "
+        f"{quality['recent_event_count']} / {quality['baseline_event_count']}"
+    )
+    print(
+        f"Strata tested: {quality['strata_tested']}; "
+        f"skipped for sparse baseline: {quality['strata_skipped_for_low_baseline_count']}"
+    )
+    print(
+        f"Significant after Benjamini-Yekutieli FDR {args.fdr_level:.3f}: "
+        f"{summary['significant_strata']} "
+        f"(increases={summary['significant_increase_strata']}, "
+        f"decreases={summary['significant_decrease_strata']})"
+    )
+    flagged = [item for item in result["strata"] if item["significant_after_fdr"]]
+    if not flagged:
+        print("No tested stratum passed the selected FDR threshold; this is not proof of no unusual activity.")
+    for item in flagged[:15]:
+        ratio = item["rate_ratio_recent_vs_baseline"]
+        ratio_text = f"{ratio:.2f}x" if ratio is not None else "undefined"
+        print(
+            f"- {item['scope_label']} / {item['depth_band']} / {item['magnitude_label']}: "
+            f"{item['direction']}, rate ratio={ratio_text}, "
+            f"counts={item['recent_count']}/{item['baseline_count']}, "
+            f"q={item['fdr_q_value']:.4g}"
+        )
+    print(f"Report: {args.output}")
+    print(
+        "Retrospective statistical screening only. Seismic clustering and catalog "
+        "completeness can affect results; this is not an earthquake warning or prediction."
+    )
+    return 0
+
+
 def run_revision_audit(args: argparse.Namespace) -> int:
     if not args.revision_path.is_file():
         raise FileNotFoundError(
@@ -757,6 +892,8 @@ def main() -> int:
             return run_audit(args)
         if args.command == "revision-audit":
             return run_revision_audit(args)
+        if args.command == "activity-scan":
+            return run_activity_scan(args)
     except (RuntimeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1

@@ -104,3 +104,16 @@ The present multi-decade USGS snapshot supports an origin-time-only retrospectiv
 - Do not run or interpret a strict as-of backtest until the observed event history spans enough time to construct training and held-out windows. The current multi-decade historical backfill is not suitable for this test because its original observation times are unknown.
 
 A point-in-time QUAKE-LAB catalog is still not a precise replay of the USGS publication stream. The request-start/completion interval bounds when the project retrieved a version; exact publication timestamps require a source-provided creation time or a continuous external archive.
+
+## Phase 9 — retrospective activity-rate screening
+
+- Compare two non-overlapping origin-time windows: a recent window and the immediately preceding baseline window.
+- Keep the analysis on USGS M4.0+ events so the recent window is comparable with the historical M4+ reference catalog.
+- Stratify by the Japan query rectangle, fixed spatial grid cells, all-depth totals, depth bands, and predeclared magnitude thresholds.
+- Use an exact conditional binomial comparison of Poisson count exposures; account for unequal window duration rather than comparing raw counts.
+- Require a minimum baseline count and report skipped strata.
+- Apply Benjamini–Yekutieli adjustment across all tested strata; retain raw p-values, adjusted q-values, effect direction, and rate ratios.
+- Record input-file hashes, cutoff semantics, catalog merge statistics, and all exclusion counts.
+- Label the analysis as retrospective current-vintage catalog screening. Do not treat flags as earthquake warnings, exact-event predictions, or evidence of an impending larger event.
+
+The exact conditional test assumes independent Poisson counts and a constant rate within each window. Earthquake sequences are clustered; aftershock dependence, catalog completeness changes, reporting practices, and later source revisions can invalidate simple-test assumptions. Multiple-testing correction does not repair those model limitations. Predeclare window lengths, grid size, magnitude thresholds, and the minimum sample before comparing runs.

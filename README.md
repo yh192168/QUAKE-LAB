@@ -33,6 +33,7 @@ Requires Python 3.11 or newer. Runtime code uses only the Python standard librar
     quake-lab sync-jma-catalog
     quake-lab crossmatch-candidates
     quake-lab audit
+    quake-lab activity-scan
     quake-lab backtest --start-date 20XX-XX-XX --lookback-days 90 --horizon-days 7
     python -m unittest discover -s tests -v
 
@@ -61,12 +62,13 @@ Use --help to see all options. The audit command reads the normalized CSV and re
 
 - Research plan: docs/RESEARCH_PLAN.md
 - Data sources and limitations: docs/DATA_SOURCES.md
+- Activity-rate scan method: docs/ACTIVITY_RATE_SCAN.md
 - Development record: docs/WORK_LOG.md
 - Change history: CHANGELOG.md
 
 ## Status
 
-Early development. The current release collects USGS event records, archives JMA XML bulletins, extracts selected JMA event observations, audits normalized catalog quality, and includes leakage-aware statistical baseline comparisons. Forecast skill has not yet been demonstrated; continuous historical snapshots must accumulate before meaningful evaluation.
+Early development. The current release collects USGS event records, archives JMA XML bulletins, extracts selected JMA event observations, audits catalog and revision-log quality, and includes statistical baseline comparisons and a retrospective activity-rate screen. Forecast skill has not yet been demonstrated; continuous historical snapshots must accumulate before strict observed-as-of evaluation.
 
 ## Experimental regional and magnitude forecast
 
@@ -81,6 +83,14 @@ The scheduled collector polls a rolling 30-day USGS Japan-area window hourly and
 Run `quake-lab revision-audit` to audit timestamp coverage and write a GeoJSON catalog containing only versions known by the current cutoff. The audit also checks duplicate event-version records, per-event observation-time ordering, conflicting or inaccurate first-known timestamps, negative update-to-capture delays, and coverage of request-start/first-known fields; its integrity section gives a clean/issues-detected status. Use `--as-of YYYY-MM-DDTHH:MM:SSZ` to reconstruct a historical QUAKE-LAB snapshot. Legacy records without retrieval times, records observed after the cutoff, missing origin times, and future-origin events are excluded.
 
 The observation time is the completion of the first QUAKE-LAB poll that returned a version, not the exact instant USGS published it. The old multi-decade backfill has no event-level first-observation times and cannot be converted into a strict point-in-time history. See [the availability provenance methodology](docs/AVAILABILITY_PROVENANCE.md).
+
+## Retrospective activity-rate scan
+
+Run `quake-lab activity-scan` to compare recent USGS Japan-area M4.0+ event rates with the preceding baseline window. The default compares 30 recent days with the previous 365 days, stratified by the full Japan query rectangle, 2-degree grid cells, depth bands, and M4/M5/M6+ thresholds. Sparse strata are skipped rather than assigned unstable tests.
+
+The test is an exact two-sided conditional binomial comparison of two Poisson-rate exposures. All tested strata receive Benjamini–Yekutieli q-values to account for multiple comparisons. Reports include input hashes, the exact cutoff and windows, rate ratios, raw p-values, adjusted q-values, exclusions, and significant increase/decrease counts. The historical catalog is M4+, so the scan does not accept magnitude floors below 4.0.
+
+This is a retrospective comparison using the current-vintage USGS catalog; it is not a replay of what was available at past times. Earthquake clustering and catalog completeness can affect the test assumptions. A flagged rate difference is not a warning or evidence that a larger earthquake is imminent. See [the method and limitations](docs/ACTIVITY_RATE_SCAN.md).
 
 ## Walk-forward evaluation of the analog method
 

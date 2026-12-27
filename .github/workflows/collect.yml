@@ -64,6 +64,17 @@ jobs:
         if: hashFiles('data/raw/usgs_historical_japan_m4.geojson') != ''
         run: quake-lab sequence-analogs --lookback-days 7 --outcome-days 7 --top-k 20
 
+      - name: Scan retrospective USGS activity-rate changes
+        if: hashFiles('data/raw/usgs_historical_japan_m4.geojson') != ''
+        run: |
+          quake-lab activity-scan \
+            --recent-days 30 \
+            --baseline-days 365 \
+            --min-magnitude 4.0 \
+            --grid-degrees 2.0 \
+            --minimum-baseline-events 5 \
+            --fdr-level 0.05
+
       - name: Persist source data and normalized catalog
         run: |
           git config user.name "github-actions[bot]"
@@ -84,6 +95,15 @@ jobs:
         with:
           name: quake-lab-sequence-analogs
           path: reports/sequence_analogs.json
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Upload retrospective activity-rate scan
+        if: hashFiles('reports/activity_scan.json') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: quake-lab-activity-rate-scan
+          path: reports/activity_scan.json
           if-no-files-found: error
           retention-days: 90
 
