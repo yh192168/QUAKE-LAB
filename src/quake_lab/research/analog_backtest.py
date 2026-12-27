@@ -552,10 +552,13 @@ def walk_forward_analog_backtest(
         candidates.sort(
             key=lambda item: (-item["similarity_score"], item["window_start_utc"])
         )
-        effective_top_k = min(top_k, len(candidates))
+        # Every retained issue has at least minimum_prior_windows candidates.
+        # Cap K choices at that common lower bound so sensitivity cohorts are
+        # comparable across every issue and decade split.
+        effective_top_k = min(top_k, minimum_prior_windows)
         k_values = sorted({
-            min(requested_k, len(candidates))
-            for requested_k in (10, 20, 50, top_k)
+            min(requested_k, minimum_prior_windows)
+            for requested_k in (10, 20, 50, effective_top_k)
         })
         forecasts_by_k = {
             k: _build_analog_prediction_view(
@@ -604,7 +607,7 @@ def walk_forward_analog_backtest(
             "move start_issue later or lower minimum_prior_windows"
         )
 
-    effective_top_k = min(top_k, min(row["eligible_prior_windows"] for row in rows))
+    effective_top_k = min(top_k, minimum_prior_windows)
     summary = _evaluate_rows(
         rows,
         analog_top_k=effective_top_k,
