@@ -1097,3 +1097,9 @@ Quantify how much the rolling recent USGS response differs from the historical c
 - Added per-property difference counts, geometry and top-level field difference counts, and a count of feature differences outside the tracked scientific fields.
 - Added synthetic checks ensuring the audit names only changed properties and reports empty differences for identical features.
 - CLI now prints changed property names, not only the aggregate count.
+
+### Session 027 extension — property-name and top-level-field details
+- Added exact per-property difference counts, geometry-change event count, and top-level field difference counts.
+- Added an explicit count of events with property changes outside the tracked scientific fields.
+- Expanded synthetic coverage to include an untracked `title` property and a top-level `bbox` field.
+- Package version advanced to 0.19.6.
