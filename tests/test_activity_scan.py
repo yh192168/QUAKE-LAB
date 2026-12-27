@@ -322,6 +322,50 @@ class ActivityRateScanTests(unittest.TestCase):
             all(0.0 <= item["fdr_q_value"] <= 1.0 for item in result["strata"])
         )
 
+    def test_24h_fano_factor_exposes_clustered_counts_without_changing_p_value(self) -> None:
+        baseline = [
+            feature(
+                f"baseline-{index}",
+                self.baseline_start + timedelta(days=day),
+                4.5,
+            )
+            for index, day in enumerate((10, 80, 150, 220, 300))
+        ]
+        recent = [
+            feature(
+                f"recent-cluster-{index}",
+                self.recent_start + timedelta(days=10, hours=index),
+                4.5,
+            )
+            for index in range(5)
+        ]
+        result = scan_activity_rates(
+            baseline + recent,
+            as_of=self.as_of,
+            minimum_baseline_events=1,
+        )
+        regional = next(
+            item for item in result["strata"]
+            if item["scope_type"] == "region"
+            and item["depth_band"] == "all_depths"
+            and item["magnitude_threshold"] == 4.0
+        )
+
+        self.assertEqual(regional["baseline_count"], 5)
+        self.assertEqual(regional["recent_count"], 5)
+        self.assertEqual(
+            regional["raw_p_value"],
+            binomial_two_sided_pvalue(5, 10, 30 / 395),
+        )
+        self.assertEqual(regional["baseline_24h_dispersion"]["active_24h_bins"], 5)
+        self.assertEqual(regional["recent_24h_dispersion"]["active_24h_bins"], 1)
+        self.assertEqual(regional["baseline_24h_dispersion"]["maximum_events_in_24h_bin"], 1)
+        self.assertEqual(regional["recent_24h_dispersion"]["maximum_events_in_24h_bin"], 5)
+        self.assertGreater(
+            regional["recent_24h_dispersion"]["fano_factor"],
+            regional["baseline_24h_dispersion"]["fano_factor"],
+        )
+
     def test_unknown_depth_only_contributes_to_all_depth_strata(self) -> None:
         baseline = [
             feature(
