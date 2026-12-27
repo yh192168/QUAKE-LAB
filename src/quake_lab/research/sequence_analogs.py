@@ -17,9 +17,10 @@ JAPAN_BOUNDS = (20.0, 50.0, 120.0, 155.0)
 MAG_BINS = (("M4.0-4.9", 4.0, 5.0), ("M5.0-5.9", 5.0, 6.0), ("M6.0+", 6.0, math.inf))
 DEPTH_BINS = (("0-30km", 0.0, 30.0), ("30-70km", 30.0, 70.0), ("70-300km", 70.0, 300.0), ("300km+", 300.0, math.inf))
 WEIGHTS = {
-    "event_count": 0.20,
+    "event_count": 0.15,
     "daily_pattern": 0.20,
-    "centroid": 0.25,
+    "centroid": 0.15,
+    "spatial_grid_distribution": 0.15,
     "spatial_spread": 0.10,
     "magnitude_distribution": 0.15,
     "depth_distribution": 0.05,
@@ -193,6 +194,14 @@ def _depth_bin(depth: float | None) -> str:
     return "unknown"
 
 
+def _spatial_cells(events: list[dict[str, Any]]) -> list[str]:
+    """Return 1-degree latitude/longitude cells for a coarse spatial signature."""
+    return [
+        f"{math.floor(item['latitude'])}:{math.floor(item['longitude'])}"
+        for item in events
+    ]
+
+
 def _centroid(events: list[dict[str, Any]]) -> tuple[float, float] | None:
     if not events:
         return None
@@ -260,6 +269,9 @@ def _compare_windows(
             _daily_pattern(analog, analog_start, days),
         ),
         "centroid": center_score,
+        "spatial_grid_distribution": _distribution_similarity(
+            _spatial_cells(current), _spatial_cells(analog)
+        ),
         "spatial_spread": spread_score,
         "magnitude_distribution": _distribution_similarity(current_mags, analog_mags),
         "depth_distribution": _distribution_similarity(current_depths, analog_depths),
@@ -477,6 +489,7 @@ def sequence_analog_search(
                 "longitude": _centroid(current)[1],
             },
             "spatial_spread_km": _spread(current),
+            "spatial_cells": _spatial_cells(current),
             "events": [_public_event(item) for item in current],
         },
         "historical_catalog": {
@@ -495,6 +508,19 @@ def sequence_analog_search(
         ],
         "summary_of_afterward": top_summary,
         "all_historical_windows_baseline": baseline_summary,
+        "baseline_comparison": {
+            "top_analogs_minus_all_windows_m5_plus_fraction": (
+                top_summary["fraction_with_m5_plus"] - baseline_summary["fraction_with_m5_plus"]
+                if top_summary["fraction_with_m5_plus"] is not None
+                and baseline_summary["fraction_with_m5_plus"] is not None else None
+            ),
+            "top_analogs_minus_all_windows_m6_plus_fraction": (
+                top_summary["fraction_with_m6_plus"] - baseline_summary["fraction_with_m6_plus"]
+                if top_summary["fraction_with_m6_plus"] is not None
+                and baseline_summary["fraction_with_m6_plus"] is not None else None
+            ),
+            "interpretation": "descriptive comparison only; the selected top-k sample is not a calibrated forecast",
+        },
         "top_analogs": selected,
         "warnings": [
             "Similarity is a hand-weighted description of past event-window features, not a probability or validated predictive score.",
