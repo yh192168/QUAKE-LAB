@@ -78,7 +78,7 @@ This experimental mode deliberately uses USGS rows only: JMA rows are excluded t
 
 The scheduled collector polls a rolling 30-day USGS Japan-area window hourly and appends each distinct event-feature version to `data/raw/usgs_event_revisions.jsonl`. Each new version records the poll start and completion times, content hash, and earliest known timestamped observation for the event.
 
-Run `quake-lab revision-audit` to audit timestamp coverage and write a GeoJSON catalog containing only versions known by the current cutoff. Use `--as-of YYYY-MM-DDTHH:MM:SSZ` to reconstruct a historical QUAKE-LAB snapshot. Legacy records without retrieval times, records observed after the cutoff, missing origin times, and future-origin events are excluded.
+Run `quake-lab revision-audit` to audit timestamp coverage and write a GeoJSON catalog containing only versions known by the current cutoff. The audit also checks duplicate event-version records, per-event observation-time ordering, conflicting first-known timestamps, and coverage of request-start/first-known fields. Use `--as-of YYYY-MM-DDTHH:MM:SSZ` to reconstruct a historical QUAKE-LAB snapshot. Legacy records without retrieval times, records observed after the cutoff, missing origin times, and future-origin events are excluded.
 
 The observation time is the completion of the first QUAKE-LAB poll that returned a version, not the exact instant USGS published it. The old multi-decade backfill has no event-level first-observation times and cannot be converted into a strict point-in-time history. See [the availability provenance methodology](docs/AVAILABILITY_PROVENANCE.md).
 
