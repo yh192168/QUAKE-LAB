@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.19.1] - 2026-12-27
+- Report recent and baseline USGS magnitude-type composition, including total-variation distance, to expose catalog mix changes that can affect threshold comparisons.
+- Print magnitude-type composition diagnostics in the activity-scan CLI; no magnitude-scale conversion is applied.
+
 ## [0.19.0] - 2026-12-27
 - Add a retrospective USGS M4+ activity-rate scan across Japan-area grid cells, depth bands, and magnitude thresholds.
 - Compare unequal recent/baseline windows using an exact conditional binomial test and Benjamini–Yekutieli q-value adjustment.
