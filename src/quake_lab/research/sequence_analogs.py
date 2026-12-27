@@ -642,6 +642,29 @@ def sequence_analog_search(
     historical_prediction_baseline = _build_analog_prediction_view(
         candidates, similarity_weighted=False
     )
+    analog_prediction_view["difference_vs_all_historical_windows"] = {
+        "probability_at_least_one_m5_plus": round(
+            analog_prediction_view["probability_at_least_one_m5_plus"]
+            - historical_prediction_baseline["probability_at_least_one_m5_plus"], 5
+        ),
+        "probability_at_least_one_m6_plus": round(
+            analog_prediction_view["probability_at_least_one_m6_plus"]
+            - historical_prediction_baseline["probability_at_least_one_m6_plus"], 5
+        ),
+        "expected_m4_plus_count": round(
+            analog_prediction_view["expected_counts_per_outcome_window"]["M4_plus"]
+            - historical_prediction_baseline["expected_counts_per_outcome_window"]["M4_plus"], 5
+        ),
+        "expected_m5_plus_count": round(
+            analog_prediction_view["expected_counts_per_outcome_window"]["M5_plus"]
+            - historical_prediction_baseline["expected_counts_per_outcome_window"]["M5_plus"], 5
+        ),
+        "expected_m6_plus_count": round(
+            analog_prediction_view["expected_counts_per_outcome_window"]["M6_plus"]
+            - historical_prediction_baseline["expected_counts_per_outcome_window"]["M6_plus"], 5
+        ),
+        "interpretation": "difference from the empirical all-window baseline; not a calibrated risk multiplier",
+    }
     score_values = [item["similarity_score"] for item in selected]
 
     return {
