@@ -81,3 +81,12 @@ This is only a baseline for aggregate catalog counts. It does not estimate the e
 ### Benchmark comparison rule
 
 The first backtest compares two predictive distributions using the same posterior-mean expected event count: (1) the Gamma-Poisson negative-binomial posterior predictive, which retains uncertainty in the event rate; and (2) a Poisson plug-in distribution that fixes the rate at that same posterior mean. This matched-mean design isolates the effect of rate uncertainty/overdispersion. Brier scores for at least one event and negative log scores for realized counts are computed on identical forecast windows. The expected-count MAE is necessarily identical between these two distributions because their means are matched; it is retained as a calibration reference, not as a model-selection criterion. Lower scores only identify which of these two baselines performed better on the evaluated sample and do not establish out-of-sample skill.
+
+
+## Phase 7 — chronological analog evaluation
+
+Evaluate whether similarity-weighted post-window outcomes add information beyond the equal-weight distribution from all eligible prior windows. At each issue time, historical analog pre-windows and their complete follow-up windows must both end before the current feature window begins. The target window begins at the issue time and is scored only after analog selection. Evaluation issue spacing must be at least the target horizon to avoid overlapping targets.
+
+Report Brier scores for binary M5+/M6+ outcomes, mean absolute error for M4+/M5+/M6+ event counts, conditional first-event timing error by magnitude threshold, and top-five 1-degree-cell coverage for held-out M4+ locations. Compare every metric with the all-prior-window baseline computed at the same issue time. Retain per-issue rows and input hashes.
+
+The present multi-decade USGS snapshot supports an origin-time-only retrospective evaluation, not strict first-publication-time replay. Historical magnitude and location revisions may have become available after the issue times being simulated. A positive score is preliminary only until archived first-seen event versions, independent periods, and external source comparisons are available.
