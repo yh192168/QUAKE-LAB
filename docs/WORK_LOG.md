@@ -703,3 +703,9 @@ Use the actual earthquakes observed after similar historical activity windows as
 - Most represented historical JST hours were 19:00 (1.0483 expected events/window), 02:00 (0.89227), and 03:00 (0.60065). These are broad historical histogram values, not predictions of an event hour.
 - The most represented 1-degree cell held only 3.80% of weighted follow-up event mass; the next four cells held 3.76%, 2.81%, 2.68%, and 2.46%. There is no concentrated location signal from this analog sample.
 - The full collection workflow run 52037536917 completed successfully, including analog report generation and artifact upload. Test run 52037536955 passed all 69 tests on package 0.14.0. A final CLI label-only cleanup was committed separately; its checks are pending.
+
+
+### Final comparison addendum — collection run 52037672588
+- The final CLI and analog report completed successfully. The observed centroid of the 10 current-window USGS M4+ events was 31.775°N, 135.562°E; this is only the centroid of already-observed events.
+- Similarity-weighted M6+ historical follow-up fraction was 0.23678 versus 0.20327 across all historical windows. Only 4 of the 20 selected windows contained an M6+ follow-up, so this small apparent difference is too sample-limited to support an elevated-risk interpretation.
+- Final collection run 52037672588 succeeded and uploaded the analog report; test run 52037691502 succeeded with 69 tests.
