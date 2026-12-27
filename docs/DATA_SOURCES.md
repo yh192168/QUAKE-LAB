@@ -90,3 +90,13 @@ The `quake-lab crossmatch-candidates` command generates a separate JSON report o
 Magnitude and depth are not used as candidate gates or score inputs: magnitude scales and agency solutions are not directly interchangeable, and hypocentral depth estimates can differ. The default time/distance thresholds are broad review filters, not validated physical identity criteria. The report's "mutual best" flag means only that a pair ranks first for both records among generated candidates; it is not an automatic match decision.
 
 No event rows are merged, removed, or relabeled. Every candidate must be independently reviewed, and ambiguous clusters require special care. A pair outside the thresholds is not proof that two agencies recorded different earthquakes. The scheduled collection attaches `reports/crossmatch_candidates.json` as an artifact so candidate evolution can be inspected without altering source archives.
+
+## Retrospective activity-rate scan
+
+The `quake-lab activity-scan` command combines the historical USGS Japan M4+ catalog with the rolling recent USGS Japan-area snapshot, preferring recent feature versions where event IDs overlap. It enforces an M4.0+ analysis floor so that the recent and historical windows do not compare different minimum-magnitude coverage. JMA records are excluded.
+
+The default cutoff is the recent GeoJSON response's `metadata.generated` timestamp; an explicit `--as-of` can be supplied for a reproducible cutoff. The report stores SHA-256 hashes of both source files and overlap/merge counts. The comparison uses non-overlapping half-open origin-time intervals, with a 30-day recent window and the preceding 365-day baseline by default.
+
+The test conditions on the total count from the two windows and uses the recent exposure fraction in an exact two-sided binomial test, equivalent to testing equality of two independent Poisson rates. Tests are grouped across the Japan rectangle and 2-degree cells, all-depth and depth-specific bands, and magnitude thresholds. Strata with fewer than five baseline events are skipped by default. Benjamini–Yekutieli q-values are reported across all tested strata.
+
+The historical catalog is a current-vintage snapshot: older events may include magnitude, depth, or location revisions that occurred after their origin times. This is not a strict point-in-time replay. Earthquake clustering and aftershock sequences also violate the simple independent-Poisson assumption; the rate scan is only an exploratory retrospective screen. A significant result must not be used as a warning or as evidence that a larger earthquake is imminent. See [the complete activity-rate scan method](ACTIVITY_RATE_SCAN.md).
