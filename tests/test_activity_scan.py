@@ -28,18 +28,22 @@ def feature(
     latitude: float = 35.0,
     longitude: float = 139.0,
     depth: float | None = 20.0,
+    magnitude_type: str | None = None,
 ) -> dict:
     coordinates = [longitude, latitude]
     if depth is not None:
         coordinates.append(depth)
+    properties = {
+        "time": when.timestamp() * 1000,
+        "mag": magnitude,
+        "type": "earthquake",
+    }
+    if magnitude_type is not None:
+        properties["magType"] = magnitude_type
     return {
         "type": "Feature",
         "id": event_id,
-        "properties": {
-            "time": when.timestamp() * 1000,
-            "mag": magnitude,
-            "type": "earthquake",
-        },
+        "properties": properties,
         "geometry": {"type": "Point", "coordinates": coordinates},
     }
 
@@ -146,6 +150,7 @@ class ActivityRateScanTests(unittest.TestCase):
                     latitude=35.0,
                     longitude=139.0,
                     depth=20.0,
+                    magnitude_type="mb",
                 )
             )
 
@@ -159,6 +164,7 @@ class ActivityRateScanTests(unittest.TestCase):
                     latitude=35.1,
                     longitude=139.1,
                     depth=25.0,
+                    magnitude_type="mww",
                 )
             )
         for index in range(2):
@@ -170,6 +176,7 @@ class ActivityRateScanTests(unittest.TestCase):
                     latitude=35.2,
                     longitude=139.2,
                     depth=30.0,
+                    magnitude_type="mb",
                 )
             )
         events.append(
@@ -180,6 +187,7 @@ class ActivityRateScanTests(unittest.TestCase):
                 latitude=35.2,
                 longitude=139.2,
                 depth=150.0,
+                magnitude_type="mww",
             )
         )
         # A missing depth remains in all-depth counts, but not a depth band.
@@ -191,6 +199,7 @@ class ActivityRateScanTests(unittest.TestCase):
                 latitude=35.2,
                 longitude=139.2,
                 depth=None,
+                magnitude_type=None,
             )
         )
         # The baseline end belongs to recent; the as-of instant is excluded.
@@ -202,6 +211,7 @@ class ActivityRateScanTests(unittest.TestCase):
                 latitude=35.2,
                 longitude=139.2,
                 depth=20.0,
+                magnitude_type="mb",
             )
         )
         events.append(
@@ -283,6 +293,18 @@ class ActivityRateScanTests(unittest.TestCase):
         self.assertEqual(result["baseline_window"]["interval_convention"], "[start, end)")
         self.assertEqual(result["data_quality"]["recent_event_count"], 13)
         self.assertEqual(result["data_quality"]["baseline_event_count"], 6)
+        self.assertEqual(
+            result["data_quality"]["magnitude_type_counts_by_window"]["baseline"],
+            {"mb": 6},
+        )
+        self.assertEqual(
+            result["data_quality"]["magnitude_type_counts_by_window"]["recent"],
+            {"mb": 3, "mww": 9, "unknown": 1},
+        )
+        self.assertAlmostEqual(
+            result["data_quality"]["magnitude_type_total_variation_distance"],
+            10 / 13,
+        )
         self.assertEqual(
             result["data_quality"]["excluded_counts"]["outside_japan_rectangle"],
             1,
