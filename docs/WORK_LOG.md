@@ -684,3 +684,14 @@ Use the actual earthquakes observed after similar historical activity windows as
 ### Verification status
 - CI and a new live report for version 0.13.0 are pending.
 - The view is an additional exploratory perspective only. No calibrated individual-event location, time, or magnitude prediction is claimed.
+
+
+### Verification addendum — Session 017 / release 0.14.0
+- GitHub Actions test run 52037536955 completed successfully: package 0.14.0 installed, 69 unit tests passed, and the `sequence-analogs --help` smoke test passed.
+- Collection run 52037507064 completed successfully with the new separate analog evidence view and uploaded the report artifact.
+- Current sample: 10 recent USGS M4+ events; 1,407 eligible historical windows; 20 selected analog windows; similarity-weight effective sample size 19.227.
+- Similarity-weighted historical fraction of analog follow-up windows with at least one M5+ was 0.81897. The equal-weight all-window historical fraction was 0.89908. Difference: -0.08011 (about -8.0 percentage points). This does not indicate an increase relative to the background historical sample.
+- Similarity-weighted expected follow-up counts per seven-day window: M4+ 10.94942, M5+ 2.10171, M6+ 0.30655. These are averages over the analog windows, not counts expected from a calibrated forecast model.
+- Weighted median delay to the first M5+ follow-up event: 74.68 hours, conditional on historical analog windows where that threshold occurred.
+- Most represented 1-degree follow-up cells were 36:141 (center 36.5°N, 141.5°E; expected 0.41566 events/window; 3.80% of weighted follow-up event mass), 24:122 (24.5°N, 122.5°E; 0.41114; 3.76%), and 23:121 (23.5°N, 121.5°E; 0.30755; 2.81%). No single cell dominates; the spatial result is diffuse rather than a precise location signal.
+- The collection run preceding the final CLI-only timing display was run 52037507064. The subsequent CLI timing-display change is covered by test run 52037536955; its collection run 52037536917 is still pending at the time of this addendum.
