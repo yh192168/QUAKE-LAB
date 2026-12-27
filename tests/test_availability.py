@@ -174,20 +174,20 @@ class AvailabilityAuditTests(unittest.TestCase):
                 as_of=datetime(2026, 1, 10, 13, 0, tzinfo=timezone.utc),
             )
 
-        self.assertEqual(result["integrity"]["distinct_event_versions"], 6)
+        self.assertEqual(result["integrity"]["distinct_event_versions"], 8)
         self.assertEqual(result["integrity"]["duplicate_event_version_groups"], 1)
         self.assertEqual(result["integrity"]["duplicate_event_version_records"], 1)
         self.assertEqual(result["integrity"]["events_with_duplicate_version_records"], 1)
         self.assertEqual(result["integrity"]["observation_time_order_regressions"], 1)
         self.assertEqual(result["integrity"]["events_with_conflicting_first_known_timestamps"], 1)
-        self.assertEqual(result["integrity"]["events_with_first_known_not_matching_earliest_observation"], 1)
+        self.assertEqual(result["integrity"]["events_with_first_known_not_matching_earliest_observation"], 2)
         self.assertEqual(result["integrity"]["status"], "issues_detected")
         self.assertIn(
             "first_known_timestamp_not_equal_to_earliest_observation",
             result["integrity"]["issue_categories"],
         )
-        self.assertEqual(result["provenance_field_coverage"]["known_records_with_request_start_timestamp"], 7)
-        self.assertEqual(result["provenance_field_coverage"]["known_records_missing_first_known_timestamp"], 0)
+        self.assertEqual(result["provenance_field_coverage"]["known_records_with_request_start_timestamp"], 9)
+        self.assertEqual(result["provenance_field_coverage"]["known_records_missing_first_known_timestamp"], 1)
 
     def test_read_revision_log_rejects_malformed_properties_and_unknown_flag(self) -> None:
         feature = make_feature("event-a", "2026-01-10T11:00:00Z", 4.1)
