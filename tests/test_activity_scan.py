@@ -541,6 +541,15 @@ class ActivityRateScanTests(unittest.TestCase):
         self.assertEqual(report["inputs"]["merge"]["merged_unique_event_count"], 9)
         self.assertEqual(report["data_quality"]["baseline_event_count"], 5)
         self.assertEqual(report["data_quality"]["recent_event_count"], 4)
+        self.assertEqual(
+            report["data_quality"]["magnitude_band_counts_by_window"]["baseline"]["M4.5-4.9"],
+            5,
+        )
+        self.assertEqual(
+            report["data_quality"]["magnitude_band_total_variation_distance"],
+            0.0,
+        )
+        self.assertIn("Magnitude-bin mix difference (total variation, 0-1): 0.000", console.getvalue())
         self.assertIn("Activity scan status:", console.getvalue())
         self.assertIn("Retrospective statistical screening only", console.getvalue())
 
