@@ -695,3 +695,11 @@ Use the actual earthquakes observed after similar historical activity windows as
 - Weighted median delay to the first M5+ follow-up event: 74.68 hours, conditional on historical analog windows where that threshold occurred.
 - Most represented 1-degree follow-up cells were 36:141 (center 36.5°N, 141.5°E; expected 0.41566 events/window; 3.80% of weighted follow-up event mass), 24:122 (24.5°N, 122.5°E; 0.41114; 3.76%), and 23:121 (23.5°N, 121.5°E; 0.30755; 2.81%). No single cell dominates; the spatial result is diffuse rather than a precise location signal.
 - The collection run preceding the final CLI-only timing display was run 52037507064. The subsequent CLI timing-display change is covered by test run 52037536955; its collection run 52037536917 is still pending at the time of this addendum.
+
+
+### Timing and spatial detail from collection run 52037536917
+- The latest seven-day analog outcome profile gave a weighted median delay to first M4+ of 20.08 hours (weighted p10–p90: 2.54–52.46 hours; all 20 analog windows contained M4+). For M5+, the weighted median was 74.68 hours (13.10–112.31 hours; 16 windows contained M5+). For M6+, it was 108.40 hours (65.99–163.08 hours; only 4 windows contained M6+).
+- Similarity-weighted expected M4+ counts by day of the historical follow-up window were 1.02693, 1.43533, 1.58030, 1.38345, 1.95080, 1.99250, and 1.58011. They sum to the same 10.94942 seven-day average and do not imply that any of these dates are upcoming event dates.
+- Most represented historical JST hours were 19:00 (1.0483 expected events/window), 02:00 (0.89227), and 03:00 (0.60065). These are broad historical histogram values, not predictions of an event hour.
+- The most represented 1-degree cell held only 3.80% of weighted follow-up event mass; the next four cells held 3.76%, 2.81%, 2.68%, and 2.46%. There is no concentrated location signal from this analog sample.
+- The full collection workflow run 52037536917 completed successfully, including analog report generation and artifact upload. Test run 52037536955 passed all 69 tests on package 0.14.0. A final CLI label-only cleanup was committed separately; its checks are pending.
