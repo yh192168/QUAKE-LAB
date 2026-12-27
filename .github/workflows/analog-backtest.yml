@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "src/quake_lab/research/analog_backtest.py"
+      - "src/quake_lab/cli.py"
       - "tests/test_analog_backtest.py"
       - "docs/ANALOG_BACKTEST.md"
       - ".github/workflows/analog-backtest.yml"
