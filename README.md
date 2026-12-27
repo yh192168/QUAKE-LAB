@@ -73,3 +73,19 @@ Early development. The current release collects USGS event records, archives JMA
 Run `quake-lab regional-forecast` to produce `reports/regional_forecast.json`. The report estimates aggregate counts over a configurable horizon, stratified by four coarse Japan-area boxes and USGS magnitude bins (M4.0–4.9, M5.0–5.9, M6.0+). It also provides a stationary expected count for each day in the horizon. The default lookback and horizon are both seven days.
 
 This experimental mode deliberately uses USGS rows only: JMA rows are excluded to avoid unreviewed cross-agency double counting and mixing magnitude scales. A single explicit prior-shape budget is distributed across all 12 strata to avoid multiplying prior mass when the catalog is partitioned. The boxes are not epicenter predictions, daily buckets are not event-time predictions, and the report is not validated for safety decisions.
+
+## Historical sequence analog research
+
+To build a retrospective USGS reference catalog for Japan (M4.0+, from 1973 onward):
+
+```sh
+quake-lab collect-history --start-time 1973-01-01T00:00:00Z --min-magnitude 4.0
+```
+
+Then compare the latest seven-day activity window with historical seven-day windows and inspect the events observed during the following seven days:
+
+```sh
+quake-lab sequence-analogs --lookback-days 7 --outcome-days 7 --top-k 20
+```
+
+The report is written to `reports/sequence_analogs.json`. It provides a 0–100 descriptive similarity score, the feature-level score breakdown, and the actual historical follow-up events (times, reported magnitudes, coordinates, and depths). The score is not a probability, and those historical locations/times are not predictions for the current sequence. This is retrospective analog research only; see [the method and limitations](docs/SEQUENCE_ANALOGS.md). The historical snapshot's retrieval time is not the original publication time of each earthquake, so it must not be used as a leakage-free forecast backtest.
