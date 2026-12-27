@@ -809,3 +809,42 @@ The analog method improves event-count MAE across the full sample and all decade
 - GitHub Actions test run 52039247558 completed successfully: package 0.16.0 installed, all 71 tests passed, and the `backtest-analogs --help` smoke test passed.
 - Backtest run 52039214410 completed successfully using the period/top-k reporting code. It evaluated the same 329 chronological issue windows, emitted all three decade groups and top-10/20/50 sensitivity results, and uploaded artifact 17947536575.
 - The robustness report ZIP is `quake-lab-analog-backtest-0.16.zip`; the workflow report remains available as artifact 17947536575 through 2027-03-27.
+
+
+## 2026-12-27 — Session 020: paired moving-block bootstrap uncertainty
+
+### Objective
+Quantify uncertainty in the analog-minus-baseline performance differences while partially preserving serial dependence between successive 30-day evaluation issues.
+
+### Files changed
+- `src/quake_lab/research/analog_backtest.py` — added deterministic moving-block resampling for paired per-issue differences in M5+/M6+ Brier score, M4+/M5+/M6+ count MAE, conditional first-event timing MAE, and per-window top-five-cell event coverage.
+- `src/quake_lab/cli.py` — added `--bootstrap-block-length` (default 12 issue windows), `--bootstrap-replicates` (default 1,000), and `--bootstrap-seed` (default 192); prints the paired mean difference and 95% bootstrap interval.
+- `tests/test_analog_backtest.py` — added deterministic-seed and missing-paired-value tests; the synthetic walk-forward test also verifies bootstrap output.
+- `docs/ANALOG_BACKTEST.md`, `README.md`, `CHANGELOG.md`, `pyproject.toml` — documented the method and versioned it as 0.17.0.
+
+### Bootstrap configuration and sign convention
+- Resampling unit: contiguous blocks of 12 evaluation issue windows (about one year at the default 30-day issue step).
+- Replicates: 1,000; deterministic seed: 192.
+- Difference is analog minus all-prior baseline. Negative is better for Brier/count/timing errors; positive is better for location event coverage.
+- Timing and location metrics preserve missing values at their original issue positions; each replicate computes the paired mean over valid sampled values.
+
+### First full-sample bootstrap results
+The 329-issue historical evaluation produced:
+- M5+ Brier difference +0.00380, 95% interval -0.00110 to +0.00872 (includes zero).
+- M6+ Brier difference -0.00045, interval -0.01348 to +0.00899 (includes zero).
+- M4+ count MAE difference -2.281, interval -4.360 to -0.932 (lower error for analogs across this interval).
+- M5+ count MAE difference -0.136, interval -0.287 to -0.002 (small reduction; interval narrowly below zero).
+- M6+ count MAE difference -0.011, interval -0.038 to +0.013 (includes zero).
+- M4+ first-event timing MAE difference -0.286 hours, interval -0.719 to +0.169 (includes zero).
+- M5+ timing MAE difference +1.962 hours, interval +0.597 to +3.162 (analog timing error higher).
+- M6+ timing MAE difference +11.000 hours, interval +4.126 to +17.099 (analog timing error higher).
+- Per-window top-five-cell event coverage difference +0.00709, interval -0.00900 to +0.02355 (includes zero).
+
+### Verification
+- GitHub Actions test run 52039511050 passed 73 tests, including deterministic bootstrap and missing-paired-value coverage.
+- Full walk-forward run 52039510983 completed successfully on the new bootstrap implementation with 329 issue windows and uploaded artifact 17947472167.
+- Verified JSON artifact `quake-lab-analog-backtest-0.17.zip` contains all 1,000-replicate bootstrap intervals and the expected configuration.
+- A duplicate CLI print block was removed after the run; this changes only console formatting, not the analysis values. Final 0.17.0 CI checks are pending.
+
+### Interpretation
+The bootstrap intervals reinforce the mixed result: M4+ count error is the clearest reduction; M5+ count MAE is only narrowly below zero; M5+/M6+ occurrence-score differences are uncertain; M5+/M6+ timing errors are higher for analogs; and spatial event-coverage gain is not clearly separated from zero. This remains origin-time retrospective research over a revised USGS snapshot, not a calibrated earthquake prediction system.
