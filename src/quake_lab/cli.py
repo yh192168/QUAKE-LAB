@@ -12,6 +12,7 @@ import sys
 from quake_lab.analysis import daily_summary
 from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.research.analog_backtest import walk_forward_analog_backtest
+from quake_lab.research.availability import audit_revision_log, build_as_of_catalog, read_revision_log
 from quake_lab.research.catalog_audit import audit_catalog_rows
 from quake_lab.research.crossmatch import generate_crossmatch_candidates
 from quake_lab.research.regional_forecast import regional_magnitude_forecast
@@ -160,6 +161,32 @@ def build_parser() -> argparse.ArgumentParser:
     )
     audit.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
     audit.add_argument("--output", type=Path, default=Path("reports/catalog_audit.json"))
+
+    revision_audit = subparsers.add_parser(
+        "revision-audit",
+        help="audit USGS revision observation times and optionally write a point-in-time catalog",
+    )
+    revision_audit.add_argument(
+        "--revision-path",
+        type=Path,
+        default=Path("data/raw/usgs_event_revisions.jsonl"),
+    )
+    revision_audit.add_argument(
+        "--as-of",
+        type=_parse_aware_datetime,
+        default=None,
+        help="point-in-time cutoff (default: current UTC time)",
+    )
+    revision_audit.add_argument(
+        "--snapshot-output",
+        type=Path,
+        default=Path("reports/usgs_asof_latest.geojson"),
+    )
+    revision_audit.add_argument(
+        "--output",
+        type=Path,
+        default=Path("reports/revision_availability_audit.json"),
+    )
     return parser
 
 
@@ -186,6 +213,7 @@ def run_collect(args: argparse.Namespace) -> int:
         args.raw_path,
         payload,
         observed_at_utc=retrieved_at,
+        request_started_at_utc=started.isoformat().replace("+00:00", "Z"),
         revision_path=args.revision_path,
     )
     csv_total = upsert_csv(args.csv_path, records)
@@ -610,6 +638,47 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_revision_audit(args: argparse.Namespace) -> int:
+    if not args.revision_path.is_file():
+        raise FileNotFoundError(
+            f"USGS revision log does not exist: {args.revision_path}; run collect first"
+        )
+    as_of = args.as_of or datetime.now(timezone.utc)
+    result = audit_revision_log(args.revision_path, as_of=as_of)
+    records = read_revision_log(args.revision_path)
+    snapshot = build_as_of_catalog(records, as_of=as_of)
+    write_json(args.snapshot_output, snapshot)
+    result["snapshot_output"] = str(args.snapshot_output)
+    result["report_generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    result["as_of_snapshot_file_sha256"] = hashlib.sha256(
+        args.snapshot_output.read_bytes()
+    ).hexdigest()
+    write_json(args.output, result)
+
+    availability = result["as_of_snapshot"] or {}
+    print(f"Revision records: {result['revision_record_count']}")
+    print(f"Unique event IDs: {result['unique_event_count']}")
+    print(
+        f"Known observation timestamps: {result['known_observation_timestamp_records']} "
+        f"/ {result['revision_record_count']}"
+    )
+    print(f"Unknown-time legacy records: {result['unknown_observation_timestamp_records']}")
+    print(f"Events with multiple versions: {result['events_with_multiple_recorded_versions']}")
+    print(
+        "Observation period: "
+        f"{result['earliest_observed_at_utc']} to {result['latest_observed_at_utc']}"
+    )
+    print(f"Events in as-of snapshot: {availability.get('selected_event_versions', 0)}")
+    print(f"As-of cutoff: {availability.get('as_of_utc')}")
+    print(f"Snapshot: {args.snapshot_output}")
+    print(f"Audit: {args.output}")
+    print(
+        "Availability means the first completed QUAKE-LAB poll that returned a feature; "
+        "it is not the exact USGS publication time."
+    )
+    return 0
+
+
 def run_audit(args: argparse.Namespace) -> int:
     if not args.csv_path.is_file():
         raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
@@ -659,6 +728,8 @@ def main() -> int:
             return run_analog_backtest(args)
         if args.command == "audit":
             return run_audit(args)
+        if args.command == "revision-audit":
+            return run_revision_audit(args)
     except (RuntimeError, ValueError, OSError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 1
