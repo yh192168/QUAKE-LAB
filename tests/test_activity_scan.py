@@ -353,6 +353,8 @@ class ActivityRateScanTests(unittest.TestCase):
 
         self.assertEqual(regional["baseline_count"], 5)
         self.assertEqual(regional["recent_count"], 5)
+        self.assertEqual(result["configuration"]["dispersion_bin_hours"], 24)
+        self.assertIn("sample variance divided by mean", result["configuration"]["dispersion_definition"])
         self.assertEqual(
             regional["raw_p_value"],
             binomial_two_sided_pvalue(5, 10, 30 / 395),
