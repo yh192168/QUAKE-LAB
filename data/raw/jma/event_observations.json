@@ -1153,6 +1153,30 @@
       "magnitude": 3.8,
       "magnitude_type": "Mj",
       "magnitude_condition": null
+    },
+    {
+      "source": "JMA",
+      "earthquake_id": "20261228013323",
+      "source_message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227163659_0_VXSE53_010000.xml",
+      "source_url": "https://www.data.jma.go.jp/developer/xml/data/20261227163659_0_VXSE53_010000.xml",
+      "message_type_code": "VXSE53",
+      "bulletin_title": "震源・震度に関する情報",
+      "info_type": "発表",
+      "report_time_utc": "2026-12-27T16:36:00Z",
+      "target_time_utc": "2026-12-27T16:36:00Z",
+      "retrieved_at_utc": "2026-12-27T20:41:26.338386Z",
+      "observation_id": "3bfd02507270fe7f8afd379e7fcb01ef7f4ccdff48e388b5894c14821c391f86",
+      "observation_index": 0,
+      "status": "published",
+      "origin_time_utc": "2026-12-27T16:33:00Z",
+      "place": "石川県能登地方",
+      "latitude": 37.2,
+      "longitude": 136.7,
+      "depth_km": 10.0,
+      "coordinate_raw": "+37.2+136.7-10000/",
+      "magnitude": 2.4,
+      "magnitude_type": "Mj",
+      "magnitude_condition": null
     }
   ]
 }
