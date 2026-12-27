@@ -745,3 +745,7 @@ Test whether similarity-selected historical follow-up patterns improve held-out 
 ### Verification
 - Initial CI exposed two test expectation errors in the new backtest contract. They were corrected: timing MAE is now separately compared for analog and all-prior estimates, and the missing metadata test now uses a fixture without an end time.
 - Final test run and the first full chronological backtest are pending.
+
+### Verification addendum — Session 018
+- GitHub Actions test run 52038198327 completed successfully on package 0.15.0: all 71 unit tests passed, including the synthetic walk-forward test and the `backtest-analogs --help` smoke test.
+- The first full historical walk-forward evaluation (run 52038159111) is still executing; no performance metric is reported until the report artifact is generated and inspected.
