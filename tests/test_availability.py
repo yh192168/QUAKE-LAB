@@ -1,0 +1,141 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from quake_lab.research.availability import audit_revision_log, build_as_of_catalog, read_revision_log
+from quake_lab.storage import _feature_hash
+
+
+def make_feature(event_id: str, origin: str, magnitude: float, *, updated: str | None = None) -> dict:
+    origin_dt = datetime.fromisoformat(origin.replace("Z", "+00:00"))
+    properties = {
+        "time": origin_dt.timestamp() * 1000,
+        "mag": magnitude,
+        "magType": "mb",
+        "status": "reviewed",
+    }
+    if updated:
+        updated_dt = datetime.fromisoformat(updated.replace("Z", "+00:00"))
+        properties["updated"] = updated_dt.timestamp() * 1000
+    return {
+        "type": "Feature",
+        "id": event_id,
+        "properties": properties,
+        "geometry": {"type": "Point", "coordinates": [140.0, 35.0, 20.0]},
+    }
+
+
+def revision(event_id: str, feature: dict, observed: str | None, *, request_started: str | None = None, unknown: bool = False) -> dict:
+    return {
+        "source": "USGS",
+        "event_id": event_id,
+        "observed_at_utc": observed,
+        "request_started_at_utc": request_started,
+        "first_known_observed_at_utc": observed,
+        "observation_time_unknown": unknown,
+        "observation_time_basis": "unknown" if unknown else "quake_lab_poll_completed",
+        "feature_sha256": _feature_hash(feature),
+        "feature": feature,
+    }
+
+
+class AvailabilityAuditTests(unittest.TestCase):
+    def test_as_of_catalog_uses_latest_revision_known_at_cutoff(self) -> None:
+        first = make_feature(
+            "event-a", "2026-01-10T11:00:00Z", 4.1,
+            updated="2026-01-10T11:02:00Z",
+        )
+        second = make_feature(
+            "event-a", "2026-01-10T11:00:00Z", 4.5,
+            updated="2026-01-10T12:04:00Z",
+        )
+        legacy = make_feature("legacy", "2026-01-10T10:00:00Z", 4.2)
+        future = make_feature("future-origin", "2026-01-10T13:00:00Z", 4.3)
+        records = [
+            revision(
+                "event-a", first, "2026-01-10T12:00:00Z",
+                request_started="2026-01-10T11:59:00Z",
+            ),
+            revision(
+                "event-a", second, "2026-01-10T12:05:00Z",
+                request_started="2026-01-10T12:04:00Z",
+            ),
+            revision("legacy", legacy, None, unknown=True),
+            revision(
+                "future-origin", future, "2026-01-10T12:10:00Z",
+                request_started="2026-01-10T12:09:00Z",
+            ),
+        ]
+
+        early = build_as_of_catalog(
+            records,
+            as_of=datetime(2026, 1, 10, 12, 3, tzinfo=timezone.utc),
+        )
+        later = build_as_of_catalog(
+            records,
+            as_of=datetime(2026, 1, 10, 12, 20, tzinfo=timezone.utc),
+        )
+
+        self.assertEqual([item["id"] for item in early["features"]], ["event-a"])
+        self.assertEqual(early["features"][0]["properties"]["mag"], 4.1)
+        self.assertEqual([item["id"] for item in later["features"]], ["event-a"])
+        self.assertEqual(later["features"][0]["properties"]["mag"], 4.5)
+        self.assertEqual(later["metadata"]["quake_lab_as_of"]["excluded_future_origin_events"], 1)
+        self.assertTrue(later["metadata"]["quake_lab_as_of"]["unknown_time_revisions_excluded"])
+
+    def test_audit_reports_timestamp_coverage_and_capture_delays(self) -> None:
+        first = make_feature(
+            "event-a", "2026-01-10T11:00:00Z", 4.1,
+            updated="2026-01-10T11:02:00Z",
+        )
+        second = make_feature(
+            "event-a", "2026-01-10T11:00:00Z", 4.5,
+            updated="2026-01-10T12:04:00Z",
+        )
+        legacy = make_feature("legacy", "2026-01-10T10:00:00Z", 4.2)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revisions.jsonl"
+            rows = [
+                revision("event-a", first, "2026-01-10T12:00:00Z", request_started="2026-01-10T11:59:00Z"),
+                revision("event-a", second, "2026-01-10T12:05:00Z", request_started="2026-01-10T12:04:00Z"),
+                revision("legacy", legacy, None, unknown=True),
+            ]
+            path.write_text(
+                "".join(json.dumps(item, sort_keys=True) + "\n" for item in rows),
+                encoding="utf-8",
+            )
+            result = audit_revision_log(
+                path,
+                as_of=datetime(2026, 1, 10, 12, 10, tzinfo=timezone.utc),
+            )
+
+        self.assertEqual(result["revision_record_count"], 3)
+        self.assertEqual(result["unique_event_count"], 2)
+        self.assertEqual(result["known_observation_timestamp_records"], 2)
+        self.assertEqual(result["unknown_observation_timestamp_records"], 1)
+        self.assertEqual(result["events_with_multiple_recorded_versions"], 1)
+        self.assertEqual(result["as_of_snapshot"]["selected_event_versions"], 1)
+        self.assertEqual(result["request_start_to_poll_completion_seconds"]["median"], 60.0)
+        self.assertEqual(result["origin_to_first_observed_delay_hours"]["count"], 2)
+
+    def test_read_revision_log_rejects_hash_mismatch_and_partial_line(self) -> None:
+        feature = make_feature("event-a", "2026-01-10T11:00:00Z", 4.1)
+        record = revision("event-a", feature, "2026-01-10T12:00:00Z")
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "revisions.jsonl"
+            bad_hash = dict(record, feature_sha256="0" * 64)
+            path.write_text(json.dumps(bad_hash) + "\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
+                read_revision_log(path)
+            path.write_text(json.dumps(record), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "incomplete final line"):
+                read_revision_log(path)
+
+
+if __name__ == "__main__":
+    unittest.main()
