@@ -855,3 +855,10 @@ The bootstrap intervals reinforce the mixed result: M4+ count error is the clear
 - Walk-forward run 52039510983 completed successfully on the bootstrap-enabled implementation and uploaded artifact 17947472167. It evaluated 329 chronological issue windows and produced all nine paired moving-block bootstrap comparisons.
 - The final CLI cleanup removed a duplicate bootstrap-summary print block without changing calculations. A subsequent walk-forward run 52039663895 also completed successfully with the same numerical results and artifact 17948175641.
 - The final 0.17.0 artifact is `quake-lab-analog-backtest-0.17-final.zip`, containing the 329-window JSON report and the full bootstrap intervals.
+
+
+### Top-k bootstrap interval addendum — Session 020
+- Top-10 M5+ Brier difference was +0.00817 with 95% interval +0.00261 to +0.01429, favouring the all-prior baseline.
+- Top-20 M5+ Brier difference was +0.00380 with interval -0.00110 to +0.00872; top-50 was -0.00119 with interval -0.00474 to +0.00199. The top-50 point estimate was better, but its interval spans zero.
+- Top-10/20/50 M4+ count-MAE differences were -1.96, -2.28, and -2.32 respectively; all three block-bootstrap intervals were below zero.
+- This supports count estimation as the clearest benefit; it does not support better M5+/M6+ timing or precise location prediction. The default remains top-20.
