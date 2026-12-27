@@ -1060,3 +1060,19 @@ Expose changes in observed magnitude-band proportions between the recent and bas
 ### Safeguards
 - Does not change event inclusion, rate counts, p-values, q-values, bootstrap intervals, or significance decisions.
 - Does not infer a formal completeness magnitude, cross-calibrate magnitude scales, or claim equal detection completeness across periods.
+
+### Verification addendum — magnitude-band composition release 0.19.4
+
+- PR #6 was squash-merged into `main` as `fee2c33e278af67d76bbe5fc39af112df1c7a335`.
+- PR CI run #297 (52048154362) passed. Main CI run #298 (52048249307), collection run #87 (52048249302), and analog backtest run #32 (52048249276) all completed successfully.
+- Collection run #87 uploaded the `quake-lab-activity-rate-scan` artifact ID 17951525841; the generated JSON report was downloaded and inspected.
+- The analysis cutoff remained 2026-12-27T01:55:07Z; event counts remained 1,763 baseline and 64 recent.
+- Magnitude-band counts (baseline / recent):
+  - M4.0–4.4: 990 / 29
+  - M4.5–4.9: 589 / 25
+  - M5.0–5.4: 121 / 8
+  - M5.5–5.9: 40 / 1
+  - M6.0+: 23 / 1
+- Total-variation distance between magnitude-band proportions: 0.11548. This is a descriptive catalog-composition difference, not an estimate of completeness or a magnitude-scale correction.
+- Magnitude-type total-variation distance remained 0.03666.
+- The BY summary remained four significant decreases and no significant increases. The same four moving-block 95% intervals as in the 0.19.3 verification were present, since the magnitude-band diagnostic does not alter the inference calculations.
