@@ -656,6 +656,9 @@ def run_revision_audit(args: argparse.Namespace) -> int:
     write_json(args.output, result)
 
     availability = result["as_of_snapshot"] or {}
+    integrity = result["integrity"]
+    provenance = result["provenance_field_coverage"]
+    known_record_count = result["known_observation_timestamp_records"]
     print(f"Revision records: {result['revision_record_count']}")
     print(f"Unique event IDs: {result['unique_event_count']}")
     print(
@@ -664,6 +667,30 @@ def run_revision_audit(args: argparse.Namespace) -> int:
     )
     print(f"Unknown-time legacy records: {result['unknown_observation_timestamp_records']}")
     print(f"Events with multiple versions: {result['events_with_multiple_recorded_versions']}")
+    print(f"Revision-log integrity: {integrity['status']}")
+    print(f"Integrity issue categories: {integrity['issue_category_count']}")
+    for category in integrity["issue_categories"]:
+        print(f"- {category}")
+    print(
+        "Duplicate event-version records: "
+        f"{integrity['duplicate_event_version_records']}"
+    )
+    print(
+        "Observation-time order regressions: "
+        f"{integrity['observation_time_order_regressions']}"
+    )
+    print(
+        "First-known timestamps not matching earliest observation: "
+        f"{integrity['events_with_first_known_not_matching_earliest_observation']}"
+    )
+    print(
+        "Request-start timestamp coverage: "
+        f"{provenance['known_records_with_request_start_timestamp']} / {known_record_count}"
+    )
+    print(
+        "First-known timestamp coverage: "
+        f"{provenance['known_records_with_first_known_timestamp']} / {known_record_count}"
+    )
     print(
         "Observation period: "
         f"{result['earliest_observed_at_utc']} to {result['latest_observed_at_utc']}"

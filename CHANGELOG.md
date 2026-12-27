@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.18.1] - 2026-12-27
+- Extend revision-audit reports with duplicate-version, observation-order, and first-known timestamp integrity diagnostics.
+- Report request-start and first-known timestamp field coverage to track provenance maturity.
+- Reject malformed GeoJSON properties and non-boolean observation-time flags with clear validation errors.
+
 ## [0.18.0] - 2026-12-27
 - Record USGS request-start, poll-completion, and first-known timestamped observation times for each distinct feature revision.
 - Add revision-log hash/coverage audit and point-in-time catalog reconstruction that excludes unknown-time and post-cutoff versions.
