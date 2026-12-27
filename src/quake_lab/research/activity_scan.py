@@ -763,6 +763,14 @@ def scan_activity_rates(
             "grid_degrees": grid_degrees,
             "minimum_baseline_events_per_stratum": minimum_baseline_events,
             "magnitude_thresholds": thresholds,
+            "magnitude_distribution_bins": [
+                "M4.0-4.4",
+                "M4.5-4.9",
+                "M5.0-5.4",
+                "M5.5-5.9",
+                "M6.0+",
+            ],
+            "magnitude_distribution_metric": "total-variation distance between baseline and recent magnitude-bin proportions",
             "depth_bands_km": {
                 "shallow_0_70_km": "[0, 70)",
                 "intermediate_70_300_km": "[70, 300)",
