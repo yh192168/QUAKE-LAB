@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.15.0] - 2026-12-27
+- Add chronological walk-forward evaluation for similarity-weighted historical sequence analogs.
+- Compare analog evidence with an equal-weight all-prior-window baseline using Brier scores, count MAE, conditional timing MAE, and held-out spatial-cell coverage.
+- Add a scheduled GitHub Actions workflow and documented first-publication-time/catalog-revision limitations.
+
+
 ## [0.14.0] - 2026-12-27
 - Add similarity-weighted historical follow-up summaries with expected magnitude counts, time-to-first-event distributions, daily/JST-hour profiles, and 1-degree spatial cells.
 - Compare the analog cohort with an equal-weight all-history reference and report effective sample size.
