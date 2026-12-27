@@ -40,4 +40,5 @@ jobs:
           quake-lab regional-forecast --help
           quake-lab sequence-analogs --help
           quake-lab backtest-analogs --help
+          quake-lab revision-audit --help
           quake-lab audit --help
