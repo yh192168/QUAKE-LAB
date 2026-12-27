@@ -11,6 +11,7 @@ from __future__ import annotations
 import bisect
 import json
 import math
+import random
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -218,10 +219,154 @@ def _compact_forecast(view: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def _percentile(values: list[float], probability: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return ordered[lower]
+    fraction = position - lower
+    return ordered[lower] * (1 - fraction) + ordered[upper] * fraction
+
+
+def _block_bootstrap_mean_difference(
+    differences: list[float | None],
+    *,
+    block_length: int,
+    replicates: int,
+    seed: int,
+) -> dict[str, Any]:
+    """Paired moving-block bootstrap preserving chronological dependence."""
+    valid = [value for value in differences if value is not None]
+    if not valid:
+        return {
+            "status": "insufficient_data",
+            "windows": len(differences),
+            "windows_with_paired_value": 0,
+            "mean_difference": None,
+            "ci_95": [None, None],
+            "bootstrap_replicates": 0,
+            "block_length": min(block_length, len(differences)) if differences else 0,
+        }
+
+    n = len(differences)
+    actual_block_length = min(block_length, n)
+    rng = random.Random(seed)
+    bootstrap_means = []
+    for _ in range(replicates):
+        sample: list[float | None] = []
+        while len(sample) < n:
+            start = rng.randrange(0, n - actual_block_length + 1)
+            sample.extend(differences[start:start + actual_block_length])
+        sample_values = [value for value in sample[:n] if value is not None]
+        if sample_values:
+            bootstrap_means.append(sum(sample_values) / len(sample_values))
+
+    return {
+        "status": "estimated" if len(bootstrap_means) >= max(100, replicates // 2) else "low_resample_count",
+        "windows": n,
+        "windows_with_paired_value": len(valid),
+        "mean_difference": sum(valid) / len(valid),
+        "ci_95": [
+            _percentile(bootstrap_means, 0.025),
+            _percentile(bootstrap_means, 0.975),
+        ],
+        "bootstrap_replicates": len(bootstrap_means),
+        "block_length": actual_block_length,
+        "interpretation": "Paired moving-block bootstrap CI for analog minus all-prior baseline; temporal dependence is partially preserved, but this is not a forecast probability.",
+    }
+
+
+def _paired_metric_differences(
+    rows: list[dict[str, Any]],
+    *,
+    analog_top_k: int | None,
+) -> dict[str, list[float | None]]:
+    differences: dict[str, list[float | None]] = {
+        "M5_plus_brier": [],
+        "M6_plus_brier": [],
+        "M4_plus_count_mae": [],
+        "M5_plus_count_mae": [],
+        "M6_plus_count_mae": [],
+        "M4_plus_timing_mae_hours": [],
+        "M5_plus_timing_mae_hours": [],
+        "M6_plus_timing_mae_hours": [],
+        "top5_cell_event_coverage": [],
+    }
+    for row in rows:
+        analog = _forecast_view(row, analog_top_k)
+        baseline = row["all_prior_windows_baseline"]
+        actual = row["actual_outcome"]
+
+        for threshold, actual_key in (("M5_plus", "count_m5_plus"), ("M6_plus", "count_m6_plus")):
+            observed = int(actual[actual_key] > 0)
+            analog_p = float(analog[f"weighted_fraction_of_windows_with_{threshold.lower()}"])
+            baseline_p = float(baseline[f"weighted_fraction_of_windows_with_{threshold.lower()}"])
+            differences[f"{threshold}_brier"].append(
+                (analog_p - observed) ** 2 - (baseline_p - observed) ** 2
+            )
+
+        for threshold in ("M4_plus", "M5_plus", "M6_plus"):
+            actual_count = float(actual[f"count_{threshold.lower()}"])
+            analog_count = float(analog["expected_counts_per_outcome_window"][threshold])
+            baseline_count = float(baseline["expected_counts_per_outcome_window"][threshold])
+            differences[f"{threshold}_count_mae"].append(
+                abs(analog_count - actual_count) - abs(baseline_count - actual_count)
+            )
+
+            actual_delay = actual["hours_to_first_by_magnitude"][threshold.removesuffix("_plus").lower()]
+            analog_delay = analog["time_to_first_event_hours"][threshold]["weighted_median"]
+            baseline_delay = baseline["time_to_first_event_hours"][threshold]["weighted_median"]
+            differences[f"{threshold}_timing_mae_hours"].append(
+                abs(float(analog_delay) - float(actual_delay))
+                - abs(float(baseline_delay) - float(actual_delay))
+                if actual_delay is not None and analog_delay is not None and baseline_delay is not None
+                else None
+            )
+
+        actual_cells = actual["spatial_cell_counts"]
+        actual_total = sum(actual_cells.values())
+        if actual_total:
+            analog_cells = {item["cell"] for item in analog["most_common_followup_1deg_cells"][:5]}
+            baseline_cells = {item["cell"] for item in baseline["most_common_followup_1deg_cells"][:5]}
+            analog_coverage = sum(count for cell, count in actual_cells.items() if cell in analog_cells) / actual_total
+            baseline_coverage = sum(count for cell, count in actual_cells.items() if cell in baseline_cells) / actual_total
+            differences["top5_cell_event_coverage"].append(analog_coverage - baseline_coverage)
+        else:
+            differences["top5_cell_event_coverage"].append(None)
+    return differences
+
+
+def _bootstrap_uncertainty(
+    rows: list[dict[str, Any]],
+    *,
+    analog_top_k: int | None,
+    block_length: int,
+    replicates: int,
+    seed: int,
+) -> dict[str, Any]:
+    differences = _paired_metric_differences(rows, analog_top_k=analog_top_k)
+    return {
+        metric: _block_bootstrap_mean_difference(
+            values,
+            block_length=block_length,
+            replicates=replicates,
+            seed=seed + index,
+        )
+        for index, (metric, values) in enumerate(differences.items())
+    }
+
+
 def _evaluate_rows(
     rows: list[dict[str, Any]],
     *,
     analog_top_k: int | None,
+    bootstrap_block_length: int = 12,
+    bootstrap_replicates: int = 1000,
+    bootstrap_seed: int = 192,
 ) -> dict[str, Any]:
     def analog_view(row: dict[str, Any]) -> dict[str, Any]:
         return _forecast_view(row, analog_top_k)
@@ -285,6 +430,13 @@ def _evaluate_rows(
             "analog_top_5_cells": _spatial_coverage(rows, top_k=analog_top_k, forecast_key="analog_forecast"),
             "all_prior_top_5_cells": _spatial_coverage(rows),
         },
+        "block_bootstrap_uncertainty": _bootstrap_uncertainty(
+            rows,
+            analog_top_k=analog_top_k,
+            block_length=bootstrap_block_length,
+            replicates=bootstrap_replicates,
+            seed=bootstrap_seed,
+        ),
     }
 
 
