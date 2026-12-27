@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.19.2] - 2026-12-27
+- Add per-stratum 24-hour event-count dispersion diagnostics (active bins, maximum bin count, and Fano factor) for recent and baseline windows.
+- Show the descriptive Fano comparison in flagged CLI rows without changing statistical p-values or q-values.
+
 ## [0.19.1] - 2026-12-27
 - Report recent and baseline USGS magnitude-type composition, including total-variation distance, to expose catalog mix changes that can affect threshold comparisons.
 - Print magnitude-type composition diagnostics in the activity-scan CLI; no magnitude-scale conversion is applied.

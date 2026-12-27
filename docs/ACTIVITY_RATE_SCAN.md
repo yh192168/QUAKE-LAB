@@ -40,6 +40,8 @@ A stratum is tested only when its baseline window contains at least the configur
 
 The report also includes the magnitude-type mix (`magType`) in each time window and the total-variation distance between the two distributions. This is a catalog-composition diagnostic only: it does not convert magnitude scales or correct magnitudes across types. A large composition change is a reason to interpret the threshold-count comparison more cautiously.
 
+For every tested stratum, the report computes descriptive event-count dispersion over equal 24-hour elapsed-time bins in both windows: active-bin count/fraction, maximum events in one bin, and the Fano factor (sample variance divided by mean daily count). A Fano factor substantially above one is consistent with clustering or rate heterogeneity; it is not a formal test and does not correct the exact binomial p-value. These diagnostics make the independent-Poisson assumption easier to inspect rather than assuming it holds.
+
 ## Statistical method
 
 For a stratum, let \(B\) be its baseline count and \(R\) its recent count. Under equal Poisson event rates across the two windows, conditioning on the total \(B+R\) gives:
@@ -92,7 +94,7 @@ The scheduled collector generates this report when the historical catalog is pre
 
 ## Assumptions and limitations
 
-1. The conditional test assumes independent Poisson counts and a constant rate within each compared window. Earthquakes are temporally clustered; aftershock sequences violate simple independence and can make unadjusted p-values optimistic.
+1. The conditional test assumes independent Poisson counts and a constant rate within each compared window. Earthquakes are temporally clustered; aftershock sequences violate simple independence and can make unadjusted p-values optimistic. The per-stratum Fano factor is descriptive context only; it is not a clustering correction.
 2. Benjamini–Yekutieli addresses multiplicity across tested strata. It cannot fix event clustering, catalog incompleteness, network changes, magnitude-scale changes, or model misspecification.
 3. A fixed 2-degree grid is a descriptive partition, not a tectonic boundary. Results depend on window lengths, grid size, magnitude thresholds, and the minimum baseline count. These settings should be predeclared for comparisons and should not be tuned to produce a desired signal.
 4. USGS reporting and historical coverage vary over time. A clean statistical comparison cannot prove that a source detected every earthquake or that all periods are equally complete.

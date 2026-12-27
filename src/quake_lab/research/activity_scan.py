@@ -269,6 +269,40 @@ def benjamini_yekutieli_adjust(p_values: list[float]) -> list[float]:
     return adjusted
 
 
+def _daily_count_dispersion(
+    daily_counts: Counter[tuple[str, str, float, str, int]],
+    *,
+    scope_id: str,
+    depth_band: str,
+    magnitude_threshold: float,
+    window: str,
+    window_days: int,
+) -> dict[str, Any]:
+    """Describe clustering over equal 24-hour elapsed-time bins.
+
+    The Fano factor is sample variance divided by the mean daily count. Values
+    above one indicate overdispersion relative to a homogeneous Poisson count
+    process, but this is descriptive and is not a hypothesis test.
+    """
+    values = [
+        daily_counts[(scope_id, depth_band, magnitude_threshold, window, day_index)]
+        for day_index in range(window_days)
+    ]
+    total = sum(values)
+    mean = total / window_days
+    if mean > 0.0 and window_days > 1:
+        sample_variance = sum((value - mean) ** 2 for value in values) / (window_days - 1)
+        fano_factor: float | None = sample_variance / mean
+    else:
+        fano_factor = None
+    return {
+        "active_24h_bins": sum(value > 0 for value in values),
+        "active_24h_bin_fraction": sum(value > 0 for value in values) / window_days,
+        "maximum_events_in_24h_bin": max(values, default=0),
+        "fano_factor": fano_factor,
+    }
+
+
 def scan_activity_rates(
     features: list[dict[str, Any]],
     *,
@@ -323,6 +357,7 @@ def scan_activity_rates(
 
     counters: Counter[str] = Counter()
     counts: Counter[tuple[str, str, float, str]] = Counter()
+    daily_counts: Counter[tuple[str, str, float, str, int]] = Counter()
     magnitude_type_counts: Counter[tuple[str, str]] = Counter()
     group_metadata: dict[tuple[str, str], dict[str, str]] = {}
 
@@ -379,6 +414,8 @@ def scan_activity_rates(
             counters["events_with_unknown_or_outlier_depth"] += 1
 
         window = "recent" if origin_time >= recent_start else "baseline"
+        window_start = recent_start if window == "recent" else baseline_start
+        window_day_index = int((origin_time - window_start).total_seconds() // 86400)
         counters[f"{window}_events"] += 1
         counters["eligible_events"] += 1
         raw_magnitude_type = properties.get("magType")
@@ -411,6 +448,15 @@ def scan_activity_rates(
                 for threshold in thresholds:
                     if magnitude >= threshold:
                         counts[(scope_id, depth_label, threshold, window)] += 1
+                        daily_counts[
+                            (
+                                scope_id,
+                                depth_label,
+                                threshold,
+                                window,
+                                window_day_index,
+                            )
+                        ] += 1
 
     candidates: list[dict[str, Any]] = []
     excluded_low_baseline = 0
@@ -440,6 +486,22 @@ def scan_activity_rates(
                 else "decrease" if recent_rate < baseline_rate
                 else "unchanged"
             )
+            baseline_dispersion = _daily_count_dispersion(
+                daily_counts,
+                scope_id=scope_id,
+                depth_band=depth_label,
+                magnitude_threshold=threshold,
+                window="baseline",
+                window_days=baseline_days,
+            )
+            recent_dispersion = _daily_count_dispersion(
+                daily_counts,
+                scope_id=scope_id,
+                depth_band=depth_label,
+                magnitude_threshold=threshold,
+                window="recent",
+                window_days=recent_days,
+            )
             candidates.append({
                 **metadata,
                 "magnitude_threshold": threshold,
@@ -450,6 +512,8 @@ def scan_activity_rates(
                 "recent_rate_per_day": recent_rate,
                 "rate_ratio_recent_vs_baseline": rate_ratio,
                 "direction": direction,
+                "baseline_24h_dispersion": baseline_dispersion,
+                "recent_24h_dispersion": recent_dispersion,
                 "raw_p_value": p_value,
                 "fdr_q_value": None,
                 "significant_after_fdr": False,
@@ -538,6 +602,10 @@ def scan_activity_rates(
             },
             "test": "two-sided exact conditional binomial test for equal Poisson rates",
             "multiple_testing": "Benjamini-Yekutieli",
+            "dispersion_bin_hours": 24,
+            "dispersion_definition": (
+                "sample variance divided by mean of equal 24-hour elapsed-time bin counts; descriptive only"
+            ),
             "fdr_level": fdr_level,
         },
         "data_quality": {
