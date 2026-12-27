@@ -8,6 +8,7 @@ import json
 import os
 import tempfile
 from pathlib import Path
+from datetime import datetime, timezone
 from typing import Any, Iterable
 
 CSV_FIELDS = [
@@ -24,8 +25,24 @@ def _feature_hash(feature: dict[str, Any]) -> str:
     return hashlib.sha256(canonical).hexdigest()
 
 
-def _load_revision_hashes(path: Path) -> set[tuple[str, str]]:
-    """Load event/version keys and remove an incomplete trailing JSONL line."""
+def _normalize_utc_timestamp(value: str | None) -> str | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        return None
+    return parsed.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _load_revision_hashes(
+    path: Path,
+    *,
+    first_known_by_event: dict[str, str] | None = None,
+) -> set[tuple[str, str]]:
+    """Load event/version keys and known first observation timestamps."""
     if not path.exists():
         return set()
 
@@ -49,6 +66,12 @@ def _load_revision_hashes(path: Path) -> set[tuple[str, str]]:
         except (UnicodeDecodeError, json.JSONDecodeError, KeyError, TypeError) as exc:
             raise ValueError(f"invalid revision log record at {path}:{line_number}") from exc
         known.add((event_id, digest))
+        if first_known_by_event is not None and not record.get("observation_time_unknown", False):
+            observed_at = _normalize_utc_timestamp(record.get("observed_at_utc"))
+            if observed_at is not None:
+                previous = first_known_by_event.get(event_id)
+                if previous is None or observed_at < previous:
+                    first_known_by_event[event_id] = observed_at
     return known
 
 
@@ -72,6 +95,7 @@ def merge_geojson(
     incoming: dict[str, Any],
     *,
     observed_at_utc: str | None = None,
+    request_started_at_utc: str | None = None,
     revision_path: Path | None = None,
 ) -> int:
     """Merge the latest feature per ID and append every newly observed version.
@@ -97,25 +121,43 @@ def merge_geojson(
         for feature in existing_features
         if feature.get("id")
     }
-    known_versions = _load_revision_hashes(revision_path)
+    first_known_by_event: dict[str, str] = {}
+    known_versions = _load_revision_hashes(
+        revision_path,
+        first_known_by_event=first_known_by_event,
+    )
     revisions: list[dict[str, Any]] = []
+    observed_at = _normalize_utc_timestamp(observed_at_utc)
+    request_started_at = _normalize_utc_timestamp(request_started_at_utc)
+    incoming_by_id = {
+        str(feature["id"]): feature
+        for feature in incoming.get("features", [])
+        if isinstance(feature, dict) and feature.get("id")
+    }
 
-    # Seed a pre-existing catalog only when the revision file is absent. Its
-    # historical availability time is not known and must remain explicitly so.
-    if existing_features and not revision_path.exists():
-        for event_id, feature in old_by_id.items():
-            digest = _feature_hash(feature)
-            key = (event_id, digest)
-            if key not in known_versions:
-                revisions.append({
-                    "source": "USGS",
-                    "event_id": event_id,
-                    "observed_at_utc": None,
-                    "observation_time_unknown": True,
-                    "feature_sha256": digest,
-                    "feature": feature,
-                })
-                known_versions.add(key)
+    # Backfill any current-snapshot version that is missing from the log.
+    # If the same version is present in this live response, record it with the
+    # current poll-completion time rather than incorrectly marking it unknown.
+    for event_id, feature in old_by_id.items():
+        digest = _feature_hash(feature)
+        key = (event_id, digest)
+        if key in known_versions:
+            continue
+        current_feature = incoming_by_id.get(event_id)
+        if current_feature is not None and _feature_hash(current_feature) == digest:
+            continue
+        revisions.append({
+            "source": "USGS",
+            "event_id": event_id,
+            "observed_at_utc": None,
+            "request_started_at_utc": None,
+            "first_known_observed_at_utc": first_known_by_event.get(event_id),
+            "observation_time_unknown": True,
+            "observation_time_basis": "legacy_snapshot_without_poll_timestamp",
+            "feature_sha256": digest,
+            "feature": feature,
+        })
+        known_versions.add(key)
 
     merged = dict(old_by_id)
     changed = not existing
@@ -127,11 +169,20 @@ def merge_geojson(
         digest = _feature_hash(feature)
         key = (event_id, digest)
         if key not in known_versions:
+            first_known = first_known_by_event.get(event_id)
+            if first_known is None and observed_at is not None:
+                first_known = observed_at
+                first_known_by_event[event_id] = observed_at
             revisions.append({
                 "source": "USGS",
                 "event_id": event_id,
-                "observed_at_utc": observed_at_utc,
-                "observation_time_unknown": observed_at_utc is None,
+                "observed_at_utc": observed_at,
+                "request_started_at_utc": request_started_at,
+                "first_known_observed_at_utc": first_known,
+                "observation_time_unknown": observed_at is None,
+                "observation_time_basis": (
+                    "quake_lab_poll_completed" if observed_at is not None else "unknown"
+                ),
                 "feature_sha256": digest,
                 "feature": feature,
             })
