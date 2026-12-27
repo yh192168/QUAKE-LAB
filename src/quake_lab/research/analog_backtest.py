@@ -137,15 +137,24 @@ def _skill(model_score: float | None, baseline_score: float | None) -> float | N
     return 1.0 - model_score / baseline_score
 
 
+def _forecast_view(row: dict[str, Any], top_k: int | None) -> dict[str, Any]:
+    if top_k is None or top_k == row["evaluated_top_k"]:
+        return row["analog_forecast"]
+    return row["analog_forecasts_by_top_k"][str(top_k)]
+
+
 def _timing_errors(
     rows: list[dict[str, Any]],
     threshold: str,
-    forecast_key: str,
+    *,
+    top_k: int | None = None,
+    forecast_key: str = "all_prior_windows_baseline",
 ) -> dict[str, Any]:
     errors = []
     actual_key = threshold.removesuffix("_plus").lower()
     for row in rows:
-        predicted = row[forecast_key]["time_to_first_event_hours"][threshold]["weighted_median"]
+        forecast = _forecast_view(row, top_k) if forecast_key == "analog_forecast" else row[forecast_key]
+        predicted = forecast["time_to_first_event_hours"][threshold]["weighted_median"]
         actual = row["actual_outcome"]["hours_to_first_by_magnitude"][actual_key]
         if predicted is not None and actual is not None:
             errors.append(abs(float(predicted) - float(actual)))
@@ -157,27 +166,125 @@ def _timing_errors(
 
 def _spatial_coverage(
     rows: list[dict[str, Any]],
-    forecast_key: str,
+    *,
+    top_k: int | None = None,
+    forecast_key: str = "all_prior_windows_baseline",
 ) -> dict[str, Any]:
     covered = 0
     total = 0
     evaluated_windows = 0
+    hit_cells = 0
+    predicted_cells = 0
+    any_hit_windows = 0
     for row in rows:
         actual_cells = row["actual_outcome"]["spatial_cell_counts"]
         actual_total = sum(actual_cells.values())
         if actual_total <= 0:
             continue
-        forecast_cells = row[forecast_key]["most_common_followup_1deg_cells"]
+        forecast = _forecast_view(row, top_k) if forecast_key == "analog_forecast" else row[forecast_key]
+        forecast_cells = forecast["most_common_followup_1deg_cells"]
         top_cells = {item["cell"] for item in forecast_cells[:5]}
         covered += sum(count for cell, count in actual_cells.items() if cell in top_cells)
         total += actual_total
+        predicted_cells += len(top_cells)
+        hits = len(top_cells & set(actual_cells))
+        hit_cells += hits
+        any_hit_windows += int(hits > 0)
         evaluated_windows += 1
     return {
         "evaluated_windows": evaluated_windows,
         "observed_m4_plus_events_covered_by_top_5_cells": covered,
         "observed_m4_plus_events_total": total,
         "fraction_of_observed_events_in_top_5_cells": covered / total if total else None,
-        "note": "Retrospective hit coverage only; does not measure geographic precision or establish an epicenter prediction.",
+        "predicted_cell_slots": predicted_cells,
+        "predicted_cells_containing_at_least_one_event": hit_cells,
+        "cell_precision": hit_cells / predicted_cells if predicted_cells else None,
+        "windows_with_at_least_one_top_5_cell_hit": any_hit_windows,
+        "window_hit_rate": any_hit_windows / evaluated_windows if evaluated_windows else None,
+        "note": "Retrospective hit coverage/precision only; neither measures epicenter distance or establishes a future epicenter.",
+    }
+
+
+def _compact_forecast(view: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "status": view["status"],
+        "sample_count": view["sample_count"],
+        "effective_sample_size": view["effective_sample_size"],
+        "weighted_fraction_of_windows_with_m5_plus": view["weighted_fraction_of_windows_with_m5_plus"],
+        "weighted_fraction_of_windows_with_m6_plus": view["weighted_fraction_of_windows_with_m6_plus"],
+        "expected_counts_per_outcome_window": view["expected_counts_per_outcome_window"],
+        "time_to_first_event_hours": view["time_to_first_event_hours"],
+        "most_common_followup_1deg_cells": view["most_common_followup_1deg_cells"],
+    }
+
+
+def _evaluate_rows(
+    rows: list[dict[str, Any]],
+    *,
+    analog_top_k: int | None,
+) -> dict[str, Any]:
+    def analog_view(row: dict[str, Any]) -> dict[str, Any]:
+        return _forecast_view(row, analog_top_k)
+
+    observed_m5 = [int(row["actual_outcome"]["count_m5_plus"] > 0) for row in rows]
+    observed_m6 = [int(row["actual_outcome"]["count_m6_plus"] > 0) for row in rows]
+    analog_m5 = [float(analog_view(row)["weighted_fraction_of_windows_with_m5_plus"]) for row in rows]
+    baseline_m5 = [float(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m5_plus"]) for row in rows]
+    analog_m6 = [float(analog_view(row)["weighted_fraction_of_windows_with_m6_plus"]) for row in rows]
+    baseline_m6 = [float(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m6_plus"]) for row in rows]
+
+    actual_counts = {
+        threshold: [float(row["actual_outcome"][f"count_{threshold.lower()}"]) for row in rows]
+        for threshold in ("M4_plus", "M5_plus", "M6_plus")
+    }
+    expected_counts = {
+        threshold: {
+            "analog": [
+                float(analog_view(row)["expected_counts_per_outcome_window"][threshold])
+                for row in rows
+            ],
+            "baseline": [
+                float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"][threshold])
+                for row in rows
+            ],
+        }
+        for threshold in ("M4_plus", "M5_plus", "M6_plus")
+    }
+    score_m5_analog, score_m5_baseline = _brier(analog_m5, observed_m5), _brier(baseline_m5, observed_m5)
+    score_m6_analog, score_m6_baseline = _brier(analog_m6, observed_m6), _brier(baseline_m6, observed_m6)
+
+    return {
+        "evaluation_window_count": len(rows),
+        "binary_event_scores": {
+            "M5_plus": {
+                "analog_brier_score": score_m5_analog,
+                "all_prior_windows_brier_score": score_m5_baseline,
+                "analog_brier_skill_vs_baseline": _skill(score_m5_analog, score_m5_baseline),
+            },
+            "M6_plus": {
+                "analog_brier_score": score_m6_analog,
+                "all_prior_windows_brier_score": score_m6_baseline,
+                "analog_brier_skill_vs_baseline": _skill(score_m6_analog, score_m6_baseline),
+            },
+        },
+        "count_error": {
+            threshold: {
+                "analog_mae": _mae(expected_counts[threshold]["analog"], actual_counts[threshold]),
+                "all_prior_windows_mae": _mae(expected_counts[threshold]["baseline"], actual_counts[threshold]),
+            }
+            for threshold in ("M4_plus", "M5_plus", "M6_plus")
+        },
+        "timing_error": {
+            threshold: {
+                "analog": _timing_errors(rows, threshold, top_k=analog_top_k, forecast_key="analog_forecast"),
+                "all_prior_windows": _timing_errors(rows, threshold),
+            }
+            for threshold in ("M4_plus", "M5_plus", "M6_plus")
+        },
+        "location_coverage": {
+            "analog_top_5_cells": _spatial_coverage(rows, top_k=analog_top_k, forecast_key="analog_forecast"),
+            "all_prior_top_5_cells": _spatial_coverage(rows),
+        },
     }
 
 
