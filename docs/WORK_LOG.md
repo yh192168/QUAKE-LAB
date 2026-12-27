@@ -1004,3 +1004,11 @@ Expose how concentrated event counts are within each tested stratum, so the inde
 ### Safeguards
 - The Fano factor is descriptive only; it does not alter raw p-values, BY q-values, or significance decisions.
 - A high value is consistent with temporal clustering or rate heterogeneity, not proof of aftershock dependence.
+
+### Verification addendum — magnitude-type composition on scheduled catalog
+
+- After PR #3 was merged, main test run #289 (52047011470), walk-forward run #29 (52047011520), and collection run #84 (52047011454) completed successfully.
+- Collection run #84 uploaded activity report artifact 17950053685 using package 0.19.1.
+- For the 365-day baseline window, magnitude-type counts were `mb=1,478`, `mwr=80`, and `mww=205`. For the 30-day recent window they were `mb=56`, `mwr=1`, and `mww=7`.
+- The recent-versus-baseline magnitude-type total-variation distance was 0.03666. This is a descriptive difference in catalog composition only; it does not establish that reported magnitude scales are interchangeable or remove scale-dependent detection effects.
+- The rate-screen summary remained four Benjamini–Yekutieli-significant decreases and no significant increases. These results retain the current-vintage catalog, event-clustering, and independent-Poisson limitations recorded above.
