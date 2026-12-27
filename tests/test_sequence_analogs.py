@@ -78,6 +78,8 @@ class SequenceAnalogTests(unittest.TestCase):
         self.assertEqual(analog["afterward"]["count_m5_plus"], 1)
         self.assertEqual(analog["afterward"]["largest_event"]["event_id"], "after-m5")
         self.assertEqual(result["summary_of_afterward"]["sample_status"], "insufficient_analogs")
+        self.assertEqual(result["all_historical_windows_baseline"]["sample_count"], 1)
+        self.assertEqual(result["all_historical_windows_baseline"]["fraction_with_m5_plus"], 1.0)
 
     def test_rejects_overlapping_stride_and_missing_current_window(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
