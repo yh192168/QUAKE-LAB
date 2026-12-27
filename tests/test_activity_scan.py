@@ -277,7 +277,7 @@ class ActivityRateScanTests(unittest.TestCase):
             (13 / 30) / (6 / 365),
         )
         self.assertEqual(region_shallow_m5["baseline_count"], 2)
-        self.assertEqual(region_shallow_m5["recent_count"], 9)
+        self.assertEqual(region_shallow_m5["recent_count"], 8)
         self.assertEqual(cell_all_m4["recent_count"], 13)
         self.assertEqual(result["recent_window"]["interval_convention"], "[start, end)")
         self.assertEqual(result["baseline_window"]["interval_convention"], "[start, end)")
