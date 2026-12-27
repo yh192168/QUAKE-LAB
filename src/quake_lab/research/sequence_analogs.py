@@ -1,0 +1,456 @@
+"""Retrospective analog search for pre-event earthquake activity windows.
+
+Similarity scores are descriptive feature similarities, not probabilities.
+The module reports what was observed after historical analog windows; it does
+not predict an individual future earthquake.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import math
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+JAPAN_BOUNDS = (20.0, 50.0, 120.0, 155.0)
+MAG_BINS = (("M4.0-4.9", 4.0, 5.0), ("M5.0-5.9", 5.0, 6.0), ("M6.0+", 6.0, math.inf))
+DEPTH_BINS = (("0-30km", 0.0, 30.0), ("30-70km", 30.0, 70.0), ("70-300km", 70.0, 300.0), ("300km+", 300.0, math.inf))
+WEIGHTS = {
+    "event_count": 0.20,
+    "daily_pattern": 0.20,
+    "centroid": 0.25,
+    "spatial_spread": 0.10,
+    "magnitude_distribution": 0.15,
+    "depth_distribution": 0.05,
+    "magnitude_type_distribution": 0.05,
+}
+
+
+def _parse_time(value: Any) -> datetime | None:
+    if not isinstance(value, str) or not value:
+        return None
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if result.tzinfo is None:
+        return None
+    return result.astimezone(timezone.utc)
+
+
+def _valid_number(value: Any) -> float | None:
+    try:
+        result = float(value)
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) else None
+
+
+def _inside_japan(lat: float, lon: float) -> bool:
+    south, north, west, east = JAPAN_BOUNDS
+    return south <= lat <= north and west <= lon <= east
+
+
+def _event(
+    *,
+    event_id: str,
+    time: datetime | None,
+    latitude: Any,
+    longitude: Any,
+    depth: Any,
+    magnitude: Any,
+    magnitude_type: str = "",
+) -> dict[str, Any] | None:
+    lat, lon, dep, mag = (
+        _valid_number(latitude), _valid_number(longitude),
+        _valid_number(depth), _valid_number(magnitude),
+    )
+    if time is None or lat is None or lon is None or mag is None:
+        return None
+    if not _inside_japan(lat, lon) or mag < 4.0:
+        return None
+    return {
+        "event_id": str(event_id),
+        "time": time,
+        "latitude": lat,
+        "longitude": lon,
+        "depth_km": dep,
+        "magnitude": mag,
+        "magnitude_type": str(magnitude_type or "unknown"),
+    }
+
+
+def _load_geojson(path: Path) -> tuple[list[dict[str, Any]], datetime | None]:
+    with path.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, dict) or not isinstance(payload.get("features"), list):
+        raise ValueError("historical catalog must be a GeoJSON FeatureCollection")
+    metadata = payload.get("metadata") or {}
+    history_meta = metadata.get("quake_lab_history") or {}
+    declared_start = _parse_time(history_meta.get("start_time"))
+    events = []
+    for feature in payload["features"]:
+        if not isinstance(feature, dict):
+            continue
+        props = feature.get("properties") or {}
+        geometry = feature.get("geometry") or {}
+        coords = geometry.get("coordinates")
+        if not isinstance(coords, list) or len(coords) < 2:
+            continue
+        raw_ms = props.get("time")
+        timestamp = _valid_number(raw_ms)
+        event_time = (
+            datetime.fromtimestamp(timestamp / 1000.0, tz=timezone.utc)
+            if timestamp is not None else None
+        )
+        item = _event(
+            event_id=str(feature.get("id") or ""),
+            time=event_time,
+            latitude=coords[1],
+            longitude=coords[0],
+            depth=coords[2] if len(coords) > 2 else None,
+            magnitude=props.get("mag"),
+            magnitude_type=props.get("magType") or "",
+        )
+        if item is not None:
+            events.append(item)
+    return events, declared_start
+
+
+def _load_current_csv(path: Path) -> list[dict[str, Any]]:
+    events = []
+    with path.open("r", encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("source") != "USGS" or row.get("event_type") != "earthquake":
+                continue
+            item = _event(
+                event_id=row.get("event_id", ""),
+                time=_parse_time(row.get("time_utc")),
+                latitude=row.get("latitude"),
+                longitude=row.get("longitude"),
+                depth=row.get("depth_km"),
+                magnitude=row.get("magnitude"),
+                magnitude_type=row.get("magnitude_type", ""),
+            )
+            if item is not None:
+                events.append(item)
+    return events
+
+
+def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    radius = 6371.0088
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dlat = p2 - p1
+    dlon = math.radians(lon2 - lon1)
+    value = math.sin(dlat / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dlon / 2) ** 2
+    return 2 * radius * math.asin(min(1.0, math.sqrt(value)))
+
+
+def _distribution_similarity(left: list[Any], right: list[Any]) -> float:
+    if not left and not right:
+        return 1.0
+    if not left or not right:
+        return 0.0
+    keys = set(left) | set(right)
+    left_total, right_total = len(left), len(right)
+    total_variation = 0.5 * sum(
+        abs(left.count(key) / left_total - right.count(key) / right_total)
+        for key in keys
+    )
+    return max(0.0, min(1.0, 1.0 - total_variation))
+
+
+def _magnitude_bin(magnitude: float) -> str:
+    for name, low, high in MAG_BINS:
+        if low <= magnitude < high:
+            return name
+    return "below_threshold"
+
+
+def _depth_bin(depth: float | None) -> str:
+    if depth is None or depth < 0:
+        return "unknown"
+    for name, low, high in DEPTH_BINS:
+        if low <= depth < high:
+            return name
+    return "unknown"
+
+
+def _centroid(events: list[dict[str, Any]]) -> tuple[float, float] | None:
+    if not events:
+        return None
+    return (
+        sum(item["latitude"] for item in events) / len(events),
+        sum(item["longitude"] for item in events) / len(events),
+    )
+
+
+def _spread(events: list[dict[str, Any]]) -> float | None:
+    center = _centroid(events)
+    if center is None:
+        return None
+    distances = [
+        _haversine_km(center[0], center[1], item["latitude"], item["longitude"])
+        for item in events
+    ]
+    return math.sqrt(sum(value * value for value in distances) / len(distances))
+
+
+def _daily_pattern(events: list[dict[str, Any]], start: datetime, days: int) -> list[int]:
+    counts = [0] * days
+    for item in events:
+        index = (item["time"] - start).days
+        if 0 <= index < days:
+            counts[index] += 1
+    return counts
+
+
+def _count_similarity(left: int, right: int) -> float:
+    return math.exp(-abs(math.log((left + 0.5) / (right + 0.5))))
+
+
+def _compare_windows(
+    current: list[dict[str, Any]],
+    analog: list[dict[str, Any]],
+    current_start: datetime,
+    analog_start: datetime,
+    days: int,
+) -> dict[str, float]:
+    current_center, analog_center = _centroid(current), _centroid(analog)
+    if current_center is None or analog_center is None:
+        center_score = 0.0
+    else:
+        center_distance = _haversine_km(*current_center, *analog_center)
+        center_score = math.exp(-center_distance / 500.0)
+
+    current_spread, analog_spread = _spread(current), _spread(analog)
+    if current_spread is None or analog_spread is None:
+        spread_score = 0.0
+    else:
+        spread_score = math.exp(-abs(math.log((current_spread + 25.0) / (analog_spread + 25.0))))
+
+    current_mags = [_magnitude_bin(item["magnitude"]) for item in current]
+    analog_mags = [_magnitude_bin(item["magnitude"]) for item in analog]
+    current_depths = [_depth_bin(item["depth_km"]) for item in current]
+    analog_depths = [_depth_bin(item["depth_km"]) for item in analog]
+    current_types = [item["magnitude_type"] for item in current]
+    analog_types = [item["magnitude_type"] for item in analog]
+
+    component = {
+        "event_count": _count_similarity(len(current), len(analog)),
+        "daily_pattern": _distribution_similarity(
+            _daily_pattern(current, current_start, days),
+            _daily_pattern(analog, analog_start, days),
+        ),
+        "centroid": center_score,
+        "spatial_spread": spread_score,
+        "magnitude_distribution": _distribution_similarity(current_mags, analog_mags),
+        "depth_distribution": _distribution_similarity(current_depths, analog_depths),
+        "magnitude_type_distribution": _distribution_similarity(current_types, analog_types),
+    }
+    return {key: round(value * 100.0, 3) for key, value in component.items()}
+
+
+def _quantile(values: list[float], probability: float) -> float | None:
+    if not values:
+        return None
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    if lower == upper:
+        return ordered[lower]
+    fraction = position - lower
+    return ordered[lower] * (1 - fraction) + ordered[upper] * fraction
+
+
+def _wilson_interval(successes: int, total: int) -> tuple[float, float]:
+    if total == 0:
+        return (0.0, 1.0)
+    z = 1.96
+    p = successes / total
+    denominator = 1 + z * z / total
+    center = (p + z * z / (2 * total)) / denominator
+    margin = z * math.sqrt((p * (1 - p) + z * z / (4 * total)) / total) / denominator
+    return max(0.0, center - margin), min(1.0, center + margin)
+
+
+def _outcome(
+    events: list[dict[str, Any]],
+    start: datetime,
+    end: datetime,
+) -> dict[str, Any]:
+    selected = sorted(
+        (item for item in events if start <= item["time"] < end),
+        key=lambda item: (item["time"], item["event_id"]),
+    )
+    first = selected[0] if selected else None
+    largest = max(selected, key=lambda item: item["magnitude"]) if selected else None
+    return {
+        "count_m4_plus": len(selected),
+        "count_m5_plus": sum(item["magnitude"] >= 5.0 for item in selected),
+        "count_m6_plus": sum(item["magnitude"] >= 6.0 for item in selected),
+        "hours_to_first_m4_plus": (
+            round((first["time"] - start).total_seconds() / 3600.0, 2) if first else None
+        ),
+        "largest_event": (
+            {
+                "event_id": largest["event_id"],
+                "time_utc": largest["time"].isoformat().replace("+00:00", "Z"),
+                "magnitude": largest["magnitude"],
+                "magnitude_type": largest["magnitude_type"],
+                "latitude": largest["latitude"],
+                "longitude": largest["longitude"],
+                "depth_km": largest["depth_km"],
+            }
+            if largest else None
+        ),
+        "events": [
+            {
+                "event_id": item["event_id"],
+                "time_utc": item["time"].isoformat().replace("+00:00", "Z"),
+                "magnitude": item["magnitude"],
+                "magnitude_type": item["magnitude_type"],
+                "latitude": item["latitude"],
+                "longitude": item["longitude"],
+                "depth_km": item["depth_km"],
+            }
+            for item in selected[:25]
+        ],
+    }
+
+
+def sequence_analog_search(
+    *,
+    history_geojson: Path,
+    current_csv: Path,
+    issue_time: datetime,
+    lookback_days: int = 7,
+    outcome_days: int = 7,
+    top_k: int = 20,
+    stride_days: int | None = None,
+) -> dict[str, Any]:
+    """Compare the current pre-issue window with non-overlapping historical windows."""
+    if issue_time.tzinfo is None:
+        raise ValueError("issue_time must be timezone-aware")
+    if lookback_days < 1 or outcome_days < 1 or top_k < 1:
+        raise ValueError("lookback-days, outcome-days, and top-k must be at least 1")
+    stride = stride_days if stride_days is not None else lookback_days + outcome_days
+    if stride < lookback_days + outcome_days:
+        raise ValueError("stride-days must be at least lookback-days + outcome-days to avoid overlap")
+
+    issue = issue_time.astimezone(timezone.utc)
+    current_start = issue - timedelta(days=lookback_days)
+    candidate_duration = timedelta(days=lookback_days)
+    outcome_duration = timedelta(days=outcome_days)
+    history, declared_start = _load_geojson(history_geojson)
+    current = [
+        item for item in _load_current_csv(current_csv)
+        if current_start <= item["time"] < issue
+    ]
+    if not current:
+        raise ValueError("no eligible USGS M4+ events in the current lookback window")
+    if declared_start is None:
+        if not history:
+            raise ValueError("historical catalog has no eligible events and no declared start time")
+        history_start = min(item["time"] for item in history).replace(hour=0, minute=0, second=0, microsecond=0)
+    else:
+        history_start = declared_start
+
+    current.sort(key=lambda item: (item["time"], item["event_id"]))
+    history.sort(key=lambda item: (item["time"], item["event_id"]))
+    candidates = []
+    candidate_start = history_start
+    while candidate_start + candidate_duration + outcome_duration <= current_start:
+        candidate_end = candidate_start + candidate_duration
+        outcome_end = candidate_end + outcome_duration
+        analog_events = [
+            item for item in history
+            if candidate_start <= item["time"] < candidate_end
+        ]
+        followup = _outcome(history, candidate_end, outcome_end)
+        components = _compare_windows(
+            current, analog_events, current_start, candidate_start, lookback_days
+        )
+        score = sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
+        candidates.append({
+            "window_start_utc": candidate_start.isoformat().replace("+00:00", "Z"),
+            "window_end_utc": candidate_end.isoformat().replace("+00:00", "Z"),
+            "similarity_score": round(score, 3),
+            "similarity_components": components,
+            "pre_event_record_count": len(analog_events),
+            "afterward": followup,
+        })
+        candidate_start += timedelta(days=stride)
+
+    candidates.sort(
+        key=lambda item: (-item["similarity_score"], item["window_start_utc"])
+    )
+    selected = candidates[:top_k]
+    sample_count = len(selected)
+    outcomes = [item["afterward"] for item in selected]
+    m5_successes = sum(item["count_m5_plus"] > 0 for item in outcomes)
+    m6_successes = sum(item["count_m6_plus"] > 0 for item in outcomes)
+    m4_counts = [float(item["count_m4_plus"]) for item in outcomes]
+    m5_counts = [float(item["count_m5_plus"]) for item in outcomes]
+    m6_counts = [float(item["count_m6_plus"]) for item in outcomes]
+    first_times = [
+        float(item["hours_to_first_m4_plus"])
+        for item in outcomes if item["hours_to_first_m4_plus"] is not None
+    ]
+    m5_interval = _wilson_interval(m5_successes, sample_count)
+    m6_interval = _wilson_interval(m6_successes, sample_count)
+
+    return {
+        "model": "retrospective_sequence_analog_search",
+        "is_exact_earthquake_prediction": False,
+        "similarity_score_is_probability": False,
+        "issue_time_utc": issue.isoformat().replace("+00:00", "Z"),
+        "current_window_start_utc": current_start.isoformat().replace("+00:00", "Z"),
+        "current_window_end_utc": issue.isoformat().replace("+00:00", "Z"),
+        "lookback_days": lookback_days,
+        "outcome_days": outcome_days,
+        "current_window": {
+            "usgs_m4_plus_count": len(current),
+            "magnitude_bins": {
+                name: sum(low <= item["magnitude"] < high for item in current)
+                for name, low, high in MAG_BINS
+            },
+            "centroid": {
+                "latitude": _centroid(current)[0],
+                "longitude": _centroid(current)[1],
+            },
+        },
+        "historical_catalog": {
+            "path": str(history_geojson),
+            "eligible_m4_plus_events": len(history),
+            "declared_start_time_utc": history_start.isoformat().replace("+00:00", "Z"),
+            "candidate_window_count": len(candidates),
+            "stride_days": stride,
+            "source_scope": "USGS Japan rectangle, reported magnitude M4.0+",
+        },
+        "weights": WEIGHTS,
+        "selected_analog_count": sample_count,
+        "summary_of_afterward": {
+            "sample_status": "exploratory_only" if sample_count >= 10 else "insufficient_analogs",
+            "sample_count": sample_count,
+            "fraction_with_m5_plus": m5_successes / sample_count if sample_count else None,
+            "fraction_with_m5_plus_wilson_95": list(m5_interval) if sample_count else None,
+            "fraction_with_m6_plus": m6_successes / sample_count if sample_count else None,
+            "fraction_with_m6_plus_wilson_95": list(m6_interval) if sample_count else None,
+            "median_followup_m4_plus_count": _quantile(m4_counts, 0.5),
+            "p10_p90_followup_m4_plus_count": [_quantile(m4_counts, 0.1), _quantile(m4_counts, 0.9)],
+            "median_followup_m5_plus_count": _quantile(m5_counts, 0.5),
+            "median_followup_m6_plus_count": _quantile(m6_counts, 0.5),
+            "median_hours_to_first_followup_m4_plus": _quantile(first_times, 0.5),
+        },
+        "top_analogs": selected,
+        "warnings": [
+            "Similarity is a hand-weighted description of past event-window features, not a probability or validated predictive score.",
+            "The listed afterward events are historical observations from comparable windows, not predicted future epicenters or times.",
+            "The catalog is USGS-only; reporting thresholds and magnitude types vary over time and may be incomplete.",
+            "Analog outcomes do not establish causation or that the current sequence will repeat them.",
+            "This report is not an official warning and must not guide safety, evacuation, or travel decisions.",
+        ],
+    }
