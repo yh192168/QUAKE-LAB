@@ -582,3 +582,44 @@ Extend the experimental count baseline to coarse geographic regions, magnitude b
 - Collection run 52034366169 completed successfully and generated/uploaded the revised report. It again used 10 USGS rows in the trailing seven days.
 - With one total prior shape of 0.5 distributed over 12 strata, the revised seven-day expected aggregate count is 1.6081 (not the superseded 2.6486). Nonzero observed bins: Hokkaido/Tohoku M4.0–4.9: 1; Kanto/Tokai M4.0–4.9: 2 and M5.0–5.9: 1; West Japan M4.0–4.9: 2; Ryukyu/South M4.0–4.9: 2.
 - The estimate remains a stationary-rate experimental baseline. It is sensitive to the seven-day sampling window and is not a prediction of an individual event, exact time, or epicenter.
+
+
+## 2026-12-27 — Session 015: retrospective sequence analog search
+
+### Objective
+Compare the current Japan-area USGS M4+ activity window with comparable historical windows, then inspect the earthquakes actually recorded in the subsequent period for each analog.
+
+### Files created
+- `src/quake_lab/research/sequence_analogs.py` — extracts current and historical windows, scores feature-level similarity, and reports observed follow-up events and cohort summaries.
+- `tests/test_sequence_analogs.py` — checks identical-window ranking, historical follow-up extraction, source filtering, small-sample labeling, and day-order-sensitive temporal similarity.
+- `tests/test_usgs_history_query.py` — verifies bounded historical query parameters and rejection of invalid time ranges.
+- `docs/SEQUENCE_ANALOGS.md` — records scoring weights, window construction, historical data scope, and limitations.
+
+### Files changed
+- `src/quake_lab/collectors/usgs.py` — added explicit start/end time query construction while retaining the existing rolling query interface.
+- `src/quake_lab/cli.py` — added `collect-history` and `sequence-analogs` commands.
+- `.github/workflows/history-backfill.yml` — downloads a historical Japan M4+ USGS snapshot from 1973 onward, runs analog analysis, and stores the catalog and report as repository data/artifacts.
+- `.github/workflows/collect.yml` — runs the analog report on regular collection cycles once the historical snapshot exists.
+- `.github/workflows/tests.yml` — added CLI help smoke checks for both commands.
+- `README.md`, `CHANGELOG.md`, `pyproject.toml` — documented and versioned release 0.10.0.
+
+### Similarity features
+- Event count: 20%.
+- Day-by-day activity shape: 20%, with calendar position preserved.
+- Epicenter centroid distance: 25%.
+- Spatial spread: 10%.
+- Magnitude-bin distribution: 15%.
+- Depth-bin distribution: 5%.
+- USGS magnitude-type distribution: 5%.
+
+The 0–100 score is a hand-weighted descriptive similarity index, not a probability or calibrated forecast. Historical analog windows and their outcome windows are non-overlapping; each candidate outcome window must end before the current comparison window begins. Outcomes report actual M4+/M5+/M6+ counts, time to the first M4+ event, and the coordinates/time/magnitude/depth of the largest follow-up event.
+
+### Data scope and limitations
+- The backfill requests USGS Japan-rectangle earthquakes with reported magnitude M4.0+ from 1973-01-01 onward. This is not every earthquake ever recorded; smaller events, early historical coverage, source revisions, and magnitude-type changes remain limitations.
+- Historical snapshot retrieval time is not the original first-publication time. This analog report is retrospective only and is not a leakage-free operational forecast/backtest.
+- JMA rows are not mixed into this comparison because cross-source event matching and magnitude-scale normalization are not yet validated.
+- Historical follow-up epicenters are observed examples, not estimates of where a future earthquake will occur.
+
+### Verification
+- CI and the first historical backfill run are pending.
+- No individual event time/location/magnitude prediction or forecast-skill claim is made.
