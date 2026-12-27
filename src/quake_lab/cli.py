@@ -552,10 +552,14 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
             f"all-prior={scores['all_prior_windows_mae']}"
         )
     for threshold, scores in summary["timing_error"].items():
+        analog_timing = scores["analog"]
+        baseline_timing = scores["all_prior_windows"]
         print(
             f"{threshold} first-event timing MAE: "
-            f"{scores['mean_absolute_error_hours']} hours "
-            f"(n={scores['evaluated_windows']})"
+            f"analog={analog_timing['mean_absolute_error_hours']}h "
+            f"(n={analog_timing['evaluated_windows']}), "
+            f"all-prior={baseline_timing['mean_absolute_error_hours']}h "
+            f"(n={baseline_timing['evaluated_windows']})"
         )
     for model, scores in summary["location_coverage"].items():
         print(
