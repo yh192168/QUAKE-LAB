@@ -32,9 +32,10 @@ A transparent weighted score from 0 to 100 combines these descriptive components
 
 | Component | Weight | Comparison |
 |---|---:|---|
-| Event count | 20% | Log-ratio similarity of event counts |
+| Event count | 15% | Log-ratio similarity of event counts |
 | Daily pattern | 20% | Day-by-day normalized count pattern, preserving day order |
-| Epicenter centroid | 25% | Great-circle distance between mean coordinates |
+| Epicenter centroid | 15% | Great-circle distance between mean coordinates |
+| 1° spatial grid | 15% | Total-variation similarity of 1-degree latitude/longitude cells |
 | Spatial spread | 10% | Ratio of RMS distance around each window's centroid |
 | Magnitude distribution | 15% | Total-variation similarity of M4/M5/M6+ bins |
 | Depth distribution | 5% | Total-variation similarity of depth bins |
@@ -46,7 +47,7 @@ These weights are hand-selected research settings, not parameters learned or val
 
 For each selected analog, the report includes the observed M4+, M5+, and M6+ counts in its following outcome window; the time to the first M4+ event; and details of the largest follow-up event, including its historical time, reported magnitude, coordinates, and depth. Up to 25 follow-up event records are retained per analog.
 
-The summary over the top analogs reports empirical fractions and Wilson intervals for windows containing at least one M5+ or M6+ event, plus quantiles of follow-up event counts. These are descriptive proportions in a similarity-selected historical sample, not probabilities calibrated for the current sequence. A small selected sample is marked `insufficient_analogs`.
+The summary over the top analogs reports empirical fractions and Wilson intervals for windows containing at least one M5+ or M6+ event, plus quantiles of follow-up event counts. The report also compares these fractions with the same outcome statistics across every eligible historical window. This provides context for whether the selected analogs differ from the catalog-wide baseline; it is still a descriptive, similarity-selected comparison, not a calibrated probability. These are descriptive proportions in a similarity-selected historical sample, not probabilities calibrated for the current sequence. A small selected sample is marked `insufficient_analogs`.
 
 ## Reproducibility and safeguards
 
