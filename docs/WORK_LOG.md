@@ -969,3 +969,8 @@ Add a reproducible, non-operational statistical screen for differences between r
 
 ### Verification status
 - Synthetic statistical and CLI integration tests have been added. GitHub Actions verification is pending on this branch; record the exact run and result after completion.
+
+### Session 023 extension — magnitude-type composition audit
+- Added per-window USGS `magType` counts and fractions to the activity scan output.
+- Added total-variation distance between recent and baseline magnitude-type distributions as a descriptive catalog-composition diagnostic; it does not normalize or cross-calibrate magnitude scales.
+- Added synthetic regression coverage for a deliberate change in magnitude-type mix, and printed the composition summary in CLI output.
