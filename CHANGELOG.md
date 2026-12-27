@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.0] - 2026-12-27
+- Add experimental USGS-only regional and magnitude-stratified aggregate count forecasts, including daily horizon buckets.
+- Add regional-forecast CLI and offline tests. Outputs remain explicitly non-operational and non-predictive for individual events.
+
+
 All notable project changes are recorded here. Detailed implementation notes and test outcomes are kept in docs/WORK_LOG.md.
 
 ## [0.8.0] - 2026-12-26
