@@ -71,6 +71,32 @@ The report also repeats the analog evaluation with different numbers of selected
 
 Spatial evaluation reports three distinct quantities: event coverage (fraction of observed events that fall in the selected five cells), cell precision (fraction of predicted cell slots that contained at least one event), and window hit rate (fraction of evaluation windows with at least one event in the selected cells). These are coarse one-degree-grid retrospective metrics; none measures a precise epicenter error.
 
+## Robustness results: decade and top-k
+
+The 329-window evaluation was also split into issue-date groups. The analog model's Brier skill for M5+ was positive only in the 2000s and negative in the two later periods:
+
+| Issue period | Windows | M5+ Brier skill vs all-prior baseline | M6+ Brier skill vs baseline | M4+ count MAE (analog / baseline) |
+|---|---:|---:|---:|---:|
+| 2000–2009 | 122 | +1.03% | +0.83% | 9.13 / 11.22 |
+| 2010–2019 | 122 | −10.65% | +6.24% | 8.48 / 11.53 |
+| 2020–2026 | 85 | −3.24% | −7.58% | 10.23 / 11.69 |
+
+M4+ count MAE was lower than the all-prior baseline in every period. M5+ and M6+ count MAE were also lower in all periods; M6+ count MAE was marginally worse in the 2000s (0.533 vs 0.532). However, M5+ first-event timing MAE was worse in all three periods, and M6+ timing MAE was also worse in every period. The M5+/M6+ occurrence scores vary materially by period, so the full-sample averages should not be treated as stable future probabilities.
+
+Top-k sensitivity, using the same 329 evaluation windows and a fixed all-prior reference, was:
+
+| Selected historical windows | M5+ Brier skill vs baseline | M6+ Brier skill vs baseline | M4+ count MAE | Top-five event coverage |
+|---:|---:|---:|---:|---:|
+| 10 | −8.34% | −6.09% | 9.49 | 10.62% |
+| 20 | −3.89% | +0.27% | 9.17 | 10.54% |
+| 50 | +1.21% | +1.52% | 9.13 | 10.14% |
+
+The top-50 setting scored better than the baseline on M5+/M6+ Brier scores in this one evaluation, while top-10 did worse. Count MAE improved as more analog windows were included. This sensitivity means the result depends on the selected cohort size. The default remains top-20; top-50 was not selected as the new default based on these held-out results.
+
+The location metrics show why “coverage” should not be confused with precision. At top-20, the analog view covered 10.54% of observed M4+ events in its five cells versus 7.28% for the all-prior baseline, but cell precision was 24.01% versus 24.56%, and the share of issue windows with at least one hit was 69.60% versus 76.29%. Thus the analog view covered more events in total, but its selected cells were not more likely to contain an event, and fewer windows had any hit. This does not establish more accurate epicenter localization.
+
+These subgroup and sensitivity analyses are exploratory. The decade groups are not independent because historical target windows and training pools are chronologically related; changes in catalog completeness and reporting practice can also affect period comparisons.
+
 ## Data limitations
 
 - The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
