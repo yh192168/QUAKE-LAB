@@ -1044,3 +1044,19 @@ Add an uncertainty interval for the difference between recent and baseline daily
   - Same cell, shallow 0–70 km, M4+: [-0.8546, -0.2245].
 - Each interval is below zero for these four selected strata. This is supplementary uncertainty evidence on the same retrospective catalog comparison, not an independent validation period. The overlapping regional/cell/depth strata are correlated, and the bootstrap does not repair catalog incompleteness, later source revisions, or long-duration dependence.
 - The exact-test/BY summary remains four decreases and zero increases. The bootstrap interval does not modify p-values, q-values, or significance decisions.
+
+## 2026-12-27 — Session 026: magnitude-distribution completeness diagnostic
+
+### Objective
+Expose changes in observed magnitude-band proportions between the recent and baseline windows, particularly near the historical M4.0 catalog floor, without claiming to estimate or correct catalog completeness.
+
+### Implementation
+- `src/quake_lab/research/activity_scan.py` — aggregate eligible events into fixed M4.0–4.4, M4.5–4.9, M5.0–5.4, M5.5–5.9, and M6.0+ bins; report per-window counts/proportions and total-variation distance.
+- `src/quake_lab/cli.py` — print the magnitude-band distribution and composition distance.
+- `tests/test_activity_scan.py` — verify expected per-window bin counts and total-variation distance on a synthetic fixture.
+- `docs/ACTIVITY_RATE_SCAN.md`, `README.md` — clarify that this is a catalog-composition warning only.
+- `CHANGELOG.md`, `pyproject.toml` — prepare version 0.19.4.
+
+### Safeguards
+- Does not change event inclusion, rate counts, p-values, q-values, bootstrap intervals, or significance decisions.
+- Does not infer a formal completeness magnitude, cross-calibrate magnitude scales, or claim equal detection completeness across periods.

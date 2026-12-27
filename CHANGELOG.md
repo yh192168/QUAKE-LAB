@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.19.4] - 2026-12-27
+- Add recent/baseline magnitude-band counts, proportions, and total-variation distance to expose distribution shifts near the M4+ catalog floor.
+- Add CLI output and synthetic tests; make no completeness correction or magnitude-scale conversion.
+
 ## [0.19.3] - 2026-12-27
 - Add deterministic moving-block bootstrap 95% intervals for recent-minus-baseline daily event-rate differences.
 - Expose bootstrap replicate count, block length, and seed; keep these intervals separate from exact-test p-values and FDR-adjusted q-values.
