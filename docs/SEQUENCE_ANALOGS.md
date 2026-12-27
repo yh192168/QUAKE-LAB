@@ -33,7 +33,8 @@ A transparent weighted score from 0 to 100 combines these descriptive components
 | Component | Weight | Comparison |
 |---|---:|---|
 | Event count | 15% | Log-ratio similarity of event counts |
-| Daily pattern | 20% | Day-by-day normalized count pattern, preserving day order |
+| Daily pattern | 15% | Day-by-day normalized count pattern, preserving day order |
+| Hour-of-day pattern (JST) | 5% | 24-bin histogram of observed local-hour counts |
 | Epicenter centroid | 15% | Great-circle distance between mean coordinates |
 | 1° spatial grid | 15% | Total-variation similarity of 1-degree latitude/longitude cells |
 | Spatial spread | 10% | Ratio of RMS distance around each window's centroid |
@@ -41,7 +42,7 @@ A transparent weighted score from 0 to 100 combines these descriptive components
 | Depth distribution | 5% | Total-variation similarity of depth bins |
 | Magnitude-type distribution | 5% | Total-variation similarity of reported USGS magnitude types |
 
-These weights are hand-selected research settings, not parameters learned or validated against held-out data. The score only ranks descriptive resemblance. It must not be interpreted as the chance that the current period will repeat a historical sequence.
+These weights are hand-selected research settings, not parameters learned or validated against held-out data. The hour-of-day feature converts the event origin times to Japan Standard Time (UTC+9) and compares the 24 hourly bins. It is a low-weight description of the sample's historical hour distribution, not an estimate of an upcoming event hour. The score only ranks descriptive resemblance. It must not be interpreted as the chance that the current period will repeat a historical sequence.
 
 ## What happened afterward
 
@@ -51,6 +52,6 @@ The summary over the top analogs reports empirical fractions and Wilson interval
 
 ## Reproducibility and safeguards
 
-The JSON report stores input-file SHA-256 values, the current window, the historical candidate count, component weights, each selected analog, and its observed follow-up events. Source event identifiers and reported magnitude types are preserved.
+The JSON report stores input-file SHA-256 values, current event coordinates and hourly JST counts, the historical candidate count, component weights, each selected analog's pre-event centroid/hour profile, and its observed follow-up events. Source event identifiers and reported magnitude types are preserved.
 
 The report is not an official warning and must not be used for safety, evacuation, travel, or other protective decisions. In particular, historical follow-up epicenters are not estimates of where a future earthquake will occur.
