@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.18.0] - 2026-12-27
+- Record USGS request-start, poll-completion, and first-known timestamped observation times for each distinct feature revision.
+- Add revision-log hash/coverage audit and point-in-time catalog reconstruction that excludes unknown-time and post-cutoff versions.
+- Extend scheduled USGS polling from 7 to 30 days to improve capture of later revisions; add audit/snapshot artifacts to collection runs.
+
 ## [0.17.0] - 2026-12-27
 - Add paired moving-block bootstrap intervals for analog-minus-baseline Brier, count, timing, and spatial-coverage differences.
 - Expose block length, replicate count, and deterministic seed in the walk-forward analog backtest CLI.
