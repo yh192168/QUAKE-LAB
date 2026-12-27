@@ -341,6 +341,27 @@ def _outcome(
     )
     first = selected[0] if selected else None
     largest = max(selected, key=lambda item: item["magnitude"]) if selected else None
+    first_by_magnitude = {}
+    for threshold in (4.0, 5.0, 6.0):
+        qualifying = next((item for item in selected if item["magnitude"] >= threshold), None)
+        first_by_magnitude[f"m{int(threshold)}"] = (
+            round((qualifying["time"] - start).total_seconds() / 3600.0, 2)
+            if qualifying else None
+        )
+    duration_days = max(1, math.ceil((end - start).total_seconds() / 86400.0))
+    day_counts = [0] * duration_days
+    hourly_jst_counts = [0] * 24
+    magnitude_counts = {name: 0 for name, _, _ in MAG_BINS}
+    spatial_counts: dict[str, int] = {}
+    jst = timezone(timedelta(hours=9))
+    for item in selected:
+        elapsed_hours = (item["time"] - start).total_seconds() / 3600.0
+        day_index = min(duration_days - 1, max(0, int(elapsed_hours // 24)))
+        day_counts[day_index] += 1
+        hourly_jst_counts[item["time"].astimezone(jst).hour] += 1
+        magnitude_counts[_magnitude_bin(item["magnitude"])] += 1
+        cell = f"{math.floor(item['latitude'])}:{math.floor(item['longitude'])}"
+        spatial_counts[cell] = spatial_counts.get(cell, 0) + 1
     return {
         "count_m4_plus": len(selected),
         "count_m5_plus": sum(item["magnitude"] >= 5.0 for item in selected),
@@ -348,30 +369,13 @@ def _outcome(
         "hours_to_first_m4_plus": (
             round((first["time"] - start).total_seconds() / 3600.0, 2) if first else None
         ),
-        "largest_event": (
-            {
-                "event_id": largest["event_id"],
-                "time_utc": largest["time"].isoformat().replace("+00:00", "Z"),
-                "magnitude": largest["magnitude"],
-                "magnitude_type": largest["magnitude_type"],
-                "latitude": largest["latitude"],
-                "longitude": largest["longitude"],
-                "depth_km": largest["depth_km"],
-            }
-            if largest else None
-        ),
-        "events": [
-            {
-                "event_id": item["event_id"],
-                "time_utc": item["time"].isoformat().replace("+00:00", "Z"),
-                "magnitude": item["magnitude"],
-                "magnitude_type": item["magnitude_type"],
-                "latitude": item["latitude"],
-                "longitude": item["longitude"],
-                "depth_km": item["depth_km"],
-            }
-            for item in selected[:25]
-        ],
+        "hours_to_first_by_magnitude": first_by_magnitude,
+        "day_index_counts": day_counts,
+        "hourly_jst_counts": hourly_jst_counts,
+        "magnitude_bin_counts": magnitude_counts,
+        "spatial_cell_counts": spatial_counts,
+        "largest_event": _public_event(largest) if largest else None,
+        "events": [_public_event(item) for item in selected[:25]],
     }
 
 
@@ -402,6 +406,157 @@ def _summarize_outcomes(outcomes: list[dict[str, Any]]) -> dict[str, Any]:
         "median_followup_m5_plus_count": _quantile(m5_counts, 0.5),
         "median_followup_m6_plus_count": _quantile(m6_counts, 0.5),
         "median_hours_to_first_followup_m4_plus": _quantile(first_times, 0.5),
+    }
+
+
+def _weighted_quantile(values: list[tuple[float, float]], probability: float) -> float | None:
+    usable = [(value, weight) for value, weight in values if weight > 0 and math.isfinite(value)]
+    if not usable:
+        return None
+    usable.sort(key=lambda pair: pair[0])
+    total_weight = sum(weight for _, weight in usable)
+    target = probability * total_weight
+    cumulative = 0.0
+    for value, weight in usable:
+        cumulative += weight
+        if cumulative >= target:
+            return value
+    return usable[-1][0]
+
+
+def _build_analog_prediction_view(
+    windows: list[dict[str, Any]],
+    *,
+    similarity_weighted: bool,
+    temperature: float = 10.0,
+) -> dict[str, Any]:
+    """Aggregate historical follow-up outcomes as a separate research input."""
+    if not windows:
+        return {
+            "status": "insufficient_analogs",
+            "sample_count": 0,
+            "effective_sample_size": 0.0,
+        }
+    if similarity_weighted:
+        maximum = max(item["similarity_score"] for item in windows)
+        raw_weights = [
+            math.exp((item["similarity_score"] - maximum) / temperature)
+            for item in windows
+        ]
+        weighting = "softmax_similarity"
+    else:
+        raw_weights = [1.0] * len(windows)
+        weighting = "equal_weight_all_historical_windows"
+    weight_total = sum(raw_weights)
+    weights = [value / weight_total for value in raw_weights]
+    effective_n = 1.0 / sum(value * value for value in weights)
+
+    def expected_count(key: str) -> float:
+        return sum(
+            weight * float(window["afterward"].get(key, 0))
+            for weight, window in zip(weights, windows)
+        )
+
+    def weighted_probability(predicate) -> float:
+        return sum(
+            weight for weight, window in zip(weights, windows)
+            if predicate(window["afterward"])
+        )
+
+    first_m4 = [
+        (float(window["afterward"]["hours_to_first_m4_plus"]), weight)
+        for weight, window in zip(weights, windows)
+        if window["afterward"]["hours_to_first_m4_plus"] is not None
+    ]
+    first_m5 = [
+        (float(window["afterward"]["hours_to_first_by_magnitude"]["m5"]), weight)
+        for weight, window in zip(weights, windows)
+        if window["afterward"]["hours_to_first_by_magnitude"]["m5"] is not None
+    ]
+    first_m6 = [
+        (float(window["afterward"]["hours_to_first_by_magnitude"]["m6"]), weight)
+        for weight, window in zip(weights, windows)
+        if window["afterward"]["hours_to_first_by_magnitude"]["m6"] is not None
+    ]
+
+    magnitude_counts = {name: 0.0 for name, _, _ in MAG_BINS}
+    spatial_counts: dict[str, float] = {}
+    day_count_size = max(
+        (len(window["afterward"]["day_index_counts"]) for window in windows),
+        default=0,
+    )
+    daily_counts = [0.0] * day_count_size
+    hourly_counts = [0.0] * 24
+    for weight, window in zip(weights, windows):
+        outcome = window["afterward"]
+        for name in magnitude_counts:
+            magnitude_counts[name] += weight * outcome["magnitude_bin_counts"].get(name, 0)
+        for cell, count in outcome["spatial_cell_counts"].items():
+            spatial_counts[cell] = spatial_counts.get(cell, 0.0) + weight * count
+        for index, count in enumerate(outcome["day_index_counts"]):
+            daily_counts[index] += weight * count
+        for index, count in enumerate(outcome["hourly_jst_counts"]):
+            hourly_counts[index] += weight * count
+
+    total_spatial_mass = sum(spatial_counts.values())
+    spatial_distribution = [
+        {
+            "cell": cell,
+            "center_latitude": int(cell.split(":")[0]) + 0.5,
+            "center_longitude": int(cell.split(":")[1]) + 0.5,
+            "expected_events_per_horizon": round(count, 5),
+            "share_of_weighted_followup_events": round(
+                count / total_spatial_mass, 5
+            ) if total_spatial_mass else 0.0,
+        }
+        for cell, count in sorted(
+            spatial_counts.items(), key=lambda item: (-item[1], item[0])
+        )[:20]
+    ]
+    return {
+        "status": "exploratory_only" if len(windows) >= 10 and effective_n >= 5 else "insufficient_analogs",
+        "sample_count": len(windows),
+        "effective_sample_size": round(effective_n, 3),
+        "weighting": weighting,
+        "similarity_weight_temperature_points": temperature if similarity_weighted else None,
+        "probability_at_least_one_m5_plus": round(
+            weighted_probability(lambda outcome: outcome["count_m5_plus"] > 0), 5
+        ),
+        "probability_at_least_one_m6_plus": round(
+            weighted_probability(lambda outcome: outcome["count_m6_plus"] > 0), 5
+        ),
+        "expected_counts_per_outcome_window": {
+            "M4_plus": round(expected_count("count_m4_plus"), 5),
+            "M5_plus": round(expected_count("count_m5_plus"), 5),
+            "M6_plus": round(expected_count("count_m6_plus"), 5),
+        },
+        "time_to_first_event_hours": {
+            "M4_plus": {
+                "weighted_median": _weighted_quantile(first_m4, 0.5),
+                "weighted_p10_p90": [_weighted_quantile(first_m4, 0.1), _weighted_quantile(first_m4, 0.9)],
+                "windows_with_event": len(first_m4),
+            },
+            "M5_plus": {
+                "weighted_median": _weighted_quantile(first_m5, 0.5),
+                "weighted_p10_p90": [_weighted_quantile(first_m5, 0.1), _weighted_quantile(first_m5, 0.9)],
+                "windows_with_event": len(first_m5),
+            },
+            "M6_plus": {
+                "weighted_median": _weighted_quantile(first_m6, 0.5),
+                "weighted_p10_p90": [_weighted_quantile(first_m6, 0.1), _weighted_quantile(first_m6, 0.9)],
+                "windows_with_event": len(first_m6),
+            },
+        },
+        "expected_count_by_day_after_window": [round(value, 5) for value in daily_counts],
+        "expected_count_by_jst_hour": [round(value, 5) for value in hourly_counts],
+        "expected_counts_by_magnitude_bin": {
+            key: round(value, 5) for key, value in magnitude_counts.items()
+        },
+        "most_common_followup_1deg_cells": spatial_distribution,
+        "interpretation": (
+            "A similarity-weighted summary of observed historical follow-up sequences. "
+            "It is one experimental evidence stream, not an individually located or timed earthquake forecast."
+        ),
     }
 
 
@@ -481,6 +636,12 @@ def sequence_analog_search(
     sample_count = len(selected)
     top_summary = _summarize_outcomes([item["afterward"] for item in selected])
     baseline_summary = _summarize_outcomes([item["afterward"] for item in candidates])
+    analog_prediction_view = _build_analog_prediction_view(
+        selected, similarity_weighted=True
+    )
+    historical_prediction_baseline = _build_analog_prediction_view(
+        candidates, similarity_weighted=False
+    )
     score_values = [item["similarity_score"] for item in selected]
 
     return {
@@ -523,6 +684,9 @@ def sequence_analog_search(
         ],
         "summary_of_afterward": top_summary,
         "all_historical_windows_baseline": baseline_summary,
+        "analog_prediction_view": analog_prediction_view,
+        "all_historical_windows_prediction_baseline": historical_prediction_baseline,
+
         "baseline_comparison": {
             "top_analogs_minus_all_windows_m5_plus_fraction": (
                 top_summary["fraction_with_m5_plus"] - baseline_summary["fraction_with_m5_plus"]
