@@ -80,6 +80,9 @@ def regional_magnitude_forecast(
                     break
 
     strata = []
+    # Allocate one shared prior-shape budget across all strata; do not replicate
+    # the full prior independently 12 times and inflate the aggregate forecast.
+    stratum_prior_shape = prior_shape / len(counts)
     for region in REGIONS:
         for mag_name, _, _ in MAGNITUDE_BINS:
             observed = counts[(region, mag_name)]
@@ -87,7 +90,7 @@ def regional_magnitude_forecast(
                 observed_count=observed,
                 exposure_days=float(lookback_days),
                 horizon_days=float(horizon_days),
-                prior_shape=prior_shape,
+                prior_shape=stratum_prior_shape,
                 prior_rate_days=prior_rate_days,
             )
             strata.append({
