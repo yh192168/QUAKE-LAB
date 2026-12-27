@@ -451,6 +451,9 @@ def walk_forward_analog_backtest(
     top_k: int = 20,
     minimum_prior_windows: int = 50,
     stride_days: int | None = None,
+    bootstrap_block_length: int = 12,
+    bootstrap_replicates: int = 1000,
+    bootstrap_seed: int = 192,
 ) -> dict[str, Any]:
     """Evaluate analog evidence on sequential held-out issue windows."""
     if start_issue.tzinfo is None:
@@ -461,6 +464,8 @@ def walk_forward_analog_backtest(
         raise ValueError("all day, top-k, and minimum-window arguments must be at least 1")
     if step_days < outcome_days:
         raise ValueError("step_days must be at least outcome_days so evaluation windows do not overlap")
+    if bootstrap_block_length < 1 or bootstrap_replicates < 1:
+        raise ValueError("bootstrap block length and replicate count must be at least 1")
     stride = stride_days if stride_days is not None else lookback_days + outcome_days
     if stride < lookback_days + outcome_days:
         raise ValueError("stride_days must be at least lookback_days + outcome_days")
@@ -600,7 +605,13 @@ def walk_forward_analog_backtest(
         )
 
     effective_top_k = min(top_k, min(row["eligible_prior_windows"] for row in rows))
-    summary = _evaluate_rows(rows, analog_top_k=effective_top_k)
+    summary = _evaluate_rows(
+        rows,
+        analog_top_k=effective_top_k,
+        bootstrap_block_length=bootstrap_block_length,
+        bootstrap_replicates=bootstrap_replicates,
+        bootstrap_seed=bootstrap_seed,
+    )
     summary.update({
         "skipped_for_insufficient_prior_windows": skipped,
         "issue_step_days": step_days,
@@ -609,6 +620,9 @@ def walk_forward_analog_backtest(
         "candidate_stride_days": stride,
         "analog_top_k": effective_top_k,
         "minimum_prior_windows": minimum_prior_windows,
+        "bootstrap_block_length": bootstrap_block_length,
+        "bootstrap_replicates": bootstrap_replicates,
+        "bootstrap_seed": bootstrap_seed,
     })
 
     top_k_values = sorted({
@@ -617,7 +631,13 @@ def walk_forward_analog_backtest(
         for key in row["analog_forecasts_by_top_k"]
     } | {effective_top_k})
     top_k_sensitivity = {
-        str(k): _evaluate_rows(rows, analog_top_k=k)
+        str(k): _evaluate_rows(
+            rows,
+            analog_top_k=k,
+            bootstrap_block_length=bootstrap_block_length,
+            bootstrap_replicates=bootstrap_replicates,
+            bootstrap_seed=bootstrap_seed,
+        )
         for k in top_k_values
     }
 
@@ -632,7 +652,13 @@ def walk_forward_analog_backtest(
         label = f"{decade_start}-{min(decade_start + 9, last_year)}"
         period_groups.setdefault(label, []).append(row)
     period_splits = {
-        label: _evaluate_rows(group, analog_top_k=effective_top_k)
+        label: _evaluate_rows(
+            group,
+            analog_top_k=effective_top_k,
+            bootstrap_block_length=bootstrap_block_length,
+            bootstrap_replicates=bootstrap_replicates,
+            bootstrap_seed=bootstrap_seed,
+        )
         for label, group in period_groups.items()
     }
 
