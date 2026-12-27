@@ -868,3 +868,46 @@ The bootstrap intervals reinforce the mixed result: M4+ count error is the clear
 - Walk-forward run 52039895286 completed successfully using package 0.17.0, ran 73 tests, evaluated 329 issues, and uploaded artifact 17947303103.
 - The CLI now explicitly states the sign convention: negative analog-minus-baseline favours analogs for Brier/count/timing error, while positive favours analogs for spatial event coverage.
 - The final verified JSON artifact was downloaded as `quake-lab-analog-backtest-0.17-verified.zip`; its content includes 329 evaluation rows and the 1,000-replicate, 12-issue-block bootstrap intervals.
+
+
+## 2026-12-27 — Session 021: observed-availability provenance and as-of snapshots
+
+### Objective
+Separate earthquake origin time, USGS feature update time, QUAKE-LAB request time, and QUAKE-LAB poll-completion time. Build a point-in-time catalog that excludes any feature version not confirmed by the selected cutoff.
+
+### Files created
+- `src/quake_lab/research/availability.py` — revision JSONL validation, SHA-256 verification, observation-time audit, and as-of FeatureCollection reconstruction.
+- `tests/test_availability.py` — tests for version selection at a cutoff, unknown legacy exclusion, future-origin filtering, capture-delay metrics, hash mismatch, and incomplete JSONL lines.
+- `docs/AVAILABILITY_PROVENANCE.md` — timestamp semantics, polling limits, audit usage, and strict-backtest readiness.
+
+### Files changed
+- `src/quake_lab/storage.py` — revision records now retain poll request start, conservative poll-completion time, earliest known timestamped observation by event ID, and explicit availability-time basis. Missing versions in an existing snapshot are seeded as unknown unless the same feature is present in the live response.
+- `src/quake_lab/cli.py` — new `revision-audit` command writes an availability audit and a point-in-time GeoJSON snapshot, with optional `--as-of`.
+- `tests/test_core.py` — tests first-known timestamps, request bounds, and correct treatment of a current snapshot version seen in the live response.
+- `.github/workflows/collect.yml` — rolling USGS collection changed from 7 to 30 days; added the revision audit/snapshot and uploads their report artifacts.
+- `.github/workflows/tests.yml` — added `revision-audit --help` smoke test.
+- `docs/DATA_SOURCES.md`, `docs/RESEARCH_PLAN.md`, `README.md` — clarified point-in-time source provenance and added Phase 8.
+- `pyproject.toml`, `CHANGELOG.md` — versioned as 0.18.0.
+
+### Timestamp semantics
+- `request_started_at_utc` is the start of the query/poll.
+- `observed_at_utc` is when the poll completed and the exact feature version had been received. The feature may have been published at any time between request start and poll completion; exact source publication time is not inferred.
+- `first_known_observed_at_utc` is the earliest timestamped poll completion observed for the event ID. It is not fabricated for legacy versions.
+- `properties.updated` remains a source-supplied update field and is never treated as first publication.
+- Unknown-time legacy versions remain excluded from as-of snapshots. As-of selection uses only the latest version observed by the cutoff and excludes missing/future origin times.
+
+### Actual revision-log baseline before the new 30-day poll
+- 12 recorded versions across 11 distinct USGS event IDs.
+- All 12 current records had observation timestamps, from 2026-12-26T12:49:29Z to 2026-12-26T21:51:52Z.
+- One event ID had two recorded versions.
+- This is only about nine hours of timestamped history, not a sufficient sample for a chronological forecast backtest. The 1973-onward historical catalog still has unknown event-level availability times.
+
+### Verification
+- The first CI test attempts exposed a test-fixture escaping error (literal backslash-n instead of JSONL newline) and a test calling the internal as-of function without passing records through the validated JSONL reader. Both were fixed.
+- CI run 52040786498 completed successfully on the fixed test fixture: 78 unit tests passed and `revision-audit --help` passed.
+- Final 0.18.0 package tests and the first live 30-day collection/audit are pending.
+
+### Limitations and next step
+- The 30-day rolling query improves the chance of seeing revisions while an event remains in the query window, but cannot guarantee capture of changes published after that event leaves the window.
+- A point-in-time catalog is an as-observed-by-QUAKE-LAB reconstruction, not an exact USGS publication-time archive.
+- Accumulate a sufficiently long timestamped history before starting a strict observed-as-of walk-forward backtest. Do not retrofit timestamps onto the multi-decade backfill.
