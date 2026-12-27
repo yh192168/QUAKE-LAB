@@ -11,16 +11,27 @@ from __future__ import annotations
 import bisect
 import json
 import math
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from quake_lab.research.sequence_analogs import (
-    _build_analog_prediction_view,
-    _compare_windows,
-    _load_geojson,
-    _outcome,
+    MAG_BINS,
     WEIGHTS,
+    _aligned_pattern_similarity,
+    _build_analog_prediction_view,
+    _centroid,
+    _count_similarity,
+    _depth_bin,
+    _distribution_similarity,
+    _haversine_km,
+    _hourly_pattern_jst,
+    _load_geojson,
+    _magnitude_bin,
+    _outcome,
+    _spatial_cells,
+    _spread,
 )
 
 
@@ -33,6 +44,71 @@ def _interval(
     left = bisect.bisect_left(event_times, start)
     right = bisect.bisect_left(event_times, end)
     return events[left:right]
+
+
+def _signature(
+    events: list[dict[str, Any]],
+    start: datetime,
+    days: int,
+) -> dict[str, Any]:
+    daily = [0] * days
+    for event in events:
+        day_index = (event["time"] - start).days
+        if 0 <= day_index < days:
+            daily[day_index] += 1
+    return {
+        "count": len(events),
+        "daily": daily,
+        "hourly": _hourly_pattern_jst(events),
+        "centroid": _centroid(events),
+        "spread": _spread(events),
+        "magnitude": Counter(_magnitude_bin(event["magnitude"]) for event in events),
+        "depth": Counter(_depth_bin(event["depth_km"]) for event in events),
+        "magnitude_type": Counter(event["magnitude_type"] for event in events),
+        "spatial_cells": Counter(_spatial_cells(events)),
+    }
+
+
+def _signature_similarity(left: dict[str, Any], right: dict[str, Any]) -> float:
+    left_center, right_center = left["centroid"], right["centroid"]
+    if left_center is None or right_center is None:
+        centroid_score = 0.0
+    else:
+        distance = _haversine_km(*left_center, *right_center)
+        centroid_score = math.exp(-distance / 500.0)
+
+    left_spread, right_spread = left["spread"], right["spread"]
+    if left_spread is None or right_spread is None:
+        spread_score = 0.0
+    else:
+        spread_score = math.exp(
+            -abs(math.log((left_spread + 25.0) / (right_spread + 25.0)))
+        )
+
+    components = {
+        "event_count": _count_similarity(left["count"], right["count"]),
+        "daily_pattern": _aligned_pattern_similarity(left["daily"], right["daily"]),
+        "hour_of_day_pattern_jst": _aligned_pattern_similarity(left["hourly"], right["hourly"]),
+        "centroid": centroid_score,
+        "spatial_grid_distribution": _distribution_similarity(
+            list(left["spatial_cells"].elements()),
+            list(right["spatial_cells"].elements()),
+        ),
+        "spatial_spread": spread_score,
+        "magnitude_distribution": _distribution_similarity(
+            list(left["magnitude"].elements()),
+            list(right["magnitude"].elements()),
+        ),
+        "depth_distribution": _distribution_similarity(
+            list(left["depth"].elements()),
+            list(right["depth"].elements()),
+        ),
+        "magnitude_type_distribution": _distribution_similarity(
+            list(left["magnitude_type"].elements()),
+            list(right["magnitude_type"].elements()),
+        ),
+    }
+    return sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
 
 
 def _brier(predicted: list[float], observed: list[int]) -> float | None:
@@ -59,16 +135,15 @@ def _timing_errors(
     forecast_key: str,
 ) -> dict[str, Any]:
     errors = []
+    actual_key = threshold.removesuffix("_plus").lower()
     for row in rows:
         predicted = row[forecast_key]["time_to_first_event_hours"][threshold]["weighted_median"]
-        actual = row["actual_outcome"]["hours_to_first_by_magnitude"][threshold.removesuffix("_plus").lower()]
+        actual = row["actual_outcome"]["hours_to_first_by_magnitude"][actual_key]
         if predicted is not None and actual is not None:
             errors.append(abs(float(predicted) - float(actual)))
     return {
         "evaluated_windows": len(errors),
-        "mean_absolute_error_hours": (
-            sum(errors) / len(errors) if errors else None
-        ),
+        "mean_absolute_error_hours": sum(errors) / len(errors) if errors else None,
     }
 
 
@@ -127,11 +202,12 @@ def walk_forward_analog_backtest(
         payload = json.load(handle)
     metadata = payload.get("metadata") or {}
     history_meta = metadata.get("quake_lab_history") or {}
-    data_end = datetime.fromisoformat(
-        str(history_meta.get("end_time", "")).replace("Z", "+00:00")
-    ) if history_meta.get("end_time") else None
-    if data_end is None or data_end.tzinfo is None:
-        raise ValueError("historical catalog metadata must include a timezone-aware end_time")
+    raw_end = history_meta.get("end_time")
+    if not raw_end:
+        raise ValueError("historical catalog metadata must include end_time")
+    data_end = datetime.fromisoformat(str(raw_end).replace("Z", "+00:00"))
+    if data_end.tzinfo is None:
+        raise ValueError("historical catalog end_time must be timezone-aware")
     data_end = data_end.astimezone(timezone.utc)
 
     events, declared_start = _load_geojson(history_geojson)
@@ -145,42 +221,56 @@ def walk_forward_analog_backtest(
     last_complete_issue = data_end - timedelta(days=outcome_days)
     requested_last_issue = end_issue.astimezone(timezone.utc) if end_issue else last_complete_issue
     if requested_last_issue > last_complete_issue:
-        raise ValueError(
-            "end_issue is later than the last issue with a fully observed outcome window"
-        )
+        raise ValueError("end_issue is later than the last issue with a fully observed outcome window")
     if requested_last_issue < first_issue:
         raise ValueError("end_issue must not be earlier than start_issue")
 
-    issue_step = timedelta(days=step_days)
     lookback = timedelta(days=lookback_days)
     horizon = timedelta(days=outcome_days)
     candidate_stride = timedelta(days=stride)
-    issue = first_issue
+    issue_step = timedelta(days=step_days)
+
+    # Precompute every historical pre-window signature and its later outcome
+    # exactly once. Per-issue filtering below still enforces the strict cutoff.
+    historical_windows: list[dict[str, Any]] = []
+    candidate_start = history_start
+    latest_candidate_start = requested_last_issue - lookback - lookback - horizon
+    while candidate_start <= latest_candidate_start:
+        candidate_end = candidate_start + lookback
+        outcome_end = candidate_end + horizon
+        pre_events = _interval(events, event_times, candidate_start, candidate_end)
+        followup_events = _interval(events, event_times, candidate_end, outcome_end)
+        historical_windows.append({
+            "start": candidate_start,
+            "end": candidate_end,
+            "outcome_end": outcome_end,
+            "signature": _signature(pre_events, candidate_start, lookback_days),
+            "afterward": _outcome(followup_events, candidate_end, outcome_end),
+        })
+        candidate_start += candidate_stride
+
     rows: list[dict[str, Any]] = []
     skipped = 0
-
+    issue = first_issue
     while issue <= requested_last_issue:
         current_start = issue - lookback
-        current = _interval(events, event_times, current_start, issue)
-        candidates: list[dict[str, Any]] = []
-        candidate_start = history_start
-        latest_candidate_start = current_start - lookback - horizon
-        while candidate_start <= latest_candidate_start:
-            candidate_end = candidate_start + lookback
-            outcome_end = candidate_end + horizon
-            pre_events = _interval(events, event_times, candidate_start, candidate_end)
-            followup_events = _interval(events, event_times, candidate_end, outcome_end)
-            outcome = _outcome(followup_events, candidate_end, outcome_end)
-            components = _compare_windows(
-                current, pre_events, current_start, candidate_start, lookback_days
-            )
-            score = sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
+        current_events = _interval(events, event_times, current_start, issue)
+        current_signature = _signature(current_events, current_start, lookback_days)
+
+        candidates = []
+        for history_window in historical_windows:
+            # Never allow the candidate's follow-up to touch the current
+            # feature window or the held-out target window.
+            if history_window["outcome_end"] > current_start:
+                continue
+            score = _signature_similarity(current_signature, history_window["signature"])
             candidates.append({
-                "window_start_utc": candidate_start.isoformat().replace("+00:00", "Z"),
-                "similarity_score": round(score, 3),
-                "afterward": outcome,
+                "window_start_utc": history_window["start"].isoformat().replace("+00:00", "Z"),
+                "window_end_utc": history_window["end"].isoformat().replace("+00:00", "Z"),
+                "outcome_end_utc": history_window["outcome_end"].isoformat().replace("+00:00", "Z"),
+                "similarity_score": round(score * 100.0, 3),
+                "afterward": history_window["afterward"],
             })
-            candidate_start += candidate_stride
 
         if len(candidates) < minimum_prior_windows:
             skipped += 1
@@ -204,19 +294,13 @@ def walk_forward_analog_backtest(
             "issue_time_utc": issue.isoformat().replace("+00:00", "Z"),
             "current_window_start_utc": current_start.isoformat().replace("+00:00", "Z"),
             "latest_eligible_prior_outcome_end_utc": current_start.isoformat().replace("+00:00", "Z"),
-            "current_m4_plus_count": len(current),
+            "current_m4_plus_count": len(current_events),
             "eligible_prior_windows": len(candidates),
             "selected_analogs": [
                 {
                     "window_start_utc": item["window_start_utc"],
-                    "window_end_utc": (
-                        datetime.fromisoformat(item["window_start_utc"].replace("Z", "+00:00"))
-                        + lookback
-                    ).isoformat().replace("+00:00", "Z"),
-                    "outcome_end_utc": (
-                        datetime.fromisoformat(item["window_start_utc"].replace("Z", "+00:00"))
-                        + lookback + horizon
-                    ).isoformat().replace("+00:00", "Z"),
+                    "window_end_utc": item["window_end_utc"],
+                    "outcome_end_utc": item["outcome_end_utc"],
                     "similarity_score": item["similarity_score"],
                 }
                 for item in selected[:5]
@@ -249,28 +333,30 @@ def walk_forward_analog_backtest(
     analog_m6_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M6_plus"]) for row in rows]
     baseline_m6_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M6_plus"]) for row in rows]
 
+    score_m5_analog = _brier(analog_m5, observed_m5)
+    score_m5_baseline = _brier(baseline_m5, observed_m5)
+    score_m6_analog = _brier(analog_m6, observed_m6)
+    score_m6_baseline = _brier(baseline_m6, observed_m6)
+
     summary = {
         "evaluation_window_count": len(rows),
         "skipped_for_insufficient_prior_windows": skipped,
         "issue_step_days": step_days,
         "lookback_days": lookback_days,
         "outcome_days": outcome_days,
+        "candidate_stride_days": stride,
         "analog_top_k": top_k,
         "minimum_prior_windows": minimum_prior_windows,
         "binary_event_scores": {
             "M5_plus": {
-                "analog_brier_score": _brier(analog_m5, observed_m5),
-                "all_prior_windows_brier_score": _brier(baseline_m5, observed_m5),
-                "analog_brier_skill_vs_baseline": _skill(
-                    _brier(analog_m5, observed_m5), _brier(baseline_m5, observed_m5)
-                ),
+                "analog_brier_score": score_m5_analog,
+                "all_prior_windows_brier_score": score_m5_baseline,
+                "analog_brier_skill_vs_baseline": _skill(score_m5_analog, score_m5_baseline),
             },
             "M6_plus": {
-                "analog_brier_score": _brier(analog_m6, observed_m6),
-                "all_prior_windows_brier_score": _brier(baseline_m6, observed_m6),
-                "analog_brier_skill_vs_baseline": _skill(
-                    _brier(analog_m6, observed_m6), _brier(baseline_m6, observed_m6)
-                ),
+                "analog_brier_score": score_m6_analog,
+                "all_prior_windows_brier_score": score_m6_baseline,
+                "analog_brier_skill_vs_baseline": _skill(score_m6_analog, score_m6_baseline),
             },
         },
         "count_error": {
@@ -310,10 +396,11 @@ def walk_forward_analog_backtest(
         "history_data_end_time_utc": data_end.isoformat().replace("+00:00", "Z"),
         "evaluation_start_issue_utc": first_issue.isoformat().replace("+00:00", "Z"),
         "evaluation_end_issue_utc": rows[-1]["issue_time_utc"],
+        "historical_windows_precomputed": len(historical_windows),
         "summary": summary,
         "evaluation_rows": rows,
         "warnings": [
-            "Candidate analog windows and their follow-up outcomes end before each held-out issue time; the evaluated outcome window is not used for analog selection.",
+            "Candidate analog windows and their follow-up both end before each held-out issue time; the evaluated outcome window is not used for analog selection.",
             "The historical USGS snapshot may include later magnitude/location revisions because original first-publication timestamps are unavailable.",
             "Historical catalog completeness and magnitude reporting vary by year; results may reflect catalog changes as well as seismicity.",
             "Similarity weights are hand-selected. Positive skill on this dataset alone would not establish general predictive skill.",
