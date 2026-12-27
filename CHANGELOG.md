@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.11.0] - 2026-12-27
+- Improve historical analog similarity with a 1-degree epicenter grid distribution.
+- Include current and matched-window epicenter centroids and observed event coordinates.
+- Compare post-window outcomes for the selected analogs against all eligible historical windows.
+
 ## [0.10.0] - 2026-12-27
 - Add historical USGS Japan M4+ catalog backfill from 1973 onward.
 - Add retrospective sequence analog search with explicit feature similarity, top historical matches, and observed post-window event records.
