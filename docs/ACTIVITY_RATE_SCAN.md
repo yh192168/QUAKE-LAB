@@ -38,6 +38,8 @@ Unknown or out-of-range depth values remain in all-depth counts but do not enter
 
 A stratum is tested only when its baseline window contains at least the configured minimum number of events (five by default). Sparse strata are reported as skipped instead of receiving an unstable rate comparison.
 
+The report also includes the magnitude-type mix (`magType`) in each time window and the total-variation distance between the two distributions. This is a catalog-composition diagnostic only: it does not convert magnitude scales or correct magnitudes across types. A large composition change is a reason to interpret the threshold-count comparison more cautiously.
+
 ## Statistical method
 
 For a stratum, let \(B\) be its baseline count and \(R\) its recent count. Under equal Poisson event rates across the two windows, conditioning on the total \(B+R\) gives:

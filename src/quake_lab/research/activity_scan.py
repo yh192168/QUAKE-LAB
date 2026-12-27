@@ -323,6 +323,7 @@ def scan_activity_rates(
 
     counters: Counter[str] = Counter()
     counts: Counter[tuple[str, str, float, str]] = Counter()
+    magnitude_type_counts: Counter[tuple[str, str]] = Counter()
     group_metadata: dict[tuple[str, str], dict[str, str]] = {}
 
     for feature in features:
@@ -380,6 +381,15 @@ def scan_activity_rates(
         window = "recent" if origin_time >= recent_start else "baseline"
         counters[f"{window}_events"] += 1
         counters["eligible_events"] += 1
+        raw_magnitude_type = properties.get("magType")
+        magnitude_type = (
+            str(raw_magnitude_type).strip().lower()
+            if raw_magnitude_type not in (None, "")
+            else "unknown"
+        )
+        if not magnitude_type:
+            magnitude_type = "unknown"
+        magnitude_type_counts[(window, magnitude_type)] += 1
 
         cell = _cell_id(latitude, longitude, grid_degrees)
         scopes = [
@@ -466,6 +476,35 @@ def scan_activity_rates(
     increased = [item for item in significant if item["direction"] == "increase"]
     decreased = [item for item in significant if item["direction"] == "decrease"]
 
+    magnitude_type_counts_by_window = {
+        window: {
+            magnitude_type: magnitude_type_counts[(window, magnitude_type)]
+            for magnitude_type in sorted({
+                kind for seen_window, kind in magnitude_type_counts
+                if seen_window == window
+            })
+        }
+        for window in ("baseline", "recent")
+    }
+    magnitude_type_fractions_by_window = {}
+    for window in ("baseline", "recent"):
+        window_total = counters[f"{window}_events"]
+        magnitude_type_fractions_by_window[window] = {
+            kind: count / window_total
+            for kind, count in magnitude_type_counts_by_window[window].items()
+        }
+    if counters["baseline_events"] and counters["recent_events"]:
+        magnitude_types = sorted({kind for _, kind in magnitude_type_counts})
+        magnitude_type_total_variation_distance: float | None = 0.5 * sum(
+            abs(
+                magnitude_type_fractions_by_window["baseline"].get(kind, 0.0)
+                - magnitude_type_fractions_by_window["recent"].get(kind, 0.0)
+            )
+            for kind in magnitude_types
+        )
+    else:
+        magnitude_type_total_variation_distance = None
+
     return {
         "status": "screen_complete" if candidates else "insufficient_baseline_data",
         "model": "usgs_exact_conditional_poisson_rate_scan_with_benjamini_yekutieli",
@@ -509,6 +548,11 @@ def scan_activity_rates(
             "events_with_unknown_or_outlier_depth": counters[
                 "events_with_unknown_or_outlier_depth"
             ],
+            "magnitude_type_counts_by_window": magnitude_type_counts_by_window,
+            "magnitude_type_fractions_by_window": magnitude_type_fractions_by_window,
+            "magnitude_type_total_variation_distance": (
+                magnitude_type_total_variation_distance
+            ),
             "excluded_counts": {
                 key.removeprefix("excluded_"): value
                 for key, value in sorted(counters.items())
