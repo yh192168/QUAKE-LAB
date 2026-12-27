@@ -306,6 +306,10 @@ class ActivityRateScanTests(unittest.TestCase):
             10 / 13,
         )
         self.assertEqual(
+            result["configuration"]["magnitude_distribution_bins"],
+            ["M4.0-4.4", "M4.5-4.9", "M5.0-5.4", "M5.5-5.9", "M6.0+"],
+        )
+        self.assertEqual(
             result["data_quality"]["magnitude_band_counts_by_window"]["baseline"],
             {
                 "M4.0-4.4": 4,
