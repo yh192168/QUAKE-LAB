@@ -73,7 +73,7 @@ class AvailabilityAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "revisions.jsonl"
             path.write_text(
-                "".join(json.dumps(item, sort_keys=True) + "\\n" for item in raw_records),
+                "".join(json.dumps(item, sort_keys=True) + "\n" for item in raw_records),
                 encoding="utf-8",
             )
             records = read_revision_log(path)
