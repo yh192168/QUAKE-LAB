@@ -5464,6 +5464,23 @@
       "event_parse_status": "unsupported_message_type",
       "message_type_code": "VFVO53",
       "event_observation_ids": []
+    },
+    {
+      "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227025655_0_VXSE53_010000.xml",
+      "title": "震源・震度に関する情報",
+      "updated": "2026-12-27T02:56:55Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227025655_0_VXSE53_010000.xml",
+      "feed": "long-term",
+      "local_path": "messages/6a371828f001f28d6c33cfda5a8260ef6b0f53a9eaaa8c142e5a0dc71fd6b3a6.xml",
+      "sha256": "a746ae8a769df6b2a1239c6520875e9d2d41d69a902010c3288ec26f24a10995",
+      "retrieved_at_utc": "2026-12-27T03:01:07.330391Z",
+      "xml_bytes": 2529,
+      "event_parser_version": 3,
+      "event_parse_status": "parsed",
+      "message_type_code": "VXSE53",
+      "event_observation_ids": [
+        "16d5a3e8240b376dab517c71568da8abd876da71fd06b8b850450195ae2c2c9a"
+      ]
     }
   ],
   "runs": [
@@ -5577,6 +5594,22 @@
       "parsed_messages": 5,
       "new_event_observations": 0,
       "total_event_observations": 39,
+      "failures": []
+    },
+    {
+      "feed": "long-term",
+      "feed_url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
+      "started_at_utc": "2026-12-27T03:01:07.208415Z",
+      "retrieved_at_utc": "2026-12-27T03:01:07.330391Z",
+      "finished_at_utc": "2026-12-27T03:01:07.387198Z",
+      "feed_entries": 331,
+      "unique_entries": 331,
+      "selected_entries": 331,
+      "new_messages": 1,
+      "already_archived": 330,
+      "parsed_messages": 1,
+      "new_event_observations": 1,
+      "total_event_observations": 40,
       "failures": []
     }
   ]
