@@ -149,6 +149,9 @@ def build_parser() -> argparse.ArgumentParser:
     analog_backtest.add_argument("--step-days", type=int, default=30)
     analog_backtest.add_argument("--top-k", type=int, default=20)
     analog_backtest.add_argument("--minimum-prior-windows", type=int, default=50)
+    analog_backtest.add_argument("--bootstrap-block-length", type=int, default=12)
+    analog_backtest.add_argument("--bootstrap-replicates", type=int, default=1000)
+    analog_backtest.add_argument("--bootstrap-seed", type=int, default=192)
     analog_backtest.add_argument("--output", type=Path, default=Path("reports/analog_backtest.json"))
 
     audit = subparsers.add_parser(
@@ -532,6 +535,9 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
         step_days=args.step_days,
         top_k=args.top_k,
         minimum_prior_windows=args.minimum_prior_windows,
+        bootstrap_block_length=args.bootstrap_block_length,
+        bootstrap_replicates=args.bootstrap_replicates,
+        bootstrap_seed=args.bootstrap_seed,
     )
     result["history_sha256"] = hashlib.sha256(args.history_path.read_bytes()).hexdigest()
     result["generated_at_utc"] = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
@@ -591,6 +597,13 @@ def run_analog_backtest(args: argparse.Namespace) -> int:
             f"baseline={m5['all_prior_windows_brier_score']}; "
             f"M4+ count MAE analog={m4_count['analog_mae']}, "
             f"baseline={m4_count['all_prior_windows_mae']}"
+        )
+    print("Paired moving-block bootstrap (analog minus all-prior; negative is better for error/Brier):")
+    for metric, interval in summary["block_bootstrap_uncertainty"].items():
+        print(
+            f"  {metric}: mean={interval['mean_difference']}, "
+            f"95%CI={interval['ci_95']}, paired={interval['windows_with_paired_value']}, "
+            f"block={interval['block_length']}"
         )
     print(f"Report: {args.output}")
     print("Retrospective origin-time evaluation only; not a strict first-publication-time or operational forecast.")
