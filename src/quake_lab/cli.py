@@ -768,13 +768,24 @@ def run_activity_scan(args: argparse.Namespace) -> int:
     for item in flagged[:15]:
         ratio = item["rate_ratio_recent_vs_baseline"]
         ratio_text = f"{ratio:.2f}x" if ratio is not None else "undefined"
+        baseline_fano = item["baseline_24h_dispersion"]["fano_factor"]
+        recent_fano = item["recent_24h_dispersion"]["fano_factor"]
+        dispersion_text = (
+            f"Fano24h={baseline_fano:.2f}->{recent_fano:.2f}"
+            if baseline_fano is not None and recent_fano is not None
+            else "Fano24h=n/a"
+        )
         print(
             f"- {item['scope_label']} / {item['depth_band']} / {item['magnitude_label']}: "
             f"{item['direction']}, rate ratio={ratio_text}, "
             f"counts={item['recent_count']}/{item['baseline_count']}, "
-            f"q={item['fdr_q_value']:.4g}"
+            f"q={item['fdr_q_value']:.4g}, {dispersion_text}"
         )
     print(f"Report: {args.output}")
+    print(
+        "Fano24h is a descriptive sample-variance/mean ratio over 24-hour bins; "
+        "it is not a significance test or a correction."
+    )
     print(
         "Retrospective statistical screening only. Seismic clustering and catalog "
         "completeness can affect results; this is not an earthquake warning or prediction."
