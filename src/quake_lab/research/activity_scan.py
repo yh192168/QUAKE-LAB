@@ -602,6 +602,10 @@ def scan_activity_rates(
             },
             "test": "two-sided exact conditional binomial test for equal Poisson rates",
             "multiple_testing": "Benjamini-Yekutieli",
+            "dispersion_bin_hours": 24,
+            "dispersion_definition": (
+                "sample variance divided by mean of equal 24-hour elapsed-time bin counts; descriptive only"
+            ),
             "fdr_level": fdr_level,
         },
         "data_quality": {
