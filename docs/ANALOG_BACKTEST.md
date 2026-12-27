@@ -97,6 +97,18 @@ The location metrics show why “coverage” should not be confused with precisi
 
 These subgroup and sensitivity analyses are exploratory. The decade groups are not independent because historical target windows and training pools are chronologically related; changes in catalog completeness and reporting practice can also affect period comparisons.
 
+## Uncertainty of analog-versus-baseline differences
+
+The evaluation report now includes paired moving-block bootstrap intervals for differences between the analog and all-prior estimates. For every issue date, it first calculates a paired per-window difference, then resamples contiguous blocks of issue dates with replacement. The default block length is 12 evaluation windows (about one year with 30-day issue spacing), with 1,000 replicates and a fixed seed of 192.
+
+A difference is always reported as analog minus all-prior baseline:
+- For Brier score, count MAE, and timing MAE, a negative difference favours the analog method.
+- For top-five spatial event coverage, a positive difference favours the analog method.
+
+Each interval is a percentile 95% interval over the moving-block bootstrap replicates. Missing paired timing/location values remain missing in their original issue positions; a replicate's mean is computed from the valid paired values it sampled. Results should be treated cautiously when the interval spans zero. Block resampling partly preserves serial dependence between adjacent issue dates, but it does not fix the historical catalog's first-publication/revision-time limitation or guarantee independent training/outcome samples.
+
+The controls are configurable with `--bootstrap-block-length`, `--bootstrap-replicates`, and `--bootstrap-seed`. The default CLI output and JSON include these settings and the paired mean differences/intervals for the full sample, decade splits, and top-k sensitivity cohorts.
+
 ## Data limitations
 
 - The historical source is USGS-only, within 20–50°N and 120–155°E, and restricted to reported magnitude M4.0+.
