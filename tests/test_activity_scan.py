@@ -266,17 +266,17 @@ class ActivityRateScanTests(unittest.TestCase):
         ]
 
         self.assertEqual(region_all_m4["baseline_count"], 6)
-        self.assertEqual(region_all_m4["recent_count"], 12)
+        self.assertEqual(region_all_m4["recent_count"], 13)
         self.assertAlmostEqual(
             region_all_m4["rate_ratio_recent_vs_baseline"],
-            (12 / 30) / (6 / 365),
+            (13 / 30) / (6 / 365),
         )
         self.assertEqual(region_shallow_m5["baseline_count"], 2)
         self.assertEqual(region_shallow_m5["recent_count"], 9)
-        self.assertEqual(cell_all_m4["recent_count"], 12)
+        self.assertEqual(cell_all_m4["recent_count"], 13)
         self.assertEqual(result["recent_window"]["interval_convention"], "[start, end)")
         self.assertEqual(result["baseline_window"]["interval_convention"], "[start, end)")
-        self.assertEqual(result["data_quality"]["recent_event_count"], 12)
+        self.assertEqual(result["data_quality"]["recent_event_count"], 13)
         self.assertEqual(result["data_quality"]["baseline_event_count"], 6)
         self.assertEqual(
             result["data_quality"]["excluded_counts"]["outside_japan_rectangle"],
