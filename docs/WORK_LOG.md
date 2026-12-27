@@ -560,3 +560,11 @@ Extend the experimental count baseline to coarse geographic regions, magnitude b
 ### Next work
 - Inspect the first generated regional report and quantify how much each sparse bin is driven by the prior.
 - Add a rolling-origin evaluation for the same region/magnitude strata only after sufficient time-stamped historical coverage exists.
+
+
+### Verification addendum — Session 014
+- GitHub Actions test run 52034276467 completed successfully on commit 62011a887b672a5be7f2dea06d869d83804a6bde.
+- Package version 0.9.0 built and installed successfully; 62 unit tests passed; the `regional-forecast --help` CLI smoke test passed.
+- Collection workflow run 52034276380 completed successfully and uploaded the `quake-lab-data` artifact, including `reports/regional_forecast.json`.
+- The generated report used 10 USGS rows in the trailing seven-day window. The four predefined regional boxes contained 8 rows across the magnitude strata. The model's summed expected count was 2.6486 over the next seven days.
+- This value is highly prior-sensitive: 12 independent strata each receive the explicit Gamma prior, including bins with zero observed events. It is not a calibrated Japan-wide forecast, not a probability of a specific earthquake, and not evidence of forecast skill.
