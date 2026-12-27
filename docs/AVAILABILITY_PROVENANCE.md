@@ -46,7 +46,7 @@ quake-lab revision-audit
 ```
 
 This validates JSONL records and feature hashes, then writes:
-- `reports/revision_availability_audit.json` — version counts, known/unknown timestamp coverage, observation date range, revision depth, origin-to-first-timestamped-observation delay, and USGS-updated-to-project-capture delay. The `integrity` section also reports duplicate event-version keys, event-local observation-time regressions, and conflicting first-known timestamps. The `provenance_field_coverage` section shows how many known records include request-start and first-known timestamps.
+- `reports/revision_availability_audit.json` — version counts, known/unknown timestamp coverage, observation date range, revision depth, origin-to-first-timestamped-observation delay, and USGS-updated-to-project-capture delay. The `integrity` section reports a `clean` or `issues_detected` status, lists issue categories, and counts duplicate event-version keys, event-local observation-time regressions, conflicting first-known timestamps, and first-known timestamps that do not equal the earliest known observation for that event. It also flags USGS update-to-capture delays that are negative. The `provenance_field_coverage` section shows how many known records include request-start and first-known timestamps.
 - `reports/usgs_asof_latest.geojson` — a point-in-time catalog at the current UTC cutoff, reconstructed from timestamped revisions.
 
 Integrity findings are diagnostic and do not silently rewrite or reorder the append-only source log. Duplicate version records, timestamp regressions, or conflicting first-known values should be investigated before using the archive for strict historical evaluation.
