@@ -367,6 +367,30 @@ class ActivityRateScanTests(unittest.TestCase):
             regional["recent_24h_dispersion"]["fano_factor"],
             regional["baseline_24h_dispersion"]["fano_factor"],
         )
+        self.assertEqual(
+            len(regional["moving_block_bootstrap_rate_difference_ci_95_per_day"]),
+            2,
+        )
+        self.assertLessEqual(
+            regional["moving_block_bootstrap_rate_difference_ci_95_per_day"][0],
+            regional["moving_block_bootstrap_rate_difference_ci_95_per_day"][1],
+        )
+
+        repeated = scan_activity_rates(
+            baseline + recent,
+            as_of=self.as_of,
+            minimum_baseline_events=1,
+        )
+        repeated_regional = next(
+            item for item in repeated["strata"]
+            if item["scope_type"] == "region"
+            and item["depth_band"] == "all_depths"
+            and item["magnitude_threshold"] == 4.0
+        )
+        self.assertEqual(
+            regional["moving_block_bootstrap_rate_difference_ci_95_per_day"],
+            repeated_regional["moving_block_bootstrap_rate_difference_ci_95_per_day"],
+        )
 
     def test_unknown_depth_only_contributes_to_all_depth_strata(self) -> None:
         baseline = [
@@ -497,6 +521,12 @@ class ActivityRateScanTests(unittest.TestCase):
             scan_activity_rates([], as_of=self.as_of, minimum_magnitude=3.9)
         with self.assertRaises(ValueError):
             scan_activity_rates([], as_of=self.as_of, fdr_level=1.0)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_replicates=99)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_block_days=0)
+        with self.assertRaises(ValueError):
+            scan_activity_rates([], as_of=self.as_of, bootstrap_seed=-1)
 
 
 if __name__ == "__main__":
