@@ -1092,3 +1092,8 @@ Quantify how much the rolling recent USGS response differs from the historical c
 ### Safeguards
 - Recent features remain preferred for the merged analytic catalog; the difference audit does not modify source features or forecast calculations.
 - No exact publication time or revision sequence is inferred. Differences may reflect different retrieval times, query windows, source changes, or representation precision.
+
+### Session 027 extension — exact property-name difference reporting
+- Added per-property difference counts, geometry and top-level field difference counts, and a count of feature differences outside the tracked scientific fields.
+- Added synthetic checks ensuring the audit names only changed properties and reports empty differences for identical features.
+- CLI now prints changed property names, not only the aggregate count.
