@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from quake_lab.research.sequence_analogs import sequence_analog_search
+from quake_lab.research.sequence_analogs import _aligned_pattern_similarity, sequence_analog_search
 
 
 def usgs_feature(event_id: str, when: str, magnitude: float, *,
@@ -27,6 +27,10 @@ def usgs_feature(event_id: str, when: str, magnitude: float, *,
 
 
 class SequenceAnalogTests(unittest.TestCase):
+    def test_daily_pattern_similarity_preserves_day_order(self) -> None:
+        self.assertEqual(_aligned_pattern_similarity([1, 0, 0, 1], [1, 0, 0, 1]), 1.0)
+        self.assertEqual(_aligned_pattern_similarity([1, 0, 0, 1], [0, 1, 1, 0]), 0.0)
+
     def test_identical_pre_event_window_reports_historical_followup(self) -> None:
         history = {
             "type": "FeatureCollection",
