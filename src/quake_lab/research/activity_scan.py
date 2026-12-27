@@ -114,7 +114,7 @@ def audit_overlapping_snapshot_features(
     property_difference_events = 0
     top_level_difference_events = 0
     geometry_difference_events = 0
-    events_with_only_other_field_differences = 0
+    events_with_untracked_property_differences = 0
     tracked_difference_fields = {"mag", "magType", "depth", "time", "status"}
 
     for event_id in overlap:
@@ -139,6 +139,8 @@ def audit_overlapping_snapshot_features(
             property_difference_events += 1
             for key in changed_property_names:
                 property_field_differences[str(key)] += 1
+            if any(key not in tracked_difference_fields for key in changed_property_names):
+                events_with_untracked_property_differences += 1
 
         top_level_keys = (
             set(historical)
@@ -233,16 +235,6 @@ def audit_overlapping_snapshot_features(
             if isinstance(recent_coordinates, list) and len(recent_coordinates) >= 3
             else None
         )
-        tracked_field_changed = (
-            magnitude_changed > 0
-            or magnitude_type_changed > 0
-            or depth_changed > 0
-            or epicenter_changed > 0
-            or status_changed > 0
-            or origin_time_changed > 0
-        )
-        if feature_changed and not changed_property_names and not changed_top_level_names and not geometry_changed:
-            events_with_only_other_field_differences += 1
         if hist_depth is None or recent_depth is None:
             uncomparable_depth += 1
         else:
@@ -260,8 +252,8 @@ def audit_overlapping_snapshot_features(
         "top_level_difference_event_count": top_level_difference_events,
         "top_level_field_difference_counts": dict(sorted(top_level_field_differences.items())),
         "geometry_difference_event_count": geometry_difference_events,
-        "unclassified_difference_event_count": (
-            events_with_only_other_field_differences
+        "events_with_untracked_property_differences": (
+            events_with_untracked_property_differences
         ),
         "magnitude": {
             "comparable_event_count": len(magnitude_deltas),
