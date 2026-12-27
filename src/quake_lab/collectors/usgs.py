@@ -22,26 +22,26 @@ JAPAN_BOUNDS = {
 }
 
 
-def build_query_url(
+def build_query_url_range(
     *,
-    days: int = 30,
+    start: datetime,
+    end: datetime,
     region: str = "japan",
     min_magnitude: float | None = None,
-    end: datetime | None = None,
 ) -> str:
-    """Build a USGS query URL. The Japan rectangle is a broad filter only."""
-    if days < 1:
-        raise ValueError("days must be at least 1")
+    """Build a USGS query URL for an explicit, bounded historical interval."""
+    if start.tzinfo is None or end.tzinfo is None:
+        raise ValueError("start and end must be timezone-aware")
     if region not in {"japan", "global"}:
         raise ValueError("region must be 'japan' or 'global'")
-    if min_magnitude is not None and not math.isfinite(min_magnitude):
+    if min_magnitude is not None and (
+        isinstance(min_magnitude, bool) or not math.isfinite(min_magnitude)
+    ):
         raise ValueError("min_magnitude must be finite")
-
-    end_time = end or datetime.now(timezone.utc)
-    if end_time.tzinfo is None:
-        raise ValueError("end must be timezone-aware")
-    end_time = end_time.astimezone(timezone.utc)
-    start_time = end_time - timedelta(days=days)
+    start_time = start.astimezone(timezone.utc)
+    end_time = end.astimezone(timezone.utc)
+    if end_time <= start_time:
+        raise ValueError("end must be after start")
 
     params: dict[str, str | int | float] = {
         "format": "geojson",
@@ -58,6 +58,27 @@ def build_query_url(
         params["minmagnitude"] = min_magnitude
     return f"{BASE_URL}?{urlencode(params)}"
 
+
+def build_query_url(
+    *,
+    days: int = 30,
+    region: str = "japan",
+    min_magnitude: float | None = None,
+    end: datetime | None = None,
+) -> str:
+    """Build a rolling USGS query URL. The Japan rectangle is a broad filter only."""
+    if isinstance(days, bool) or days < 1:
+        raise ValueError("days must be at least 1")
+    end_time = end or datetime.now(timezone.utc)
+    if end_time.tzinfo is None:
+        raise ValueError("end must be timezone-aware")
+    end_time = end_time.astimezone(timezone.utc)
+    return build_query_url_range(
+        start=end_time - timedelta(days=days),
+        end=end_time,
+        region=region,
+        min_magnitude=min_magnitude,
+    )
 
 def fetch_geojson(url: str, *, timeout: int = 30) -> dict[str, Any]:
     """Fetch and validate one GeoJSON FeatureCollection."""
