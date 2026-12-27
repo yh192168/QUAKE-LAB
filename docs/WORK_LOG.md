@@ -974,3 +974,19 @@ Add a reproducible, non-operational statistical screen for differences between r
 - Added per-window USGS `magType` counts and fractions to the activity scan output.
 - Added total-variation distance between recent and baseline magnitude-type distributions as a descriptive catalog-composition diagnostic; it does not normalize or cross-calibrate magnitude scales.
 - Added synthetic regression coverage for a deliberate change in magnitude-type mix, and printed the composition summary in CLI output.
+
+### Verification addendum — first scheduled activity-rate scan
+
+- The activity-scan implementation in PR #2 passed GitHub Actions test run #285 (run ID 52046437321): all unit tests and CLI help checks succeeded.
+- PR #2 was squash-merged into `main` as `d0b184c76767c0de95cb580db29316f57a0f8d74`.
+- Main-branch CI run #286 (52046620474), walk-forward run #28 (52046620456), and collection run #83 (52046620482) all completed successfully. The collection workflow executed the activity-scan step and uploaded `quake-lab-activity-rate-scan` (artifact ID 17949809034).
+- First report cutoff: 2026-12-27T01:55:07Z. Recent window: 2026-11-27T01:55:07Z to 2026-12-27T01:55:07Z (30 days); baseline: 2025-11-27T01:55:07Z to 2026-11-27T01:55:07Z (365 days).
+- Source merge: 65,038 historical features plus 64 recent features; all 64 recent IDs overlapped the historical catalog and the recent versions were preferred. The merged unique catalog contained 65,038 event IDs.
+- Eligible events in the two windows: 1,763 baseline and 64 recent, all M4.0+. There were 175 tested strata; 611 sparse strata were skipped for not meeting the minimum baseline count.
+- Four strata passed Benjamini–Yekutieli FDR 0.05; all four were decreases, and no increase passed:
+  - Japan rectangle, all depths, M4+: rate ratio 0.4417; q=1.9463e-10.
+  - Japan rectangle, shallow 0–70 km, M4+: rate ratio 0.3757; q=1.9463e-10.
+  - 40–42°N, 142–144°E cell, all depths, M4+: rate ratio 0.2135; q=0.04764.
+  - Same cell, shallow 0–70 km, M4+: rate ratio 0.2173; q=0.04764.
+- These values are a single retrospective current-vintage USGS catalog comparison. The test assumes independent Poisson counts; earthquake clustering/aftershocks and catalog completeness changes can make p-values optimistic. The result is not a prediction, alert, or evidence about the likelihood of a future large earthquake.
+
