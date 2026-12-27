@@ -1012,3 +1012,20 @@ Expose how concentrated event counts are within each tested stratum, so the inde
 - For the 365-day baseline window, magnitude-type counts were `mb=1,478`, `mwr=80`, and `mww=205`. For the 30-day recent window they were `mb=56`, `mwr=1`, and `mww=7`.
 - The recent-versus-baseline magnitude-type total-variation distance was 0.03666. This is a descriptive difference in catalog composition only; it does not establish that reported magnitude scales are interchangeable or remove scale-dependent detection effects.
 - The rate-screen summary remained four Benjamini–Yekutieli-significant decreases and no significant increases. These results retain the current-vintage catalog, event-clustering, and independent-Poisson limitations recorded above.
+
+## 2026-12-27 — Session 025: moving-block bootstrap rate uncertainty
+
+### Objective
+Add an uncertainty interval for the difference between recent and baseline daily event rates while partially preserving serial dependence within each comparison window.
+
+### Implementation
+- `src/quake_lab/research/activity_scan.py` — add deterministic moving-block resampling of per-stratum 24-hour count sequences, reporting a 95% percentile interval for recent-minus-baseline rate difference per day.
+- `src/quake_lab/cli.py` — expose replicate count, block length, and seed; print the interval with flagged strata.
+- `tests/test_activity_scan.py` — verify interval shape/order and deterministic output for the same seed; reject invalid bootstrap configuration.
+- `docs/ACTIVITY_RATE_SCAN.md`, `README.md` — document the resampling method and its limitations.
+- `CHANGELOG.md`, `pyproject.toml` — prepare version 0.19.3.
+
+### Safeguards
+- Default: 500 replicates, 7-day blocks, deterministic seed 192.
+- The interval is an additional descriptive uncertainty result and does not replace raw p-values, Benjamini–Yekutieli q-values, or their decisions.
+- Block bootstrap only partially captures short-range dependence; it does not correct catalog incompleteness, nonstationarity, long sequences, or model misspecification.
