@@ -14,10 +14,21 @@ from quake_lab.research.backtest import rolling_origin_backtest
 from quake_lab.research.catalog_audit import audit_catalog_rows
 from quake_lab.research.crossmatch import generate_crossmatch_candidates
 from quake_lab.research.regional_forecast import regional_magnitude_forecast
+from quake_lab.research.sequence_analogs import sequence_analog_search
 from quake_lab.research.jma_catalog import normalize_jma_observations
 from quake_lab.collectors.jma import collect_feed
-from quake_lab.collectors.usgs import build_query_url, fetch_geojson_pages, normalize_features
+from quake_lab.collectors.usgs import build_query_url, build_query_url_range, fetch_geojson_pages, normalize_features
 from quake_lab.storage import merge_geojson, read_csv, replace_source_rows, upsert_csv, write_json
+
+
+def _parse_aware_datetime(value: str) -> datetime:
+    try:
+        result = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError("datetime must be ISO 8601") from exc
+    if result.tzinfo is None:
+        raise argparse.ArgumentTypeError("datetime must include a UTC offset or Z")
+    return result
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -36,6 +47,16 @@ def build_parser() -> argparse.ArgumentParser:
     collect.add_argument("--revision-path", type=Path, default=Path("data/raw/usgs_event_revisions.jsonl"))
     collect.add_argument("--csv-path", type=Path, default=Path("data/processed/events.csv"))
     collect.add_argument("--summary-path", type=Path, default=Path("reports/latest_summary.json"))
+
+    history = subparsers.add_parser(
+        "collect-history",
+        help="download a historical USGS Japan M4+ catalog snapshot for retrospective research",
+    )
+    history.add_argument("--start-time", type=_parse_aware_datetime, required=True)
+    history.add_argument("--end-time", type=_parse_aware_datetime, default=None)
+    history.add_argument("--min-magnitude", type=float, default=4.0)
+    history.add_argument("--timeout", type=int, default=60)
+    history.add_argument("--output", type=Path, default=Path("data/raw/usgs_historical_japan_m4.geojson"))
 
     jma = subparsers.add_parser(
         "collect-jma",
@@ -104,6 +125,17 @@ def build_parser() -> argparse.ArgumentParser:
     regional.add_argument("--horizon-days", type=int, default=7)
     regional.add_argument("--output", type=Path, default=Path("reports/regional_forecast.json"))
 
+    analogs = subparsers.add_parser(
+        "sequence-analogs",
+        help="compare the latest USGS activity window with historical windows and inspect what followed",
+    )
+    analogs.add_argument("--history-path", type=Path, default=Path("data/raw/usgs_historical_japan_m4.geojson"))
+    analogs.add_argument("--current-csv", type=Path, default=Path("data/processed/events.csv"))
+    analogs.add_argument("--lookback-days", type=int, default=7)
+    analogs.add_argument("--outcome-days", type=int, default=7)
+    analogs.add_argument("--top-k", type=int, default=20)
+    analogs.add_argument("--output", type=Path, default=Path("reports/sequence_analogs.json"))
+
     audit = subparsers.add_parser(
         "audit",
         help="audit normalized catalog consistency and coverage indicators",
@@ -164,6 +196,39 @@ def run_collect(args: argparse.Namespace) -> int:
     print(f"Stored:   {csv_total} normalized events")
     print(f"Summary:  {args.summary_path}")
     print("This report is descriptive only; it does not predict earthquakes.")
+    return 0
+
+
+def run_collect_history(args: argparse.Namespace) -> int:
+    if args.timeout < 1:
+        raise ValueError("--timeout must be at least 1")
+    end_time = args.end_time or datetime.now(timezone.utc)
+    url = build_query_url_range(
+        start=args.start_time,
+        end=end_time,
+        region="japan",
+        min_magnitude=args.min_magnitude,
+    )
+    payload = fetch_geojson_pages(url, timeout=args.timeout)
+    retrieved_at = datetime.now(timezone.utc)
+    metadata = dict(payload.get("metadata") or {})
+    metadata["quake_lab_history"] = {
+        "start_time": args.start_time.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "end_time": end_time.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "region": "japan",
+        "min_magnitude": args.min_magnitude,
+        "retrieved_at_utc": retrieved_at.isoformat().replace("+00:00", "Z"),
+        "record_count": len(payload.get("features", [])),
+        "note": "Historical catalog retrieval time is not the original publication/availability time.",
+    }
+    payload["metadata"] = metadata
+    write_json(args.output, payload)
+    pagination = metadata.get("quake_lab_pagination", {})
+    print(f"Historical USGS events: {len(payload['features'])}")
+    print(f"Pages fetched: {pagination.get('pages_fetched', 1)}")
+    print(f"Interval: {metadata['quake_lab_history']['start_time']} to {metadata['quake_lab_history']['end_time']}")
+    print(f"Snapshot: {args.output}")
+    print("This is a retrospective origin-time catalog, not a record of when each event first became known.")
     return 0
 
 
@@ -332,6 +397,50 @@ def run_regional_forecast(args: argparse.Namespace) -> int:
     return 0
 
 
+def run_sequence_analogs(args: argparse.Namespace) -> int:
+    if not args.history_path.is_file():
+        raise FileNotFoundError(
+            f"historical USGS catalog does not exist: {args.history_path}; run collect-history first"
+        )
+    if not args.current_csv.is_file():
+        raise FileNotFoundError(f"normalized current catalog does not exist: {args.current_csv}")
+    now = datetime.now(timezone.utc)
+    result = sequence_analog_search(
+        history_geojson=args.history_path,
+        current_csv=args.current_csv,
+        issue_time=now,
+        lookback_days=args.lookback_days,
+        outcome_days=args.outcome_days,
+        top_k=args.top_k,
+    )
+    result["history_sha256"] = hashlib.sha256(args.history_path.read_bytes()).hexdigest()
+    result["current_catalog_sha256"] = hashlib.sha256(args.current_csv.read_bytes()).hexdigest()
+    result["generated_at_utc"] = now.isoformat().replace("+00:00", "Z")
+    result["output_file"] = str(args.output)
+    write_json(args.output, result)
+    print(f"Current USGS M4+ events: {result['current_window']['usgs_m4_plus_count']}")
+    print(f"Historical candidate windows: {result['historical_catalog']['candidate_window_count']}")
+    print(f"Selected analogs: {result['selected_analog_count']}")
+    summary = result["summary_of_afterward"]
+    print(f"Sample status: {summary['sample_status']}")
+    print(f"After-window median M4+ count: {summary['median_followup_m4_plus_count']}")
+    print(f"After-window empirical fraction with M5+: {summary['fraction_with_m5_plus']}")
+    for analog in result["top_analogs"][:5]:
+        largest = analog["afterward"]["largest_event"]
+        largest_text = (
+            f"M{largest['magnitude']:.1f} at {largest['time_utc']} "
+            f"({largest['latitude']:.3f}, {largest['longitude']:.3f})"
+            if largest else "no M4+ event in follow-up"
+        )
+        print(
+            f"{analog['window_start_utc']} similarity={analog['similarity_score']:.1f}/100; "
+            f"afterward: {largest_text}"
+        )
+    print(f"Report: {args.output}")
+    print("Historical analogs are not predictions; similarity scores are not probabilities.")
+    return 0
+
+
 def run_audit(args: argparse.Namespace) -> int:
     if not args.csv_path.is_file():
         raise FileNotFoundError(f"normalized catalog CSV does not exist: {args.csv_path}")
@@ -363,6 +472,8 @@ def main() -> int:
     try:
         if args.command == "collect":
             return run_collect(args)
+        if args.command == "collect-history":
+            return run_collect_history(args)
         if args.command == "collect-jma":
             return run_collect_jma(args)
         if args.command == "sync-jma-catalog":
@@ -373,6 +484,8 @@ def main() -> int:
             return run_backtest(args)
         if args.command == "regional-forecast":
             return run_regional_forecast(args)
+        if args.command == "sequence-analogs":
+            return run_sequence_analogs(args)
         if args.command == "audit":
             return run_audit(args)
     except (RuntimeError, ValueError, OSError) as exc:
