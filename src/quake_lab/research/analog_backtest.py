@@ -1,0 +1,310 @@
+"""Chronological walk-forward evaluation of historical sequence analogs.
+
+Only historical windows whose pre-window and follow-up both end before an
+evaluation issue time are eligible as analogs. The actual target window is
+scored only after analog selection. Since historical USGS catalog snapshots
+may contain later event revisions, this is an origin-time-only retrospective
+test, not a strict first-publication-time backtest.
+"""
+from __future__ import annotations
+
+import bisect
+import json
+import math
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any
+
+from quake_lab.research.sequence_analogs import (
+    _build_analog_prediction_view,
+    _compare_windows,
+    _load_geojson,
+    _outcome,
+)
+
+
+def _interval(
+    events: list[dict[str, Any]],
+    event_times: list[datetime],
+    start: datetime,
+    end: datetime,
+) -> list[dict[str, Any]]:
+    left = bisect.bisect_left(event_times, start)
+    right = bisect.bisect_left(event_times, end)
+    return events[left:right]
+
+
+def _brier(predicted: list[float], observed: list[int]) -> float | None:
+    if not predicted:
+        return None
+    return sum((p - y) ** 2 for p, y in zip(predicted, observed)) / len(predicted)
+
+
+def _mae(predicted: list[float], observed: list[float]) -> float | None:
+    if not predicted:
+        return None
+    return sum(abs(p - y) for p, y in zip(predicted, observed)) / len(predicted)
+
+
+def _skill(model_score: float | None, baseline_score: float | None) -> float | None:
+    if model_score is None or baseline_score is None or baseline_score <= 0:
+        return None
+    return 1.0 - model_score / baseline_score
+
+
+def _timing_errors(
+    rows: list[dict[str, Any]],
+    threshold: str,
+) -> dict[str, Any]:
+    errors = []
+    for row in rows:
+        predicted = row["analog_forecast"]["time_to_first_event_hours"][threshold]["weighted_median"]
+        actual = row["actual_outcome"]["hours_to_first_by_magnitude"][threshold.removesuffix("_plus").lower()]
+        if predicted is not None and actual is not None:
+            errors.append(abs(float(predicted) - float(actual)))
+    return {
+        "evaluated_windows": len(errors),
+        "mean_absolute_error_hours": (
+            sum(errors) / len(errors) if errors else None
+        ),
+    }
+
+
+def _spatial_coverage(
+    rows: list[dict[str, Any]],
+    forecast_key: str,
+) -> dict[str, Any]:
+    covered = 0
+    total = 0
+    evaluated_windows = 0
+    for row in rows:
+        actual_cells = row["actual_outcome"]["spatial_cell_counts"]
+        actual_total = sum(actual_cells.values())
+        if actual_total <= 0:
+            continue
+        forecast_cells = row[forecast_key]["most_common_followup_1deg_cells"]
+        top_cells = {item["cell"] for item in forecast_cells[:5]}
+        covered += sum(count for cell, count in actual_cells.items() if cell in top_cells)
+        total += actual_total
+        evaluated_windows += 1
+    return {
+        "evaluated_windows": evaluated_windows,
+        "observed_m4_plus_events_covered_by_top_5_cells": covered,
+        "observed_m4_plus_events_total": total,
+        "fraction_of_observed_events_in_top_5_cells": covered / total if total else None,
+        "note": "Retrospective hit coverage only; does not measure geographic precision or establish an epicenter prediction.",
+    }
+
+
+def walk_forward_analog_backtest(
+    *,
+    history_geojson: Path,
+    start_issue: datetime,
+    end_issue: datetime | None = None,
+    lookback_days: int = 7,
+    outcome_days: int = 7,
+    step_days: int = 30,
+    top_k: int = 20,
+    minimum_prior_windows: int = 50,
+    stride_days: int | None = None,
+) -> dict[str, Any]:
+    """Evaluate analog evidence on sequential held-out issue windows."""
+    if start_issue.tzinfo is None:
+        raise ValueError("start_issue must be timezone-aware")
+    if end_issue is not None and end_issue.tzinfo is None:
+        raise ValueError("end_issue must be timezone-aware")
+    if min(lookback_days, outcome_days, step_days, top_k, minimum_prior_windows) < 1:
+        raise ValueError("all day, top-k, and minimum-window arguments must be at least 1")
+    stride = stride_days if stride_days is not None else lookback_days + outcome_days
+    if stride < lookback_days + outcome_days:
+        raise ValueError("stride_days must be at least lookback_days + outcome_days")
+
+    with history_geojson.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    metadata = payload.get("metadata") or {}
+    history_meta = metadata.get("quake_lab_history") or {}
+    data_end = datetime.fromisoformat(
+        str(history_meta.get("end_time", "")).replace("Z", "+00:00")
+    ) if history_meta.get("end_time") else None
+    if data_end is None or data_end.tzinfo is None:
+        raise ValueError("historical catalog metadata must include a timezone-aware end_time")
+    data_end = data_end.astimezone(timezone.utc)
+
+    events, declared_start = _load_geojson(history_geojson)
+    if declared_start is None:
+        raise ValueError("historical catalog metadata must include start_time")
+    history_start = declared_start.astimezone(timezone.utc)
+    events.sort(key=lambda item: (item["time"], item["event_id"]))
+    event_times = [item["time"] for item in events]
+
+    first_issue = start_issue.astimezone(timezone.utc)
+    last_complete_issue = data_end - timedelta(days=outcome_days)
+    requested_last_issue = end_issue.astimezone(timezone.utc) if end_issue else last_complete_issue
+    if requested_last_issue > last_complete_issue:
+        raise ValueError(
+            "end_issue is later than the last issue with a fully observed outcome window"
+        )
+    if requested_last_issue < first_issue:
+        raise ValueError("end_issue must not be earlier than start_issue")
+
+    issue_step = timedelta(days=step_days)
+    lookback = timedelta(days=lookback_days)
+    horizon = timedelta(days=outcome_days)
+    candidate_stride = timedelta(days=stride)
+    issue = first_issue
+    rows: list[dict[str, Any]] = []
+    skipped = 0
+
+    while issue <= requested_last_issue:
+        current_start = issue - lookback
+        current = _interval(events, event_times, current_start, issue)
+        candidates: list[dict[str, Any]] = []
+        candidate_start = history_start
+        latest_candidate_start = current_start - lookback - horizon
+        while candidate_start <= latest_candidate_start:
+            candidate_end = candidate_start + lookback
+            outcome_end = candidate_end + horizon
+            pre_events = _interval(events, event_times, candidate_start, candidate_end)
+            followup_events = _interval(events, event_times, candidate_end, outcome_end)
+            outcome = _outcome(followup_events, candidate_end, outcome_end)
+            components = _compare_windows(
+                current, pre_events, current_start, candidate_start, lookback_days
+            )
+            score = sum(components.values())  # values are percent points, weights are applied below
+            from quake_lab.research.sequence_analogs import WEIGHTS
+            score = sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
+            candidates.append({
+                "window_start_utc": candidate_start.isoformat().replace("+00:00", "Z"),
+                "similarity_score": round(score, 3),
+                "afterward": outcome,
+            })
+            candidate_start += candidate_stride
+
+        if len(candidates) < minimum_prior_windows:
+            skipped += 1
+            issue += issue_step
+            continue
+
+        candidates.sort(
+            key=lambda item: (-item["similarity_score"], item["window_start_utc"])
+        )
+        selected = candidates[:top_k]
+        analog_forecast = _build_analog_prediction_view(
+            selected, similarity_weighted=True
+        )
+        historical_baseline = _build_analog_prediction_view(
+            candidates, similarity_weighted=False
+        )
+        actual_events = _interval(events, event_times, issue, issue + horizon)
+        actual = _outcome(actual_events, issue, issue + horizon)
+
+        rows.append({
+            "issue_time_utc": issue.isoformat().replace("+00:00", "Z"),
+            "current_window_start_utc": current_start.isoformat().replace("+00:00", "Z"),
+            "current_m4_plus_count": len(current),
+            "eligible_prior_windows": len(candidates),
+            "selected_analogs": [
+                {
+                    "window_start_utc": item["window_start_utc"],
+                    "similarity_score": item["similarity_score"],
+                }
+                for item in selected[:5]
+            ],
+            "analog_forecast": analog_forecast,
+            "all_prior_windows_baseline": historical_baseline,
+            "actual_outcome": actual,
+        })
+        issue += issue_step
+
+    if not rows:
+        raise ValueError(
+            "no evaluation windows met the minimum prior-history requirement; "
+            "move start_issue later or lower minimum_prior_windows"
+        )
+
+    observed_m5 = [int(row["actual_outcome"]["count_m5_plus"] > 0) for row in rows]
+    observed_m6 = [int(row["actual_outcome"]["count_m6_plus"] > 0) for row in rows]
+    analog_m5 = [float(row["analog_forecast"]["weighted_fraction_of_windows_with_m5_plus"]) for row in rows]
+    baseline_m5 = [float(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m5_plus"]) for row in rows]
+    analog_m6 = [float(row["analog_forecast"]["weighted_fraction_of_windows_with_m6_plus"]) for row in rows]
+    baseline_m6 = [float(row["all_prior_windows_baseline"]["weighted_fraction_of_windows_with_m6_plus"]) for row in rows]
+    actual_m4_counts = [float(row["actual_outcome"]["count_m4_plus"]) for row in rows]
+    actual_m5_counts = [float(row["actual_outcome"]["count_m5_plus"]) for row in rows]
+    actual_m6_counts = [float(row["actual_outcome"]["count_m6_plus"]) for row in rows]
+    analog_m4_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M4_plus"]) for row in rows]
+    baseline_m4_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M4_plus"]) for row in rows]
+    analog_m5_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M5_plus"]) for row in rows]
+    baseline_m5_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M5_plus"]) for row in rows]
+    analog_m6_expected = [float(row["analog_forecast"]["expected_counts_per_outcome_window"]["M6_plus"]) for row in rows]
+    baseline_m6_expected = [float(row["all_prior_windows_baseline"]["expected_counts_per_outcome_window"]["M6_plus"]) for row in rows]
+
+    summary = {
+        "evaluation_window_count": len(rows),
+        "skipped_for_insufficient_prior_windows": skipped,
+        "issue_step_days": step_days,
+        "lookback_days": lookback_days,
+        "outcome_days": outcome_days,
+        "analog_top_k": top_k,
+        "minimum_prior_windows": minimum_prior_windows,
+        "binary_event_scores": {
+            "M5_plus": {
+                "analog_brier_score": _brier(analog_m5, observed_m5),
+                "all_prior_windows_brier_score": _brier(baseline_m5, observed_m5),
+                "analog_brier_skill_vs_baseline": _skill(
+                    _brier(analog_m5, observed_m5), _brier(baseline_m5, observed_m5)
+                ),
+            },
+            "M6_plus": {
+                "analog_brier_score": _brier(analog_m6, observed_m6),
+                "all_prior_windows_brier_score": _brier(baseline_m6, observed_m6),
+                "analog_brier_skill_vs_baseline": _skill(
+                    _brier(analog_m6, observed_m6), _brier(baseline_m6, observed_m6)
+                ),
+            },
+        },
+        "count_error": {
+            "M4_plus": {
+                "analog_mae": _mae(analog_m4_expected, actual_m4_counts),
+                "all_prior_windows_mae": _mae(baseline_m4_expected, actual_m4_counts),
+            },
+            "M5_plus": {
+                "analog_mae": _mae(analog_m5_expected, actual_m5_counts),
+                "all_prior_windows_mae": _mae(baseline_m5_expected, actual_m5_counts),
+            },
+            "M6_plus": {
+                "analog_mae": _mae(analog_m6_expected, actual_m6_counts),
+                "all_prior_windows_mae": _mae(baseline_m6_expected, actual_m6_counts),
+            },
+        },
+        "timing_error": {
+            "M4_plus": _timing_errors(rows, "M4_plus"),
+            "M5_plus": _timing_errors(rows, "M5_plus"),
+            "M6_plus": _timing_errors(rows, "M6_plus"),
+        },
+        "location_coverage": {
+            "analog_top_5_cells": _spatial_coverage(rows, "analog_forecast"),
+            "all_prior_top_5_cells": _spatial_coverage(rows, "all_prior_windows_baseline"),
+        },
+    }
+
+    return {
+        "model": "origin_time_only_walk_forward_sequence_analog_backtest",
+        "is_strict_first_publication_time_backtest": False,
+        "is_operational_forecast": False,
+        "data_scope": "USGS Japan rectangle, reported magnitude M4.0+",
+        "history_path": str(history_geojson),
+        "history_start_time_utc": history_start.isoformat().replace("+00:00", "Z"),
+        "history_data_end_time_utc": data_end.isoformat().replace("+00:00", "Z"),
+        "evaluation_start_issue_utc": first_issue.isoformat().replace("+00:00", "Z"),
+        "evaluation_end_issue_utc": rows[-1]["issue_time_utc"],
+        "summary": summary,
+        "evaluation_rows": rows,
+        "warnings": [
+            "Candidate analog windows and their follow-up outcomes end before each held-out issue time; the evaluated outcome window is not used for analog selection.",
+            "The historical USGS snapshot may include later magnitude/location revisions because original first-publication timestamps are unavailable.",
+            "Historical catalog completeness and magnitude reporting vary by year; results may reflect catalog changes as well as seismicity.",
+            "Similarity weights are hand-selected. Positive skill on this dataset alone would not establish general predictive skill.",
+            "Location-cell coverage measures retrospective overlap only; it is not a predicted epicenter or an operational risk map.",
+            "Research evaluation only; not an official warning and not for safety or evacuation decisions.",
+        ],
+    }
