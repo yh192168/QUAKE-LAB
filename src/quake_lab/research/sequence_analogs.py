@@ -292,6 +292,18 @@ def _wilson_interval(successes: int, total: int) -> tuple[float, float]:
     return max(0.0, center - margin), min(1.0, center + margin)
 
 
+def _public_event(item: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "event_id": item["event_id"],
+        "time_utc": item["time"].isoformat().replace("+00:00", "Z"),
+        "magnitude": item["magnitude"],
+        "magnitude_type": item["magnitude_type"],
+        "latitude": item["latitude"],
+        "longitude": item["longitude"],
+        "depth_km": item["depth_km"],
+    }
+
+
 def _outcome(
     events: list[dict[str, Any]],
     start: datetime,
@@ -420,12 +432,18 @@ def sequence_analog_search(
             current, analog_events, current_start, candidate_start, lookback_days
         )
         score = sum(components[key] * WEIGHTS[key] for key in WEIGHTS)
+        center = _centroid(analog_events)
         candidates.append({
             "window_start_utc": candidate_start.isoformat().replace("+00:00", "Z"),
             "window_end_utc": candidate_end.isoformat().replace("+00:00", "Z"),
             "similarity_score": round(score, 3),
             "similarity_components": components,
             "pre_event_record_count": len(analog_events),
+            "pre_event_centroid": (
+                {"latitude": center[0], "longitude": center[1]} if center else None
+            ),
+            "pre_event_spatial_spread_km": _spread(analog_events),
+            "pre_event_events": [_public_event(item) for item in analog_events[:25]],
             "afterward": followup,
         })
         candidate_start += timedelta(days=stride)
@@ -458,6 +476,8 @@ def sequence_analog_search(
                 "latitude": _centroid(current)[0],
                 "longitude": _centroid(current)[1],
             },
+            "spatial_spread_km": _spread(current),
+            "events": [_public_event(item) for item in current],
         },
         "historical_catalog": {
             "path": str(history_geojson),
