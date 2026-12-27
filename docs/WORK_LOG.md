@@ -575,3 +575,10 @@ Extend the experimental count baseline to coarse geographic regions, magnitude b
 - The implementation now divides one total prior-shape budget across the 12 region/magnitude strata. The aggregate expected count therefore uses the observed total plus one shared prior shape, rather than 12 copies of the prior.
 - Added a regression test asserting the summed expected count under this allocation. The previous 2.6486 estimate belongs to the superseded prior allocation and must not be used as the current result.
 - CI and a fresh collection forecast are pending.
+
+
+### Shared-prior verification addendum
+- GitHub Actions test run 52034374124 completed successfully: 62 tests passed, including the regression test for aggregate prior allocation.
+- Collection run 52034366169 completed successfully and generated/uploaded the revised report. It again used 10 USGS rows in the trailing seven days.
+- With one total prior shape of 0.5 distributed over 12 strata, the revised seven-day expected aggregate count is 1.6081 (not the superseded 2.6486). Nonzero observed bins: Hokkaido/Tohoku M4.0–4.9: 1; Kanto/Tokai M4.0–4.9: 2 and M5.0–5.9: 1; West Japan M4.0–4.9: 2; Ryukyu/South M4.0–4.9: 2.
+- The estimate remains a stationary-rate experimental baseline. It is sensitive to the seven-day sampling window and is not a prediction of an individual event, exact time, or epicenter.
