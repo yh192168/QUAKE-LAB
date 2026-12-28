@@ -1249,6 +1249,30 @@
       "magnitude": 2.5,
       "magnitude_type": "Mj",
       "magnitude_condition": null
+    },
+    {
+      "source": "JMA",
+      "earthquake_id": "20261228173635",
+      "source_message_id": "https://www.data.jma.go.jp/developer/xml/data/20261228083936_0_VXSE53_270000.xml",
+      "source_url": "https://www.data.jma.go.jp/developer/xml/data/20261228083936_0_VXSE53_270000.xml",
+      "message_type_code": "VXSE53",
+      "bulletin_title": "震源・震度に関する情報",
+      "info_type": "発表",
+      "report_time_utc": "2026-12-28T08:39:00Z",
+      "target_time_utc": "2026-12-28T08:39:00Z",
+      "retrieved_at_utc": "2026-12-28T19:03:24.680434Z",
+      "observation_id": "eda9a5326703e3c10abc13c308aedfa04b30e15f55b6bea7061fe89ead6f5f68",
+      "observation_index": 0,
+      "status": "published",
+      "origin_time_utc": "2026-12-28T08:36:00Z",
+      "place": "和歌山県北部",
+      "latitude": 34.2,
+      "longitude": 135.2,
+      "depth_km": 0.0,
+      "coordinate_raw": "+34.2+135.2+0/",
+      "magnitude": 1.8,
+      "magnitude_type": "Mj",
+      "magnitude_condition": null
     }
   ]
 }
