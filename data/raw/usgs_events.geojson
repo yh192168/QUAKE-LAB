@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798361509000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-27T08%3A51%3A49.223552Z&endtime=2026-12-27T08%3A51%3A49.223552Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798445344000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-28T08%3A09%3A03.952188Z&endtime=2026-12-28T08%3A09%3A03.952188Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -12,7 +12,7 @@
       "pages_fetched": 1,
       "page_size": 20000,
       "reported_total": null,
-      "unique_event_ids": 63,
+      "unique_event_ids": 60,
       "events_without_id": 0,
       "completed_with_short_page": true
     }
@@ -702,9 +702,9 @@
       "type": "Feature",
       "properties": {
         "mag": 4.4,
-        "place": "0 km SSE of Honmachi, Japan",
-        "time": 1796270508513,
-        "updated": 1796315242268,
+        "place": "0 km NNE of Honmachi, Japan",
+        "time": 1796270508377,
+        "updated": 1798433047040,
         "tz": null,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf98",
         "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uf98&format=geojson",
@@ -720,19 +720,19 @@
         "ids": ",us6000uf98,",
         "sources": ",us,",
         "types": ",dyfi,moment-tensor,origin,phase-data,",
-        "nst": 36,
-        "dmin": 0.995,
-        "rms": 1.04,
-        "gap": 110,
+        "nst": 57,
+        "dmin": 0.657,
+        "rms": 0.57,
+        "gap": 109,
         "magType": "mwr",
         "type": "earthquake",
-        "title": "M 4.4 - 0 km SSE of Honmachi, Japan"
+        "title": "M 4.4 - 0 km NNE of Honmachi, Japan"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          130.6009,
-          32.4991,
+          130.6029,
+          32.5093,
           10
         ]
       },
@@ -857,6 +857,46 @@
         ]
       },
       "id": "us6000ufa2"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.1,
+        "place": "104 km E of Miyako, Japan",
+        "time": 1796350283166,
+        "updated": 1798438676040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhi0",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uhi0&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 259,
+        "net": "us",
+        "code": "6000uhi0",
+        "ids": ",us6000uhi0,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 18,
+        "dmin": 1.961,
+        "rms": 0.6,
+        "gap": 153,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.1 - 104 km E of Miyako, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.1611,
+          39.6661,
+          30.945
+        ]
+      },
+      "id": "us6000uhi0"
     },
     {
       "type": "Feature",
