@@ -6114,6 +6114,81 @@
       "event_observation_ids": [
         "3bfd02507270fe7f8afd379e7fcb01ef7f4ccdff48e388b5894c14821c391f86"
       ]
+    },
+    {
+      "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227230046_0_VFVO53_010000.xml",
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230046_0_VFVO53_010000.xml",
+      "feed": "long-term",
+      "local_path": "messages/9e6402d76adad04990ccefefa976f82e1cbeb6813cdcdd179fadb22d87a723a1.xml",
+      "sha256": "5ef1905074e713ada22301a1f9912fb553864e8d90edaa5472ad914d1056d4db",
+      "retrieved_at_utc": "2026-12-28T01:07:39.928204Z",
+      "xml_bytes": 33488,
+      "event_parser_version": 3,
+      "event_parse_status": "unsupported_message_type",
+      "message_type_code": "VFVO53",
+      "event_observation_ids": []
+    },
+    {
+      "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227230030_0_VFVO53_010000.xml",
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230030_0_VFVO53_010000.xml",
+      "feed": "long-term",
+      "local_path": "messages/b8f61b0e3c370f50f188f9f2856d3a82f9ab2be94b74f6d7775da821204877db.xml",
+      "sha256": "9761758172ad512c3f2b349199077c28afc20491fbea91446662c464c4536e26",
+      "retrieved_at_utc": "2026-12-28T01:07:39.928204Z",
+      "xml_bytes": 26292,
+      "event_parser_version": 3,
+      "event_parse_status": "unsupported_message_type",
+      "message_type_code": "VFVO53",
+      "event_observation_ids": []
+    },
+    {
+      "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227230034_0_VFVO53_010000.xml",
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230034_0_VFVO53_010000.xml",
+      "feed": "long-term",
+      "local_path": "messages/8111257f7798c9bb04f974919427dfd37e1eaf83b498cb1939cc1d9fbccdbb8b.xml",
+      "sha256": "8323fec33df36e5d1d2014e95e41eb7b3d2a7db05189876c0c1a19f65db81dea",
+      "retrieved_at_utc": "2026-12-28T01:07:39.928204Z",
+      "xml_bytes": 38495,
+      "event_parser_version": 3,
+      "event_parse_status": "unsupported_message_type",
+      "message_type_code": "VFVO53",
+      "event_observation_ids": []
+    },
+    {
+      "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227230039_0_VFVO53_010000.xml",
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230039_0_VFVO53_010000.xml",
+      "feed": "long-term",
+      "local_path": "messages/ea3beb96e04c4e5e89f2503f518d6a9268ffb53fb9e7d05a11c6ac078b2e1977.xml",
+      "sha256": "931a4c8648b2b9e22c5866d6144d08be44209131d4b84ef07fa5987f758476a7",
+      "retrieved_at_utc": "2026-12-28T01:07:39.928204Z",
+      "xml_bytes": 21204,
+      "event_parser_version": 3,
+      "event_parse_status": "unsupported_message_type",
+      "message_type_code": "VFVO53",
+      "event_observation_ids": []
+    },
+    {
+      "message_id": "https://www.data.jma.go.jp/developer/xml/data/20261227230043_0_VFVO53_010000.xml",
+      "title": "降灰予報（定時）",
+      "updated": "2026-12-27T23:00:00Z",
+      "url": "https://www.data.jma.go.jp/developer/xml/data/20261227230043_0_VFVO53_010000.xml",
+      "feed": "long-term",
+      "local_path": "messages/2463946fad668d09238ae89e620348a402f447e7f2081b726149f89f51265d78.xml",
+      "sha256": "e26b962bc7b320e75c0dc6778380752b4796df0c407221c6972d1dda910ebb5f",
+      "retrieved_at_utc": "2026-12-28T01:07:39.928204Z",
+      "xml_bytes": 19365,
+      "event_parser_version": 3,
+      "event_parse_status": "unsupported_message_type",
+      "message_type_code": "VFVO53",
+      "event_observation_ids": []
     }
   ],
   "runs": [
@@ -6290,6 +6365,22 @@
       "already_archived": 329,
       "parsed_messages": 11,
       "new_event_observations": 1,
+      "total_event_observations": 49,
+      "failures": []
+    },
+    {
+      "feed": "long-term",
+      "feed_url": "https://www.data.jma.go.jp/developer/xml/feed/eqvol_l.xml",
+      "started_at_utc": "2026-12-28T01:07:39.543138Z",
+      "retrieved_at_utc": "2026-12-28T01:07:39.928204Z",
+      "finished_at_utc": "2026-12-28T01:07:40.692119Z",
+      "feed_entries": 340,
+      "unique_entries": 340,
+      "selected_entries": 340,
+      "new_messages": 5,
+      "already_archived": 335,
+      "parsed_messages": 5,
+      "new_event_observations": 0,
       "total_event_observations": 49,
       "failures": []
     }
