@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.19.6] - 2026-12-27
+- Report exact property names, top-level feature fields, and geometry changes between overlapping historical/recent catalog snapshots.
+- Count property changes outside tracked scientific fields to avoid hiding unclassified snapshot differences.
+
 ## [0.19.5] - 2026-12-27
 - Audit field-level differences between overlapping historical and rolling-recent USGS catalog features.
 - Summarize magnitude, magnitude type, depth, epicenter, origin-time, and status differences without inferring a dated revision timeline.

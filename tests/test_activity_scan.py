@@ -115,6 +115,10 @@ class CatalogMergeTests(unittest.TestCase):
                 ),
             ],
         }
+        historical["features"][0]["properties"]["title"] = "Historical title"
+        recent["features"][0]["properties"]["title"] = "Recent title"
+        historical["features"][0]["bbox"] = [139.0, 35.0, 0.0]
+        recent["features"][0]["bbox"] = [139.0, 35.0, 1.0]
         merged, stats = merge_usgs_catalogs(historical, recent)
         by_id = {item["id"]: item for item in merged}
         self.assertEqual(len(merged), 3)
@@ -125,6 +129,11 @@ class CatalogMergeTests(unittest.TestCase):
         difference = stats["snapshot_difference_audit"]
         self.assertEqual(difference["overlapping_event_ids_compared"], 1)
         self.assertEqual(difference["events_with_any_feature_difference"], 1)
+        self.assertEqual(difference["property_field_difference_counts"], {"mag": 1, "title": 1})
+        self.assertEqual(difference["events_with_untracked_property_differences"], 1)
+        self.assertEqual(difference["top_level_field_difference_counts"], {"bbox": 1})
+        self.assertEqual(difference["top_level_difference_event_count"], 1)
+        self.assertEqual(difference["geometry_difference_event_count"], 0)
         self.assertEqual(difference["magnitude"]["changed_event_count"], 1)
         self.assertEqual(difference["magnitude"]["changed_by_at_least_0_5"], 1)
         self.assertEqual(difference["magnitude"]["crossed_magnitude_band_boundary"], 1)
@@ -182,6 +191,13 @@ class CatalogMergeTests(unittest.TestCase):
         )
         self.assertEqual(audit["status_changed_event_count"], 1)
         self.assertEqual(audit["origin_time_changed_event_count"], 0)
+        self.assertEqual(
+            audit["property_field_difference_counts"],
+            {"mag": 1, "magType": 1, "status": 1},
+        )
+        self.assertEqual(audit["events_with_untracked_property_differences"], 0)
+        self.assertEqual(audit["geometry_difference_event_count"], 1)
+        self.assertEqual(audit["top_level_field_difference_counts"], {})
 
     def test_snapshot_difference_audit_does_not_flag_identical_features(self) -> None:
         event = feature(
@@ -196,6 +212,10 @@ class CatalogMergeTests(unittest.TestCase):
         )
         audit = stats["snapshot_difference_audit"]
         self.assertEqual(audit["events_with_any_feature_difference"], 0)
+        self.assertEqual(audit["property_field_difference_counts"], {})
+        self.assertEqual(audit["events_with_untracked_property_differences"], 0)
+        self.assertEqual(audit["top_level_field_difference_counts"], {})
+        self.assertEqual(audit["geometry_difference_event_count"], 0)
         self.assertEqual(audit["magnitude"]["changed_event_count"], 0)
         self.assertEqual(audit["magnitude_type_changed_event_count"], 0)
         self.assertEqual(audit["depth"]["changed_event_count"], 0)

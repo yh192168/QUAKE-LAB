@@ -770,6 +770,21 @@ def run_activity_scan(args: argparse.Namespace) -> int:
         f"{snapshot_audit['epicenter']['changed_event_count']} / "
         f"{snapshot_audit['status_changed_event_count']}"
     )
+    property_differences = snapshot_audit["property_field_difference_counts"]
+    if property_differences:
+        print(
+            "  Changed property names: "
+            + ", ".join(f"{name}={count}" for name, count in sorted(property_differences.items()))
+        )
+    print(
+        "  Geometry / top-level feature differences: "
+        f"{snapshot_audit['geometry_difference_event_count']} / "
+        f"{snapshot_audit['top_level_difference_event_count']}"
+    )
+    print(
+        "  Events with untracked property changes: "
+        f"{snapshot_audit['events_with_untracked_property_differences']}"
+    )
     print(
         f"Strata tested: {quality['strata_tested']}; "
         f"skipped for sparse baseline: {quality['strata_skipped_for_low_baseline_count']}"

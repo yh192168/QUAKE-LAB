@@ -109,17 +109,55 @@ def audit_overlapping_snapshot_features(
     uncomparable_depth = 0
     uncomparable_epicenter = 0
     magnitude_band_changed = 0
+    property_field_differences: Counter[str] = Counter()
+    top_level_field_differences: Counter[str] = Counter()
+    property_difference_events = 0
+    top_level_difference_events = 0
+    geometry_difference_events = 0
+    events_with_untracked_property_differences = 0
+    tracked_difference_fields = {"mag", "magType", "depth", "time", "status"}
 
     for event_id in overlap:
         historical = historical_features[event_id]
         recent = recent_features[event_id]
-        if historical != recent:
+        feature_changed = historical != recent
+        if feature_changed:
             any_feature_changed += 1
 
         historical_properties = historical.get("properties")
         recent_properties = recent.get("properties")
         historical_properties = historical_properties if isinstance(historical_properties, dict) else {}
         recent_properties = recent_properties if isinstance(recent_properties, dict) else {}
+
+        missing = object()
+        changed_property_names = [
+            key
+            for key in set(historical_properties) | set(recent_properties)
+            if historical_properties.get(key, missing) != recent_properties.get(key, missing)
+        ]
+        if changed_property_names:
+            property_difference_events += 1
+            for key in changed_property_names:
+                property_field_differences[str(key)] += 1
+            if any(key not in tracked_difference_fields for key in changed_property_names):
+                events_with_untracked_property_differences += 1
+
+        top_level_keys = (
+            set(historical)
+            | set(recent)
+        ) - {"properties", "geometry"}
+        changed_top_level_names = [
+            key
+            for key in top_level_keys
+            if historical.get(key, missing) != recent.get(key, missing)
+        ]
+        if changed_top_level_names:
+            top_level_difference_events += 1
+            for key in changed_top_level_names:
+                top_level_field_differences[str(key)] += 1
+
+        geometry_changed = historical.get("geometry") != recent.get("geometry")
+        geometry_difference_events += geometry_changed
 
         historical_magnitude = _finite_number(historical_properties.get("mag"))
         recent_magnitude = _finite_number(recent_properties.get("mag"))
@@ -209,6 +247,14 @@ def audit_overlapping_snapshot_features(
         "not_a_revision_timeline": True,
         "overlapping_event_ids_compared": len(overlap),
         "events_with_any_feature_difference": any_feature_changed,
+        "property_difference_event_count": property_difference_events,
+        "property_field_difference_counts": dict(sorted(property_field_differences.items())),
+        "top_level_difference_event_count": top_level_difference_events,
+        "top_level_field_difference_counts": dict(sorted(top_level_field_differences.items())),
+        "geometry_difference_event_count": geometry_difference_events,
+        "events_with_untracked_property_differences": (
+            events_with_untracked_property_differences
+        ),
         "magnitude": {
             "comparable_event_count": len(magnitude_deltas),
             "changed_event_count": magnitude_changed,
