@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798542038000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-29T11%3A00%3A38.057443Z&endtime=2026-12-29T11%3A00%3A38.057443Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798570276000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-29T18%3A51%3A16.137975Z&endtime=2026-12-29T18%3A51%3A16.137975Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -12,7 +12,7 @@
       "pages_fetched": 1,
       "page_size": 20000,
       "reported_total": null,
-      "unique_event_ids": 57,
+      "unique_event_ids": 63,
       "events_without_id": 0,
       "completed_with_short_page": true
     }
@@ -701,6 +701,126 @@
     {
       "type": "Feature",
       "properties": {
+        "mag": 4.2,
+        "place": "3 km W of Asahi, Japan",
+        "time": 1796239143936,
+        "updated": 1798554603040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf5n",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uf5n&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 271,
+        "net": "us",
+        "code": "6000uf5n",
+        "ids": ",us6000uf5n,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 27,
+        "dmin": 2.111,
+        "rms": 0.78,
+        "gap": 155,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.2 - 3 km W of Asahi, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.6093,
+          35.7133,
+          48.536
+        ]
+      },
+      "id": "us6000uf5n"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.3,
+        "place": "2 km NNE of Shibayama, Japan",
+        "time": 1796240055599,
+        "updated": 1798556867040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf5r",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uf5r&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 284,
+        "net": "us",
+        "code": "6000uf5r",
+        "ids": ",us6000uf5r,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 38,
+        "dmin": 1.989,
+        "rms": 0.81,
+        "gap": 154,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.3 - 2 km NNE of Shibayama, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          140.438,
+          35.7022,
+          74.827
+        ]
+      },
+      "id": "us6000uf5r"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.2,
+        "place": "1 km N of Iwaizumi, Japan",
+        "time": 1796241449672,
+        "updated": 1798555313040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uf5z",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uf5z&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 271,
+        "net": "us",
+        "code": "6000uf5z",
+        "ids": ",us6000uf5z,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 43,
+        "dmin": 1.082,
+        "rms": 0.6,
+        "gap": 168,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.2 - 1 km N of Iwaizumi, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.7975,
+          39.8655,
+          61.468
+        ]
+      },
+      "id": "us6000uf5z"
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "mag": 4.4,
         "place": "0 km NNE of Honmachi, Japan",
         "time": 1796270508377,
@@ -1217,6 +1337,46 @@
         ]
       },
       "id": "us6000ug86"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.3,
+        "place": "Mariana Islands region",
+        "time": 1796630344959,
+        "updated": 1798542379040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u64x",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u64x&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 284,
+        "net": "us",
+        "code": "7000u64x",
+        "ids": ",us7000u64x,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 43,
+        "dmin": 5.536,
+        "rms": 1.01,
+        "gap": 125,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.3 - Mariana Islands region"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          143.9993,
+          21.7905,
+          145.347
+        ]
+      },
+      "id": "us7000u64x"
     },
     {
       "type": "Feature",
@@ -2697,6 +2857,86 @@
         ]
       },
       "id": "us7000u8qf"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.3,
+        "place": "42 km SSE of Shikotan, Russia",
+        "time": 1798556403655,
+        "updated": 1798562279040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97r",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u97r&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 284,
+        "net": "us",
+        "code": "7000u97r",
+        "ids": ",us7000u97r,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 67,
+        "dmin": 3.077,
+        "rms": 0.51,
+        "gap": 184,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.3 - 42 km SSE of Shikotan, Russia"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          146.8711,
+          43.428,
+          82.313
+        ]
+      },
+      "id": "us7000u97r"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.5,
+        "place": "Bonin Islands, Japan region",
+        "time": 1798560216896,
+        "updated": 1798563192040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u97x",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u97x&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 312,
+        "net": "us",
+        "code": "7000u97x",
+        "ids": ",us7000u97x,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 88,
+        "dmin": 9.349,
+        "rms": 0.67,
+        "gap": 100,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.5 - Bonin Islands, Japan region"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          142.87,
+          27.4162,
+          10
+        ]
+      },
+      "id": "us7000u97x"
     }
   ]
 }
