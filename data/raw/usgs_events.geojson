@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798511119000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-29T02%3A25%3A19.130028Z&endtime=2026-12-29T02%3A25%3A19.130028Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798542038000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-29T11%3A00%3A38.057443Z&endtime=2026-12-29T11%3A00%3A38.057443Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -897,6 +897,46 @@
         ]
       },
       "id": "us6000uhi0"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4.4,
+        "place": "83 km E of Namie, Japan",
+        "time": 1796376756098,
+        "updated": 1798532349040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000uhi7",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000uhi7&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 298,
+        "net": "us",
+        "code": "6000uhi7",
+        "ids": ",us6000uhi7,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 34,
+        "dmin": 3.139,
+        "rms": 0.65,
+        "gap": 134,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.4 - 83 km E of Namie, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          141.9459,
+          37.4989,
+          37.182
+        ]
+      },
+      "id": "us6000uhi7"
     },
     {
       "type": "Feature",
@@ -2064,7 +2104,7 @@
         "mag": 7.1,
         "place": "East of Hokkaido, Japan",
         "time": 1797598485853,
-        "updated": 1798214845404,
+        "updated": 1798539080867,
         "tz": null,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
         "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u727&format=geojson",
