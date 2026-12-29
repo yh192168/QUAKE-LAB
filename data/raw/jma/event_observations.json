@@ -1273,6 +1273,30 @@
       "magnitude": 1.8,
       "magnitude_type": "Mj",
       "magnitude_condition": null
+    },
+    {
+      "source": "JMA",
+      "earthquake_id": "20261229060325",
+      "source_message_id": "https://www.data.jma.go.jp/developer/xml/data/20261228210554_0_VXSE53_010000.xml",
+      "source_url": "https://www.data.jma.go.jp/developer/xml/data/20261228210554_0_VXSE53_010000.xml",
+      "message_type_code": "VXSE53",
+      "bulletin_title": "震源・震度に関する情報",
+      "info_type": "発表",
+      "report_time_utc": "2026-12-28T21:05:00Z",
+      "target_time_utc": "2026-12-28T21:05:00Z",
+      "retrieved_at_utc": "2026-12-29T02:25:19.706780Z",
+      "observation_id": "e1c81450c1adab8a9b9b3bc680282a308e7c6646f84846ac044577983724cd7d",
+      "observation_index": 0,
+      "status": "published",
+      "origin_time_utc": "2026-12-28T21:03:00Z",
+      "place": "長野県南部",
+      "latitude": 35.9,
+      "longitude": 137.6,
+      "depth_km": 10.0,
+      "coordinate_raw": "+35.9+137.6-10000/",
+      "magnitude": 2.9,
+      "magnitude_type": "Mj",
+      "magnitude_condition": null
     }
   ]
 }
