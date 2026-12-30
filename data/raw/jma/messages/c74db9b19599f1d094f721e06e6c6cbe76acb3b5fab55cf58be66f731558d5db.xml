@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>火山の状況に関する解説情報</Title>
+<DateTime>2026-12-30T07:30:11Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>仙台管区気象台</EditorialOffice>
+<PublishingOffice>仙台管区気象台</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>火山名  八甲田山  火山の状況に関する解説情報</Title>
+<ReportDateTime>2026-12-30T16:30:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-30T16:30:00+09:00</TargetDateTime>
+<EventID>203</EventID>
+<InfoType>発表</InfoType>
+<Serial>001</Serial>
+<InfoKind>火山の状況に関する解説情報</InfoKind>
+<InfoKindVersion>1.0_0</InfoKindVersion>
+<Headline>
+<Text>＜噴火予報（噴火警戒レベル１、活火山であることに留意）が継続＞
+　本日（３０日）、八甲田山周辺で規模の大きな地震が発生し、その後、地震が増加しています。その他の観測データに変化はみられず、火山活動に特段の変化は認められません。</Text>
+<Information type="火山の状況に関する解説情報（対象火山）">
+<Item>
+<Kind>
+<Name>レベル１（活火山であることに留意）</Name>
+<Code>11</Code>
+<Condition>継続</Condition>
+</Kind>
+<LastKind>
+<Name>レベル１（活火山であることに留意）</Name>
+<Code>11</Code>
+<Condition />
+</LastKind>
+<Areas codeType="火山名">
+<Area>
+<Name>八甲田山</Name>
+<Code>203</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/volcanology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<VolcanoInfo type="火山の状況に関する解説情報（対象火山）">
+<Item>
+<Kind>
+<Name>レベル１（活火山であることに留意）</Name>
+<Code>11</Code>
+<Condition>継続</Condition>
+</Kind>
+<LastKind>
+<Name>レベル１（活火山であることに留意）</Name>
+<Code>11</Code>
+<Condition />
+</LastKind>
+<Areas codeType="火山名">
+<Area>
+<Name>八甲田山</Name>
+<Code>203</Code>
+<Coordinate description="北緯４０度３９．５３分　東経１４０度５２．６３分　標高１５８４ｍ">+4039.53+14052.63+1584/</Coordinate>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<VolcanoInfoContent>
+<VolcanoHeadline>＜噴火予報（噴火警戒レベル１、活火山であることに留意）が継続＞
+　本日（３０日）、八甲田山周辺で規模の大きな地震が発生し、その後、地震が増加しています。その他の観測データに変化はみられず、火山活動に特段の変化は認められません。</VolcanoHeadline>
+<VolcanoActivity>　本日（３０日）１１時１４分頃にマグニチュード４．９（速報値）の地震が発生しました。震源は、北八甲田山体から離れた大岳山頂の西約５ｋｍ、深さ約４ｋｍ付近と推定されます。その後、同じ領域で地震が増加しており、１５時までの回数は７８０回（速報値）となっています。
+　北八甲田山体では、この地震活動に伴う火山性地震の増加はみられず、低周波地震や火山性微動は観測されていません。また、地殻変動に特段の変化は認められず、監視カメラによる観測では、大岳山頂付近は天候不良のため確認できませんが、地獄沼付近に特段の変化は認められません。これまでも同じ領域で一時的な地震の増加がみられていますが、この地震活動以外で火山活動に特段の変化は認められませんでした。</VolcanoActivity>
+<VolcanoPrevention>　活火山であることから、想定火口内では火山灰、噴気、火山ガス等が突発的に噴出する可能性があります。
+　また、地獄沼周辺などでは、噴気や火山ガスの噴出がみられています。
+　火山活動に十分注意し、地元自治体等の指示に従って危険な地域には立ち入らないでください。</VolcanoPrevention>
+<NextAdvisory>　火山活動の状況に変化があった場合には、随時お知らせします。
+</NextAdvisory>
+</VolcanoInfoContent>
+</Body>
+</Report>
