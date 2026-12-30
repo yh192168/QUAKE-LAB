@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Report xmlns="http://xml.kishou.go.jp/jmaxml1/" xmlns:jmx="http://xml.kishou.go.jp/jmaxml1/">
+<Control>
+<Title>火山の状況に関する解説情報</Title>
+<DateTime>2026-12-30T21:15:17Z</DateTime>
+<Status>通常</Status>
+<EditorialOffice>気象庁本庁</EditorialOffice>
+<PublishingOffice>気象庁</PublishingOffice>
+</Control>
+<Head xmlns="http://xml.kishou.go.jp/jmaxml1/informationBasis1/">
+<Title>火山名  草津白根山（本白根山）  火山の状況に関する解説情報</Title>
+<ReportDateTime>2026-12-31T06:15:00+09:00</ReportDateTime>
+<TargetDateTime>2026-12-31T06:15:00+09:00</TargetDateTime>
+<EventID>351</EventID>
+<InfoType>発表</InfoType>
+<Serial>001</Serial>
+<InfoKind>火山の状況に関する解説情報</InfoKind>
+<InfoKindVersion>1.0_0</InfoKindVersion>
+<Headline>
+<Text>＜火口周辺警報（噴火警戒レベル２、火口周辺規制）が継続＞
+　本白根山では、逢ノ峰付近を震源とする火山性地震や火山性微動が増加したことから噴火警戒レベル２（火口周辺規制）に引き上げました。本白根山の火口から概ね１ｋｍの範囲では、噴火に伴う弾道を描いて飛散する大きな噴石に警戒してください。</Text>
+<Information type="火山の状況に関する解説情報（対象火山）">
+<Item>
+<Kind>
+<Name>レベル２（火口周辺規制）</Name>
+<Code>12</Code>
+<Condition>継続</Condition>
+</Kind>
+<LastKind>
+<Name>レベル２（火口周辺規制）</Name>
+<Code>12</Code>
+<Condition />
+</LastKind>
+<Areas codeType="火山名">
+<Area>
+<Name>草津白根山（本白根山）</Name>
+<Code>351</Code>
+</Area>
+</Areas>
+</Item>
+</Information>
+</Headline>
+</Head>
+<Body xmlns="http://xml.kishou.go.jp/jmaxml1/body/volcanology1/" xmlns:jmx_eb="http://xml.kishou.go.jp/jmaxml1/elementBasis1/">
+<VolcanoInfo type="火山の状況に関する解説情報（対象火山）">
+<Item>
+<Kind>
+<Name>レベル２（火口周辺規制）</Name>
+<Code>12</Code>
+<Condition>継続</Condition>
+</Kind>
+<LastKind>
+<Name>レベル２（火口周辺規制）</Name>
+<Code>12</Code>
+<Condition />
+</LastKind>
+<Areas codeType="火山名">
+<Area>
+<Name>草津白根山（本白根山）</Name>
+<Code>351</Code>
+<Coordinate description="北緯３６度３７．１０分　東経１３８度３１．６６分　標高２１６５ｍ">+3637.10+13831.66+2165/</Coordinate>
+</Area>
+</Areas>
+</Item>
+</VolcanoInfo>
+<VolcanoInfoContent>
+<VolcanoHeadline>＜火口周辺警報（噴火警戒レベル２、火口周辺規制）が継続＞
+　本白根山では、逢ノ峰付近を震源とする火山性地震や火山性微動が増加したことから噴火警戒レベル２（火口周辺規制）に引き上げました。本白根山の火口から概ね１ｋｍの範囲では、噴火に伴う弾道を描いて飛散する大きな噴石に警戒してください。</VolcanoHeadline>
+<VolcanoActivity>　本白根山では、本日（３１日）０４時３０分頃から逢ノ峰付近を震源とする火山性地震や火山性微動が増加しています。３１日０４時３０分から０６時までの地震回数は８回、火山性微動は８回（速報値）です。
+　傾斜計による観測では、０４時３０分頃から本白根山火口上がりの変動がみられました。
+　表面現象やその他の観測項目に異常はみられていません。
+
+　本白根山では火山活動が高まっており、本白根山の火口から概ね１ｋｍの範囲に影響を及ぼす噴火が発生する可能性があります。</VolcanoActivity>
+<VolcanoPrevention>　本白根山の火口から概ね１ｋｍの範囲では、噴火に伴う弾道を描いて飛散する大きな噴石に警戒してください。地元自治体等の指示に従って危険な地域には立ち入らないでください。
+　噴火時には、風下側では火山灰だけでなく小さな噴石が風に流されて降るおそれがあるため注意してください。</VolcanoPrevention>
+<NextAdvisory>　次の火山の状況に関する解説情報は、３１日（木）１６時頃に発表の予定です。
+　なお、火山活動の状況に変化があった場合には、随時お知らせします。
+</NextAdvisory>
+</VolcanoInfoContent>
+</Body>
+</Report>
