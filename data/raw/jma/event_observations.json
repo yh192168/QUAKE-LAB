@@ -1585,6 +1585,30 @@
       "magnitude": 4.0,
       "magnitude_type": "Mj",
       "magnitude_condition": null
+    },
+    {
+      "source": "JMA",
+      "earthquake_id": "20261231085948",
+      "source_message_id": "https://www.data.jma.go.jp/developer/xml/data/20261231000243_0_VXSE53_270000.xml",
+      "source_url": "https://www.data.jma.go.jp/developer/xml/data/20261231000243_0_VXSE53_270000.xml",
+      "message_type_code": "VXSE53",
+      "bulletin_title": "震源・震度に関する情報",
+      "info_type": "発表",
+      "report_time_utc": "2026-12-31T00:02:00Z",
+      "target_time_utc": "2026-12-31T00:02:00Z",
+      "retrieved_at_utc": "2026-12-31T02:44:59.221661Z",
+      "observation_id": "39de8de00f67b23a838a72e6a0759d5965e6e21583dfcc12b83460bdeb073092",
+      "observation_index": 0,
+      "status": "published",
+      "origin_time_utc": "2026-12-30T23:59:00Z",
+      "place": "熊本県天草・芦北地方",
+      "latitude": 32.2,
+      "longitude": 130.4,
+      "depth_km": 0.0,
+      "coordinate_raw": "+32.2+130.4+0/",
+      "magnitude": 2.2,
+      "magnitude_type": "Mj",
+      "magnitude_condition": null
     }
   ]
 }
