@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798646865000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-11-30T16%3A07%3A45.511809Z&endtime=2026-12-30T16%3A07%3A45.511809Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798714702000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-01T10%3A58%3A22.272522Z&endtime=2026-12-31T10%3A58%3A22.272522Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -1302,9 +1302,9 @@
       "type": "Feature",
       "properties": {
         "mag": 4.5,
-        "place": "15 km SSE of Nakashibetsu, Japan",
-        "time": 1796623030027,
-        "updated": 1796632797040,
+        "place": "9 km S of Nakashibetsu, Japan",
+        "time": 1796623031063,
+        "updated": 1798701247040,
         "tz": null,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000ug86",
         "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000ug86&format=geojson",
@@ -1320,20 +1320,20 @@
         "ids": ",us6000ug86,",
         "sources": ",us,",
         "types": ",origin,phase-data,",
-        "nst": 103,
-        "dmin": 1.919,
-        "rms": 0.56,
-        "gap": 163,
+        "nst": 101,
+        "dmin": 1.843,
+        "rms": 0.51,
+        "gap": 134,
         "magType": "mb",
         "type": "earthquake",
-        "title": "M 4.5 - 15 km SSE of Nakashibetsu, Japan"
+        "title": "M 4.5 - 9 km S of Nakashibetsu, Japan"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          145.057,
-          43.4193,
-          112.962
+          144.9708,
+          43.4669,
+          120.406
         ]
       },
       "id": "us6000ug86"
@@ -2264,17 +2264,17 @@
         "mag": 7.1,
         "place": "East of Hokkaido, Japan",
         "time": 1797598485853,
-        "updated": 1798622048012,
+        "updated": 1798701729632,
         "tz": null,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u727",
         "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u727&format=geojson",
-        "felt": 55,
+        "felt": 57,
         "cdi": 6.7,
         "mmi": 6.606,
         "alert": "yellow",
         "status": "reviewed",
         "tsunami": 1,
-        "sig": 812,
+        "sig": 814,
         "net": "us",
         "code": "7000u727",
         "ids": ",attq8rv9,us7000u727,usauto7000u727,",
