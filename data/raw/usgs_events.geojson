@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798791771000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-02T08%3A22%3A51.213327Z&endtime=2027-01-01T08%3A22%3A51.213327Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798846803000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-02T23%3A40%3A03.827186Z&endtime=2027-01-01T23%3A40%3A03.827186Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -12,7 +12,7 @@
       "pages_fetched": 1,
       "page_size": 20000,
       "reported_total": null,
-      "unique_event_ids": 62,
+      "unique_event_ids": 57,
       "events_without_id": 0,
       "completed_with_short_page": true
     }
@@ -1902,9 +1902,9 @@
       "type": "Feature",
       "properties": {
         "mag": 4.7,
-        "place": "19 km WNW of Ōtsuchi, Japan",
-        "time": 1797180835190,
-        "updated": 1797182433040,
+        "place": "15 km WNW of Ōtsuchi, Japan",
+        "time": 1797180836107,
+        "updated": 1798840416040,
         "tz": null,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u611",
         "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u611&format=geojson",
@@ -1920,20 +1920,20 @@
         "ids": ",us7000u611,",
         "sources": ",us,",
         "types": ",origin,phase-data,",
-        "nst": 52,
-        "dmin": 1.419,
-        "rms": 0.84,
-        "gap": 134,
+        "nst": 57,
+        "dmin": 1.448,
+        "rms": 0.77,
+        "gap": 126,
         "magType": "mb",
         "type": "earthquake",
-        "title": "M 4.7 - 19 km WNW of Ōtsuchi, Japan"
+        "title": "M 4.7 - 15 km WNW of Ōtsuchi, Japan"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          141.7133,
-          39.4607,
-          66.052
+          141.7383,
+          39.4368,
+          76.443
         ]
       },
       "id": "us7000u611"
@@ -3057,6 +3057,46 @@
         ]
       },
       "id": "us7000u9ah"
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "mag": 4,
+        "place": "63 km SW of Yonakuni, Japan",
+        "time": 1798836570637,
+        "updated": 1798837236040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u9t3",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u9t3&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 246,
+        "net": "us",
+        "code": "7000u9t3",
+        "ids": ",us7000u9t3,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 31,
+        "dmin": 0.578,
+        "rms": 0.72,
+        "gap": 69,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.0 - 63 km SW of Yonakuni, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          122.5021,
+          24.1207,
+          42.34
+        ]
+      },
+      "id": "us7000u9t3"
     }
   ]
 }
