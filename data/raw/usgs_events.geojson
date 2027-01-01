@@ -1,8 +1,8 @@
 {
   "type": "FeatureCollection",
   "metadata": {
-    "generated": 1798714702000,
-    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-01T10%3A58%3A22.272522Z&endtime=2026-12-31T10%3A58%3A22.272522Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
+    "generated": 1798763911000,
+    "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2026-12-02T00%3A38%3A31.649781Z&endtime=2027-01-01T00%3A38%3A31.649781Z&eventtype=earthquake&orderby=time-asc&limit=20000&offset=1&minlatitude=20&maxlatitude=50&minlongitude=120&maxlongitude=155",
     "title": "USGS Earthquakes",
     "status": 200,
     "api": "2.9.0",
@@ -12,7 +12,7 @@
       "pages_fetched": 1,
       "page_size": 20000,
       "reported_total": null,
-      "unique_event_ids": 65,
+      "unique_event_ids": 64,
       "events_without_id": 0,
       "completed_with_short_page": true
     }
@@ -1381,6 +1381,46 @@
     {
       "type": "Feature",
       "properties": {
+        "mag": 4,
+        "place": "141 km E of Tatsugō, Japan",
+        "time": 1796738979791,
+        "updated": 1798754350040,
+        "tz": null,
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6d3",
+        "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u6d3&format=geojson",
+        "felt": null,
+        "cdi": null,
+        "mmi": null,
+        "alert": null,
+        "status": "reviewed",
+        "tsunami": 0,
+        "sig": 246,
+        "net": "us",
+        "code": "7000u6d3",
+        "ids": ",us7000u6d3,",
+        "sources": ",us,",
+        "types": ",origin,phase-data,",
+        "nst": 24,
+        "dmin": 2.461,
+        "rms": 0.96,
+        "gap": 141,
+        "magType": "mb",
+        "type": "earthquake",
+        "title": "M 4.0 - 141 km E of Tatsugō, Japan"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          131.0341,
+          28.285,
+          10
+        ]
+      },
+      "id": "us7000u6d3"
+    },
+    {
+      "type": "Feature",
+      "properties": {
         "mag": 4.3,
         "place": "49 km ENE of Noda, Japan",
         "time": 1796762515699,
@@ -1622,9 +1662,9 @@
       "type": "Feature",
       "properties": {
         "mag": 5,
-        "place": "104 km E of Tomioka, Japan",
-        "time": 1797004409259,
-        "updated": 1797007327040,
+        "place": "103 km E of Tomioka, Japan",
+        "time": 1797004411139,
+        "updated": 1798754940040,
         "tz": null,
         "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ly",
         "detail": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us7000u5ly&format=geojson",
@@ -1640,20 +1680,20 @@
         "ids": ",us7000u5ly,",
         "sources": ",us,",
         "types": ",moment-tensor,origin,phase-data,",
-        "nst": 80,
-        "dmin": 3.262,
-        "rms": 0.59,
+        "nst": 76,
+        "dmin": 3.288,
+        "rms": 0.54,
         "gap": 89,
         "magType": "mww",
         "type": "earthquake",
-        "title": "M 5.0 - 104 km E of Tomioka, Japan"
+        "title": "M 5.0 - 103 km E of Tomioka, Japan"
       },
       "geometry": {
         "type": "Point",
         "coordinates": [
-          142.1856,
-          37.2411,
-          29.626
+          142.1886,
+          37.3512,
+          41.74
         ]
       },
       "id": "us7000u5ly"
